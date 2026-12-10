@@ -102,7 +102,7 @@ export function Footer({ onSelectTab, onOpenSizeGuide }: FooterProps) {
               >
                 <MessageCircle className="w-4 h-4 text-[#C8FF00] shrink-0" />
                 <span>
-                  {desk.name} — {desk.display}
+                  {desk.name} ({desk.display})
                 </span>
               </a>
             ))}

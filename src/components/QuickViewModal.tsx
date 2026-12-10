@@ -207,8 +207,8 @@ export function QuickViewModal({
               ADD TO KIT BAG — {formatINR(product.price)}
             </button>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {STORE_CONFIG.whatsappDesks.map((desk) => (
+            <div className="flex flex-col gap-2">
+              {STORE_CONFIG.whatsappDesks.map((desk, idx) => (
                 <a
                   key={desk.id}
                   href={buildSingleProductWhatsAppUrl(
@@ -218,7 +218,11 @@ export function QuickViewModal({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-11 px-3 border border-[#0B0B0C] text-[#0B0B0C] hover:bg-[#C8FF00] font-mono text-[11px] font-bold uppercase tracking-[0.08em] flex items-center justify-center gap-2 transition-colors"
+                  className={`h-11 px-3 border border-[#0B0B0C] font-mono text-[11px] font-bold uppercase tracking-[0.08em] flex items-center justify-center gap-2 transition-colors ${
+                    idx === 0
+                      ? 'bg-[#C8FF00] text-[#0B0B0C] hover:bg-[#d8ff4d]'
+                      : 'bg-transparent text-[#0B0B0C] hover:bg-[#EFEFEA]'
+                  }`}
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>{desk.buttonLabel}</span>

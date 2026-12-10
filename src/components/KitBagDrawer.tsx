@@ -236,16 +236,24 @@ export function KitBagDrawer({
             )}
 
             <div className="space-y-2">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {STORE_CONFIG.whatsappDesks.map((desk) => (
+              <div className="flex flex-col gap-2">
+                {STORE_CONFIG.whatsappDesks.map((desk, idx) => (
                   <a
                     key={desk.id}
                     href={buildWhatsAppOrderUrl(orderMessage, desk.number)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-11 px-3 bg-[#0B0B0C] text-[#F8F8F6] hover:bg-[#1c1c1e] font-mono text-[11px] font-bold uppercase tracking-[0.08em] flex items-center justify-center gap-2 transition-colors"
+                    className={`h-11 px-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] flex items-center justify-center gap-2 transition-colors ${
+                      idx === 0
+                        ? 'bg-[#0B0B0C] text-[#F8F8F6] hover:bg-[#1c1c1e]'
+                        : 'border border-[#0B0B0C] bg-[#F8F8F6] text-[#0B0B0C] hover:bg-[#C8FF00]'
+                    }`}
                   >
-                    <MessageCircle className="w-4 h-4 text-[#C8FF00] shrink-0" />
+                    <MessageCircle
+                      className={`w-4 h-4 shrink-0 ${
+                        idx === 0 ? 'text-[#C8FF00]' : 'text-[#0B0B0C]'
+                      }`}
+                    />
                     <span>{desk.buttonLabel}</span>
                   </a>
                 ))}

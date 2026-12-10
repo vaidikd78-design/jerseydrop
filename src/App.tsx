@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   PRODUCTS,
   type FilterTab,
@@ -187,6 +188,7 @@ export function App() {
         initialTab={sizeGuideTab}
         onClose={() => setSizeGuideOpen(false)}
       />
+      <Analytics />
     </div>
   );
 }

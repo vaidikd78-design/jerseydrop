@@ -120,14 +120,25 @@ export function QuickViewModal({
               {product.title}
             </h2>
 
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="font-mono text-xl font-bold text-[#0B0B0C]">
                 {formatINR(product.price)}
               </span>
-              {product.accentNote && (
-                <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-[#0B0B0C]">
-                  {product.accentNote}
+              {product.originalPrice && (
+                <span className="font-mono text-sm text-[#0B0B0C]/45 line-through">
+                  {formatINR(product.originalPrice)}
                 </span>
+              )}
+              {product.originalPrice ? (
+                <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-[#0B0B0C]">
+                  XMAS SALE
+                </span>
+              ) : (
+                product.accentNote && (
+                  <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-[#0B0B0C]">
+                    {product.accentNote}
+                  </span>
+                )
               )}
             </div>
 

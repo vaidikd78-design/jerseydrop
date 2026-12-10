@@ -30,18 +30,9 @@ export function calculateBagSummary(items: CartItem[]): BagSummary {
     }
   }
 
-  // Pair highest-priced jerseys together first for maximum customer savings
-  jerseyUnitPrices.sort((a, b) => b - a);
-
-  const comboPairs = Math.floor(jerseyUnitPrices.length / 2);
-  let comboDiscount = 0;
-
-  for (let i = 0; i < comboPairs; i += 1) {
-    const pairSum = jerseyUnitPrices[i * 2] + jerseyUnitPrices[i * 2 + 1];
-    if (pairSum > STORE_CONFIG.combo.pairPrice) {
-      comboDiscount += pairSum - STORE_CONFIG.combo.pairPrice;
-    }
-  }
+  // Xmas Sale: flat ₹1,399 per jersey/retro, no bundle override needed
+  const comboPairs = 0;
+  const comboDiscount = 0;
 
   return {
     itemCount,
@@ -49,7 +40,7 @@ export function calculateBagSummary(items: CartItem[]): BagSummary {
     jerseyCount: jerseyUnitPrices.length,
     comboPairs,
     comboDiscount,
-    total: Math.max(0, subtotal - comboDiscount),
+    total: subtotal,
   };
 }
 

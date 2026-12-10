@@ -91,26 +91,11 @@ export function KitBagDrawer({
           </button>
         </div>
 
-        {/* Automatic Combo Status Strip */}
+        {/* Xmas Sale Banner */}
         {items.length > 0 && (
-          <div
-            className={`px-5 py-2.5 border-b border-[#E4E4E0] flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider ${
-              summary.comboDiscount > 0
-                ? 'bg-[#C8FF00] text-[#0B0B0C] font-bold'
-                : 'bg-[#0B0B0C] text-[#F8F8F6]'
-            }`}
-          >
+          <div className="px-5 py-2.5 border-b border-[#E4E4E0] flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider bg-[#C8FF00] text-[#0B0B0C] font-bold">
             <Tag className="w-3.5 h-3.5 shrink-0" />
-            {summary.comboDiscount > 0 ? (
-              <span>
-                {summary.comboPairs}x 2-JERSEY COMBO APPLIED — SAVING{' '}
-                {formatINR(summary.comboDiscount)}
-              </span>
-            ) : summary.jerseyCount === 1 ? (
-              <span>ADD 1 MORE JERSEY TO UNLOCK 2 FOR ₹4,699</span>
-            ) : (
-              <span>BUY ANY 2 JERSEYS FOR ₹4,699 (AUTO-APPLIED)</span>
-            )}
+            <span>XMAS SALE LIVE — ALL JERSEYS &amp; RETROS FLAT ₹1,399</span>
           </div>
         )}
 
@@ -122,8 +107,8 @@ export function KitBagDrawer({
                 YOUR KIT BAG IS EMPTY
               </p>
               <p className="text-xs text-[#0B0B0C]/65 max-w-xs mb-6 leading-relaxed">
-                Add matchday jerseys, archive retros, jackets, or FG boots. Any 2
-                jerseys automatically bundle for ₹4,699.
+                Add matchday jerseys, archive retros, jackets, or FG boots. Xmas
+                Sale live: all jerseys &amp; retros flat ₹1,399.
               </p>
               <button
                 type="button"

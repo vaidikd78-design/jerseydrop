@@ -128,14 +128,19 @@ export function CatalogSection({
 
                   {/* Top Badges */}
                   <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2 pointer-events-none">
-                    {product.isNewDrop ? (
-                      <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#0B0B0C]">
-                        NEW DROP
-                      </span>
-                    ) : (
-                      <span />
-                    )}
-                    <span className="bg-[#0B0B0C]/80 text-[#F8F8F6] font-mono text-[10px] tracking-[0.08em] px-1.5 py-0.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {product.originalPrice && (
+                        <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#0B0B0C]">
+                          XMAS SALE
+                        </span>
+                      )}
+                      {product.isNewDrop && !product.originalPrice && (
+                        <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#0B0B0C]">
+                          NEW DROP
+                        </span>
+                      )}
+                    </div>
+                    <span className="bg-[#0B0B0C]/80 text-[#F8F8F6] font-mono text-[10px] tracking-[0.08em] px-1.5 py-0.5 shrink-0">
                       {product.code}
                     </span>
                   </div>
@@ -163,12 +168,19 @@ export function CatalogSection({
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-[#E4E4E0]/70">
-                    <span className="font-mono text-sm font-semibold text-[#0B0B0C]">
-                      {formatINR(product.price)}
-                    </span>
-                    {product.category === 'jerseys' && (
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#0B0B0C]/60">
-                        2 for ₹4,699
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-mono text-sm font-semibold text-[#0B0B0C]">
+                        {formatINR(product.price)}
+                      </span>
+                      {product.originalPrice && (
+                        <span className="font-mono text-xs text-[#0B0B0C]/45 line-through">
+                          {formatINR(product.originalPrice)}
+                        </span>
+                      )}
+                    </div>
+                    {product.originalPrice && (
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#0B0B0C]/70 font-semibold">
+                        XMAS SALE
                       </span>
                     )}
                   </div>

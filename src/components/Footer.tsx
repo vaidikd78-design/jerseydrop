@@ -123,7 +123,7 @@ export function Footer({ onSelectTab, onOpenSizeGuide }: FooterProps) {
       <div className="border-t border-[#F8F8F6]/15">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[#F8F8F6]/50">
           <span>© {new Date().getFullYear()} JERSEYDROP. ALL RIGHTS RESERVED.</span>
-          <span>DELHI NCR • BUY 2 JERSEYS FOR ₹4,699</span>
+          <span>DELHI NCR • XMAS SALE LIVE • ALL JERSEYS FLAT ₹1,399</span>
         </div>
       </div>
     </footer>

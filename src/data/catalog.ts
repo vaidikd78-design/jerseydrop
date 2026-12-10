@@ -10,6 +10,7 @@ export interface Product {
   title: string;
   category: ProductCategory;
   price: number;
+  originalPrice?: number;
   isNewDrop: boolean;
   isFeatured?: boolean;
   images: string[];
@@ -24,6 +25,7 @@ export interface PriceIndexItem {
   category: ProductCategory;
   label: string;
   startingPrice: number;
+  pricePrefix?: string;
   countLabel: string;
 }
 
@@ -41,7 +43,7 @@ export const STORE_CONFIG = {
   logoImage: '', // Optional: set to '/images/logo.png' if using a custom wordmark image
   heroImage: '/images/hero.jpg',
   tickerText:
-    'DELHI NCR DELIVERY • BUY ANY 2 JERSEYS FOR ₹4,699 • LIMITED DROPS • ORDER DIRECT ON WHATSAPP',
+    'DELHI NCR DELIVERY • XMAS SALE LIVE • ALL JERSEYS FLAT ₹1,399 • LIMITED STOCK • ORDER DIRECT ON WHATSAPP',
   whatsappNumber: '919211350050',
   whatsappDisplay: '+91 92113 50050',
   whatsappDesks: [
@@ -65,8 +67,8 @@ export const STORE_CONFIG = {
   deliveryNote: 'Same/next-day dispatch across Delhi NCR. Pan-India tracked shipping.',
   combo: {
     category: 'jerseys' as ProductCategory,
-    pairPrice: 4699,
-    label: 'BUY 2 JERSEYS FOR ₹4,699',
+    pairPrice: 0,
+    label: 'XMAS SALE LIVE — ALL JERSEYS FLAT ₹1,399',
   },
 } as const;
 
@@ -83,13 +85,15 @@ export const PRICE_INDEX_STRIP: PriceIndexItem[] = [
   {
     category: 'jerseys',
     label: 'Jerseys',
-    startingPrice: 2699,
+    startingPrice: 1399,
+    pricePrefix: 'Flat',
     countLabel: '01 / MATCH KITS',
   },
   {
     category: 'retros',
     label: 'Retros',
-    startingPrice: 3999,
+    startingPrice: 1399,
+    pricePrefix: 'Flat',
     countLabel: '02 / ARCHIVE',
   },
   {
@@ -188,7 +192,8 @@ export const PRODUCTS: Product[] = [
     code: 'JD-JRS-001',
     title: 'FC Barcelona 25/26 Home Long Sleeve Player',
     category: 'jerseys',
-    price: 2699,
+    price: 1399,
+    originalPrice: 2699,
     isNewDrop: true,
     isFeatured: true,
     images: ['/products/barcelona-2526-home-ls-player.jpeg'],
@@ -197,14 +202,15 @@ export const PRODUCTS: Product[] = [
     fabric: '165 GSM Engineered Dri-Fit ADV Jacquard',
     fit: 'Player Slim Fit (Size up for boxy street drape)',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Eligible for Buy 2 Jerseys for ₹4,699',
+    accentNote: 'XMAS SALE — Flat ₹1,399',
   },
   {
     id: 'uruguay-2026-away-ls-player',
     code: 'JD-JRS-002',
     title: 'Uruguay 2026 Away Long Sleeve Player',
     category: 'jerseys',
-    price: 2699,
+    price: 1399,
+    originalPrice: 2699,
     isNewDrop: true,
     isFeatured: true,
     images: ['/products/uruguay-2026-away-ls-player.jpeg'],
@@ -213,14 +219,15 @@ export const PRODUCTS: Product[] = [
     fabric: '165 GSM Textured Player-Version Knit',
     fit: 'Player Slim Fit (Size up for relaxed drape)',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Eligible for Buy 2 Jerseys for ₹4,699',
+    accentNote: 'XMAS SALE — Flat ₹1,399',
   },
   {
     id: 'barcelona-2526-home-ss',
     code: 'JD-JRS-003',
     title: 'FC Barcelona 25/26 Home Short Sleeve',
     category: 'jerseys',
-    price: 2699,
+    price: 1399,
+    originalPrice: 2699,
     isNewDrop: true,
     isFeatured: true,
     images: ['/products/barcelona-2526-home-ss.jpeg'],
@@ -229,14 +236,15 @@ export const PRODUCTS: Product[] = [
     fabric: '160 GSM Dri-Fit Micro-Mesh Polyester',
     fit: 'Standard Fan / Street Fit',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Eligible for Buy 2 Jerseys for ₹4,699',
+    accentNote: 'XMAS SALE — Flat ₹1,399',
   },
   {
     id: 'man-city-home-ls-player',
     code: 'JD-JRS-004',
     title: 'Man City Home Long Sleeve Player Edition',
     category: 'jerseys',
-    price: 2699,
+    price: 1399,
+    originalPrice: 2699,
     isNewDrop: true,
     isFeatured: false,
     images: ['/products/man-city-home-ls-player.jpeg'],
@@ -245,14 +253,15 @@ export const PRODUCTS: Product[] = [
     fabric: '155 GSM Ultraweave Performance Jacquard',
     fit: 'Athletic Match Fit',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Eligible for Buy 2 Jerseys for ₹4,699',
+    accentNote: 'XMAS SALE — Flat ₹1,399',
   },
   {
     id: 'ferrari-2025-team-jersey',
     code: 'JD-JRS-005',
     title: 'Scuderia Ferrari 2025 Team Jersey',
     category: 'jerseys',
-    price: 2699,
+    price: 1399,
+    originalPrice: 2699,
     isNewDrop: true,
     isFeatured: false,
     images: ['/products/ferrari-2025-team-jersey.jpeg'],
@@ -261,14 +270,15 @@ export const PRODUCTS: Product[] = [
     fabric: '165 GSM DryCell Motorsport Knit',
     fit: 'Standard Street / Paddock Fit',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Eligible for Buy 2 Jerseys for ₹4,699',
+    accentNote: 'XMAS SALE — Flat ₹1,399',
   },
   {
     id: 'man-utd-2008-ronaldo-ls-retro',
     code: 'JD-RET-006',
     title: 'Man Utd 2008 Moscow Final LS — Ronaldo #7',
     category: 'retros',
-    price: 3999,
+    price: 1399,
+    originalPrice: 3999,
     isNewDrop: true,
     isFeatured: true,
     images: [
@@ -286,7 +296,8 @@ export const PRODUCTS: Product[] = [
     code: 'JD-RET-007',
     title: 'France 1998 World Cup Final — Zidane #10',
     category: 'retros',
-    price: 3999,
+    price: 1399,
+    originalPrice: 3999,
     isNewDrop: true,
     isFeatured: true,
     images: ['/products/france-1998-zidane-retro.jpeg'],
@@ -301,7 +312,8 @@ export const PRODUCTS: Product[] = [
     code: 'JD-RET-008',
     title: 'Real Madrid 2017/18 UCL LS — Ronaldo #7',
     category: 'retros',
-    price: 3999,
+    price: 1399,
+    originalPrice: 3999,
     isNewDrop: true,
     isFeatured: false,
     images: ['/products/real-madrid-2018-ronaldo-ls-retro.jpeg'],
@@ -316,7 +328,8 @@ export const PRODUCTS: Product[] = [
     code: 'JD-RET-009',
     title: 'Portugal 2012 Euro Semi-Final LS Retro',
     category: 'retros',
-    price: 3999,
+    price: 1399,
+    originalPrice: 3999,
     isNewDrop: false,
     isFeatured: false,
     images: ['/products/portugal-2012-away-ls-retro.jpeg'],
@@ -331,7 +344,8 @@ export const PRODUCTS: Product[] = [
     code: 'JD-RET-010',
     title: 'Santos FC 2012 Centenary Home Retro',
     category: 'retros',
-    price: 3999,
+    price: 1399,
+    originalPrice: 3999,
     isNewDrop: false,
     isFeatured: false,
     images: ['/products/santos-2012-centenary-retro.jpeg'],
@@ -406,7 +420,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-015",
     "title": "Real Madrid 11/12 Home Long Sleeve — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -428,7 +443,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-016",
     "title": "FC Barcelona 14/15 Home UCL Final — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -450,7 +466,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-017",
     "title": "Brazil 2002 World Cup Home — #9",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -471,7 +488,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-018",
     "title": "Man Utd 07/08 UCL Final Moscow Home & Away LS Duo",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -492,7 +510,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-019",
     "title": "Real Madrid 16/17 Away LS Cardiff Final — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -514,7 +533,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-020",
     "title": "France 1998 World Cup Home — Zidane #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -535,7 +555,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-021",
     "title": "Argentina 2014 World Cup Final Away — #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -556,7 +577,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-022",
     "title": "Real Madrid 17/18 Home Long Sleeve UCL",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -577,7 +599,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-023",
     "title": "AC Milan 2007 UCL Final Athens Away Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -598,7 +621,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-024",
     "title": "Santos 12/13 Home — Neymar Jr #11",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -619,7 +643,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-025",
     "title": "AC Milan 06/07 Home Long Sleeve UCL",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -640,7 +665,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-026",
     "title": "Chelsea 2012 UCL Final Munich Home",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -661,7 +687,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-027",
     "title": "Brazil 2002 World Cup Home Retro — Ronaldo #9",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -682,7 +709,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-028",
     "title": "Chelsea 06/08 Home Retro — Drogba #11",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -703,7 +731,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-029",
     "title": "Manchester United 07/08 Away UCL Retro LS",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -724,7 +753,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-030",
     "title": "AC Milan 2007 UCL Home Retro LS — Kaka #22",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -745,7 +775,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-031",
     "title": "Manchester United 07/08 Home UCL Retro LS — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -766,7 +797,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-032",
     "title": "AC Milan 26/27 Away Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -781,14 +813,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2627-third-player-ls-033",
     "code": "JD-JRS-033",
     "title": "FC Barcelona 26/27 Third Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -803,14 +836,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-2627-home-player-ls-034",
     "code": "JD-JRS-034",
     "title": "Juventus 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -825,14 +859,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-2627-home-player-ls-035",
     "code": "JD-JRS-035",
     "title": "Chelsea 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -847,14 +882,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-2627-home-player-ls-036",
     "code": "JD-JRS-036",
     "title": "Manchester City 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -869,14 +905,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-2627-home-player-ls-037",
     "code": "JD-JRS-037",
     "title": "AC Milan 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -891,14 +928,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-2627-home-player-ls-038",
     "code": "JD-JRS-038",
     "title": "Bayern Munich 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -913,14 +951,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-2627-home-player-ls-039",
     "code": "JD-JRS-039",
     "title": "Inter Milan 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -935,14 +974,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-2627-home-player-ls-040",
     "code": "JD-JRS-040",
     "title": "Arsenal 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -957,14 +997,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-2627-away-player-ls-041",
     "code": "JD-JRS-041",
     "title": "Chelsea 26/27 Away Player LS",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -979,14 +1020,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-away-long-sleeve-042",
     "code": "JD-JRS-042",
     "title": "Bayern Munich 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1001,14 +1043,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-26-27-home-long-sleeve-043",
     "code": "JD-JRS-043",
     "title": "Manchester United 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1023,14 +1066,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-home-long-sleeve-044",
     "code": "JD-JRS-044",
     "title": "Liverpool 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1045,14 +1089,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-26-27-away-long-sleeve-045",
     "code": "JD-JRS-045",
     "title": "Manchester United 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1067,14 +1112,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-long-sleeve-046",
     "code": "JD-JRS-046",
     "title": "FC Barcelona 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1089,14 +1135,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-pantera-negra-long-sleeve-047",
     "code": "JD-JRS-047",
     "title": "Portugal 2026 Pantera Negra Special Edition Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1111,14 +1158,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-away-long-sleeve-048",
     "code": "JD-JRS-048",
     "title": "Portugal 2026 Away Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1133,14 +1181,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-away-long-sleeve-049",
     "code": "JD-JRS-049",
     "title": "Arsenal 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1155,14 +1204,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-third-long-sleeve-050",
     "code": "JD-JRS-050",
     "title": "Real Madrid 26/27 Third Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1177,14 +1227,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-long-sleeve-051",
     "code": "JD-JRS-051",
     "title": "Real Madrid 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1199,14 +1250,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-long-sleeve-052",
     "code": "JD-JRS-052",
     "title": "Real Madrid 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1221,14 +1273,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-away-kobe-long-sleeve-053",
     "code": "JD-JRS-053",
     "title": "FC Barcelona 26/27 Away Long Sleeve — Kobe Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1243,14 +1296,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-26-27-away-long-sleeve-054",
     "code": "JD-JRS-054",
     "title": "Manchester City 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1265,14 +1319,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-25-26-away-kids-kit-055",
     "code": "JD-JRS-055",
     "title": "Manchester United 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1287,14 +1342,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-kidsuper-2025-kids-kit-056",
     "code": "JD-JRS-056",
     "title": "Manchester City x KidSuper 2025 Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1309,14 +1365,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-2425-away-kit-set-057",
     "code": "JD-JRS-057",
     "title": "Manchester United 24/25 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1331,14 +1388,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2024-home-kit-set-058",
     "code": "JD-JRS-058",
     "title": "Italy 2024 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1353,14 +1411,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-2526-home-kit-set-059",
     "code": "JD-JRS-059",
     "title": "Chelsea 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1375,14 +1434,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-2425-away-kit-set-060",
     "code": "JD-JRS-060",
     "title": "Manchester City 24/25 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1397,14 +1457,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "england-2026-away-kit-set-061",
     "code": "JD-JRS-061",
     "title": "England 2026 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1419,14 +1480,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2526-home-kit-set-062",
     "code": "JD-JRS-062",
     "title": "FC Barcelona 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1441,14 +1503,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-home-kit-set-063",
     "code": "JD-JRS-063",
     "title": "Germany 2026 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1463,14 +1526,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-2526-home-kit-set-064",
     "code": "JD-JRS-064",
     "title": "PSG 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1485,14 +1549,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2026-home-kit-set-065",
     "code": "JD-JRS-065",
     "title": "Italy 2026 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1507,14 +1572,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-home-kit-set-066",
     "code": "JD-JRS-066",
     "title": "Spain 2026 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1529,14 +1595,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2425-third-kit-set-067",
     "code": "JD-JRS-067",
     "title": "Inter Miami 24/25 Third Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1551,14 +1618,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-2526-home-kit-set-068",
     "code": "JD-JRS-068",
     "title": "Liverpool 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1573,14 +1641,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-home-kit-set-069",
     "code": "JD-JRS-069",
     "title": "Brazil 2026 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1595,14 +1664,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-2526-home-kit-set-070",
     "code": "JD-JRS-070",
     "title": "Arsenal 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1617,14 +1687,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-2425-home-kit-set-071",
     "code": "JD-JRS-071",
     "title": "Liverpool 24/25 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1639,14 +1710,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2024-away-kids-kit-072",
     "code": "JD-JRS-072",
     "title": "Italy 2024 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1661,14 +1733,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2026-away-trefoil-kids-kit-073",
     "code": "JD-JRS-073",
     "title": "Italy 2026 Away Trefoil Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1683,14 +1756,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-25-26-home-kids-kit-074",
     "code": "JD-JRS-074",
     "title": "AC Milan 25/26 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1705,14 +1779,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-away-jordan-kids-kit-075",
     "code": "JD-JRS-075",
     "title": "Brazil 2026 Away Jordan Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1727,14 +1802,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-24-25-home-kids-kit-076",
     "code": "JD-JRS-076",
     "title": "Man Utd 24/25 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1749,14 +1825,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-home-kids-kit-077",
     "code": "JD-JRS-077",
     "title": "Portugal 2026 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1771,14 +1848,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-away-kids-kit-078",
     "code": "JD-JRS-078",
     "title": "Real Madrid 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1793,14 +1871,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "england-2026-home-kids-kit-079",
     "code": "JD-JRS-079",
     "title": "England 2026 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1815,14 +1894,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-25-26-away-mamba-kids-kit-080",
     "code": "JD-JRS-080",
     "title": "FC Barcelona 25/26 Away Mamba Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1837,14 +1917,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-2008-moscow-retro-kids-kit-081",
     "code": "JD-RET-081",
     "title": "Man Utd 2008 UCL Final Retro Kids Kit",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1865,7 +1946,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-082",
     "title": "Man Utd 25/26 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1880,14 +1962,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-kids-kit-083",
     "code": "JD-JRS-083",
     "title": "Real Madrid 26/27 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1902,14 +1985,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "netherlands-2026-away-kids-kit-084",
     "code": "JD-JRS-084",
     "title": "Netherlands 2026 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1924,14 +2008,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-50th-anniversary-kids-kit-085",
     "code": "JD-JRS-085",
     "title": "Argentina 50th Anniversary Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1946,14 +2031,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-dragon-special-kids-kit-086",
     "code": "JD-JRS-086",
     "title": "Man Utd Dragon Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1968,14 +2054,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-25-26-home-kit-set-087",
     "code": "JD-JRS-087",
     "title": "Manchester City 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -1990,14 +2077,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "belgium-2026-home-kit-set-088",
     "code": "JD-JRS-088",
     "title": "Belgium 2026 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2012,14 +2100,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-away-kit-set-089",
     "code": "JD-JRS-089",
     "title": "Germany 2026 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2034,14 +2123,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-black-panther-special-edition-kit--090",
     "code": "JD-JRS-090",
     "title": "Portugal 2026 Black Panther Special Edition Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2056,14 +2146,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "france-2026-away-kit-set-091",
     "code": "JD-JRS-091",
     "title": "France 2026 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2078,14 +2169,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-goalkeeper-kit-set-teal-092",
     "code": "JD-JRS-092",
     "title": "Germany 2026 Goalkeeper Kit Set — Teal",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2100,14 +2192,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2025-away-kit-set-093",
     "code": "JD-JRS-093",
     "title": "Portugal 2025 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2122,14 +2215,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-24-25-home-kit-set-094",
     "code": "JD-JRS-094",
     "title": "Manchester City 24/25 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2144,14 +2238,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-third-kit-set-095",
     "code": "JD-JRS-095",
     "title": "FC Barcelona 25/26 Third Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2166,7 +2261,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-originals-track-jacket-red-096",
@@ -2196,7 +2291,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-097",
     "title": "FC Barcelona x Spider-Man Tornem a Casa Special Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2211,14 +2307,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "india-1996-retro-odi-jersey-trefoil-098",
     "code": "JD-RET-098",
     "title": "India 1996 Retro ODI Jersey — Trefoil Edition",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2239,7 +2336,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-099",
     "title": "India 25/26 Test Match Jersey — Apollo Tyres",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2254,7 +2352,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-trefoil-track-jacket-100",
@@ -2282,7 +2380,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-101",
     "title": "Argentina Messi Sun of May Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2298,14 +2397,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-trefoil-floral-edition-102",
     "code": "JD-JRS-102",
     "title": "Bayern Munich Trefoil Floral Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2320,14 +2420,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-2006-07-home-retro-kit-set-103",
     "code": "JD-RET-103",
     "title": "AC Milan 2006/07 Home Retro Kit Set",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2348,7 +2449,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-104",
     "title": "Real Madrid Burgundy Climacool Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2363,14 +2465,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-forest-green-trefoil-kit-set-105",
     "code": "JD-JRS-105",
     "title": "Real Madrid Forest Green Trefoil Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2385,14 +2488,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-heritage-script-polo-kit-set-106",
     "code": "JD-RET-106",
     "title": "FC Barcelona Heritage Script Polo Kit Set",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2413,7 +2517,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-107",
     "title": "AC Milan White & Gold Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2428,14 +2533,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-long-sleeve-home-player-108",
     "code": "JD-JRS-108",
     "title": "Juventus Long Sleeve Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2450,14 +2556,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-teal-split-long-sleeve-player-109",
     "code": "JD-JRS-109",
     "title": "FC Barcelona Teal Split Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2472,14 +2579,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-embossed-crest-long-sleeve-player-110",
     "code": "JD-JRS-110",
     "title": "Chelsea Embossed Crest Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2494,14 +2602,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-home-long-sleeve-player-111",
     "code": "JD-JRS-111",
     "title": "AC Milan Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2516,14 +2625,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-home-long-sleeve-player-112",
     "code": "JD-JRS-112",
     "title": "Bayern Munich Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2538,14 +2648,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-long-sleeve-home-player-113",
     "code": "JD-JRS-113",
     "title": "Inter Milan Long Sleeve Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2560,14 +2671,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-home-long-sleeve-player-114",
     "code": "JD-JRS-114",
     "title": "Manchester City 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2582,14 +2694,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-away-long-sleeve-player-115",
     "code": "JD-JRS-115",
     "title": "Chelsea 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2604,14 +2717,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-away-long-sleeve-player-116",
     "code": "JD-JRS-116",
     "title": "Bayern Munich 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2626,14 +2740,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-home-long-sleeve-player-117",
     "code": "JD-JRS-117",
     "title": "Manchester United 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2648,14 +2763,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-home-long-sleeve-player-118",
     "code": "JD-JRS-118",
     "title": "Arsenal 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2670,14 +2786,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-long-sleeve-player-119",
     "code": "JD-JRS-119",
     "title": "Manchester United 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2692,14 +2809,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-home-long-sleeve-player-120",
     "code": "JD-JRS-120",
     "title": "Liverpool 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2714,14 +2832,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-away-long-sleeve-player-121",
     "code": "JD-JRS-121",
     "title": "Portugal 2026 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2736,14 +2855,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-25-26-eusebio-edition-long-sleeve-playe-122",
     "code": "JD-JRS-122",
     "title": "Portugal 25/26 Eusebio Edition Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2758,14 +2878,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-long-sleeve-player-123",
     "code": "JD-JRS-123",
     "title": "FC Barcelona 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2780,14 +2901,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "uruguay-2026-away-long-sleeve-player-124",
     "code": "JD-JRS-124",
     "title": "Uruguay 2026 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2802,14 +2924,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "aston-villa-26-27-home-long-sleeve-player-125",
     "code": "JD-JRS-125",
     "title": "Aston Villa 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2824,14 +2947,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-home-long-sleeve-player-126",
     "code": "JD-JRS-126",
     "title": "FC Barcelona 25/26 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2846,14 +2970,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "india-25-26-test-cricket-long-sleeve-player-127",
     "code": "JD-JRS-127",
     "title": "India 25/26 Test Cricket Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2868,14 +2993,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-away-long-sleeve-player-128",
     "code": "JD-JRS-128",
     "title": "Arsenal 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2890,14 +3016,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-ls-player-129",
     "code": "JD-JRS-129",
     "title": "Real Madrid 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2912,14 +3039,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-kobe-mamba-ls-player-130",
     "code": "JD-JRS-130",
     "title": "FC Barcelona x Kobe Mamba LS Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2934,14 +3062,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-worker-bee-black-ls-player-131",
     "code": "JD-JRS-131",
     "title": "Manchester City Worker Bee Black LS Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2956,14 +3085,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-emerald-trefoil-ls-player-132",
     "code": "JD-JRS-132",
     "title": "Real Madrid Emerald Trefoil LS Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -2978,14 +3108,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-burgundy-ls-player-133",
     "code": "JD-JRS-133",
     "title": "Real Madrid 26/27 Burgundy Cream LS Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3000,7 +3131,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-originals-90s-chevron-track-jacket-134",
@@ -3364,7 +3495,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-151",
     "title": "Ajax 25/26 Third Jersey",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3379,14 +3511,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-2526-third-jersey-152",
     "code": "JD-JRS-152",
     "title": "Liverpool 25/26 Third Jersey — EQT Green",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3401,14 +3534,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-125th-anniversary-special-153",
     "code": "JD-JRS-153",
     "title": "Bayern Munich 125th Anniversary Special Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3423,14 +3557,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2526-kobe-mamba-special-154",
     "code": "JD-JRS-154",
     "title": "FC Barcelona 25/26 Kobe Mamba Special — Black & Blue",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3445,14 +3580,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2025-third-jersey-155",
     "code": "JD-JRS-155",
     "title": "Inter Miami 2025 Third Jersey — Sky Blue",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3467,14 +3603,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2526-third-total-90-156",
     "code": "JD-JRS-156",
     "title": "FC Barcelona 25/26 Third Total 90 — Coral Orange",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3489,14 +3626,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-2526-home-jersey-157",
     "code": "JD-JRS-157",
     "title": "Chelsea 25/26 Home Jersey",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3511,14 +3649,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-2526-third-total-90-158",
     "code": "JD-JRS-158",
     "title": "Chelsea 25/26 Third Total 90 — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3533,14 +3672,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-away-kobe-player-159",
     "code": "JD-JRS-159",
     "title": "FC Barcelona 25/26 Away Player — Kobe Mamba",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3555,14 +3695,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-third-160",
     "code": "JD-JRS-160",
     "title": "Arsenal 25/26 Third",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3577,14 +3718,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-third-player-161",
     "code": "JD-JRS-161",
     "title": "Real Madrid 25/26 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3599,14 +3741,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-25-26-home-player-162",
     "code": "JD-JRS-162",
     "title": "AC Milan 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3621,14 +3764,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-originals-terrace-retro-yellow-pinstripe-163",
     "code": "JD-RET-163",
     "title": "Arsenal Originals Terrace Retro — Yellow Pinstripe",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3649,7 +3793,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-164",
     "title": "PSG 24/25 Fourth Player — Jordan Wings",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3664,14 +3809,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-24-25-third-player-165",
     "code": "JD-JRS-165",
     "title": "Real Madrid 24/25 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3686,14 +3832,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-25-26-third-player-166",
     "code": "JD-JRS-166",
     "title": "Bayern Munich 25/26 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3708,14 +3855,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-1990-92-away-retro-167",
     "code": "JD-RET-167",
     "title": "Manchester United 1990-92 Away Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3736,7 +3884,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-168",
     "title": "Manchester United 25/26 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3751,14 +3900,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-special-edition-player-white--169",
     "code": "JD-JRS-169",
     "title": "FC Barcelona 25/26 Special Edition Player — White & Gold",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3774,14 +3924,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-25-26-third-player-total-90-170",
     "code": "JD-JRS-170",
     "title": "Chelsea 25/26 Third Player — Total 90",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3796,14 +3947,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-special-edition-player-pastel-171",
     "code": "JD-JRS-171",
     "title": "FC Barcelona 25/26 Special Edition Player — Pastel Prism",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3818,14 +3970,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-originals-terrace-retro-red-pi-172",
     "code": "JD-RET-172",
     "title": "Manchester United Originals Terrace Retro — Red Pinstripe",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3846,7 +3999,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-173",
     "title": "Barcelona 25/26 Special Pink Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3861,14 +4015,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-2526-home-player-174",
     "code": "JD-JRS-174",
     "title": "Man City 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3883,14 +4038,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-diner-menu-special-player-175",
     "code": "JD-JRS-175",
     "title": "Real Madrid Diner Menu Special Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3905,14 +4061,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2526-total90-blue-pink-player-176",
     "code": "JD-JRS-176",
     "title": "Barcelona 25/26 Total 90 Pastel Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3927,14 +4084,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-2526-sash-sketch-player-177",
     "code": "JD-JRS-177",
     "title": "Man City 25/26 Sash Sketch Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3949,14 +4107,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2526-away-mamba-player-178",
     "code": "JD-JRS-178",
     "title": "Barcelona 25/26 Away Mamba Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3971,14 +4130,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-originals-teal-pinstripe-retro-179",
     "code": "JD-RET-179",
     "title": "Liverpool Originals Teal Pinstripe Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4000,7 +4160,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-180",
     "title": "PSG 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4015,14 +4176,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-originals-red-pinstripe-retro-181",
     "code": "JD-RET-181",
     "title": "Man Utd Originals Red Pinstripe Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4043,7 +4205,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-182",
     "title": "Newcastle 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4058,14 +4221,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ajax-2526-third-polo-player-183",
     "code": "JD-JRS-183",
     "title": "Ajax 25/26 Third Polo Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4080,14 +4244,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-2526-home-player-184",
     "code": "JD-JRS-184",
     "title": "Juventus 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4102,14 +4267,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-2526-third-coral-player-185",
     "code": "JD-JRS-185",
     "title": "Barcelona 25/26 Third Coral Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4124,14 +4290,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-2526-away-player-186",
     "code": "JD-JRS-186",
     "title": "Liverpool 25/26 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4146,14 +4313,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-25-26-away-player-187",
     "code": "JD-JRS-187",
     "title": "AC Milan 25/26 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4168,14 +4336,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-25-26-third-riptide-blue-188",
     "code": "JD-JRS-188",
     "title": "Inter Miami 25/26 Third — Riptide Blue",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4190,14 +4359,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-25-26-special-black-gold-player-189",
     "code": "JD-JRS-189",
     "title": "Liverpool 25/26 Special Edition — Black & Gold Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4212,14 +4382,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-third-highbury-white-190",
     "code": "JD-JRS-190",
     "title": "Arsenal 25/26 Third — Highbury White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4234,14 +4405,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-25-26-home-191",
     "code": "JD-JRS-191",
     "title": "Bayern Munich 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4256,14 +4428,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-away-lightning-navy-192",
     "code": "JD-JRS-192",
     "title": "Arsenal 25/26 Away — Lightning Navy",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4278,14 +4451,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-special-white-gold-player-193",
     "code": "JD-JRS-193",
     "title": "FC Barcelona 25/26 Special Edition — White & Gold Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4300,14 +4474,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-125th-anniversary-special-player-194",
     "code": "JD-JRS-194",
     "title": "Bayern Munich 125th Anniversary Special Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4322,14 +4497,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-lfstlr-retro-purple-chevron-195",
     "code": "JD-RET-195",
     "title": "Real Madrid LFSTLR Retro — Purple Chevron",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -4350,7 +4526,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-196",
     "title": "Manchester City 25/26 Away Player — Onyx Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4365,14 +4542,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-jordan-25-26-fourth-liquid-gold-marble-197",
     "code": "JD-JRS-197",
     "title": "PSG x Jordan 25/26 Fourth — Liquid Gold Marble",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4387,14 +4565,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-24-25-cactus-jack-black-player-198",
     "code": "JD-JRS-198",
     "title": "FC Barcelona 24/25 Special — Cactus Jack Black Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4409,14 +4588,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-home-199",
     "code": "JD-JRS-199",
     "title": "Arsenal 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4431,14 +4611,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-home-200",
     "code": "JD-JRS-200",
     "title": "Real Madrid 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4453,14 +4634,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-home-player-201",
     "code": "JD-JRS-201",
     "title": "FC Barcelona 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4475,14 +4657,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-25-26-third-player-202",
     "code": "JD-JRS-202",
     "title": "Chelsea 25/26 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4497,14 +4680,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "al-nassr-25-26-home-player-203",
     "code": "JD-JRS-203",
     "title": "Al Nassr 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4519,14 +4703,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-special-edition-player-204",
     "code": "JD-JRS-204",
     "title": "FC Barcelona Special Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4541,14 +4726,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-adidas-originals-diamond-retro-205",
     "code": "JD-RET-205",
     "title": "Bayern Munich Adidas Originals Diamond Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4569,7 +4755,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-206",
     "title": "Tottenham Hotspur 25/26 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4584,14 +4771,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-ice-blue-special-edition-player-207",
     "code": "JD-JRS-207",
     "title": "FC Barcelona Ice Blue Special Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4606,14 +4794,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-adidas-originals-purple-retro-208",
     "code": "JD-RET-208",
     "title": "Real Madrid Adidas Originals Purple Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4634,7 +4823,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-209",
     "title": "FC Barcelona x One Piece Luffy Special Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4649,14 +4839,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-25-26-home-player-210",
     "code": "JD-JRS-210",
     "title": "Manchester United 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4671,14 +4862,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-home-player-211",
     "code": "JD-JRS-211",
     "title": "Portugal 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4693,7 +4885,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-adidas-originals-track-jacket-cream-212",
@@ -4721,7 +4913,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-213",
     "title": "Portugal 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4736,14 +4929,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "india-adidas-originals-90s-retro-214",
     "code": "JD-RET-214",
     "title": "India Adidas Originals 90s Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4764,7 +4958,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-215",
     "title": "India Test Match Home Player — Dream11",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -4779,14 +4974,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-black-gold-special-edition-player-216",
     "code": "JD-JRS-216",
     "title": "Portugal Black & Gold Special Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4801,14 +4997,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "india-25-26-odi-home-player-217",
     "code": "JD-JRS-217",
     "title": "India 25/26 ODI Home Player (Apollo Tyres)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4823,14 +5020,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "india-25-26-test-polo-218",
     "code": "JD-JRS-218",
     "title": "India 25/26 Test Match Polo (Apollo Tyres)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4845,14 +5043,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-2008-ucl-final-moscow-ls-ronaldo-7-219",
     "code": "JD-RET-219",
     "title": "Man Utd 2008 UCL Final Moscow LS — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4874,7 +5073,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-220",
     "title": "Man Utd 07/08 UCL Home & Away LS Duo",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -4895,7 +5095,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-221",
     "title": "France 1998 World Cup Final Retro #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4916,7 +5117,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-222",
     "title": "Santos FC 2012 Centenary Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -4937,7 +5139,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-223",
     "title": "Real Madrid 17/18 UCL Home LS — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -4958,7 +5161,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-224",
     "title": "FC Barcelona 2015 UCL Final Berlin Home",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4979,7 +5183,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-225",
     "title": "Argentina 2014 World Cup Away — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -5000,7 +5205,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-226",
     "title": "Real Madrid 11/12 Home LS — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5022,7 +5228,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-227",
     "title": "Brasil 2002 World Cup Home #9",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -5043,7 +5250,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-228",
     "title": "Real Madrid 2017 UCL Final Cardiff Away LS — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5065,7 +5273,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-229",
     "title": "Argentina 2014 WC Final Away — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5086,7 +5295,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-230",
     "title": "Real Madrid 17/18 Home LS UCL",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -5107,7 +5317,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-231",
     "title": "France 1998 Home — Zidane #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5128,7 +5339,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-232",
     "title": "Santos 2012 Home — Neymar Jr #11",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -5149,7 +5361,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-233",
     "title": "AC Milan 06/07 Home LS — Kaka #22",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5171,7 +5384,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-234",
     "title": "AC Milan 2007 UCL Final Athens Away LS",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5192,7 +5406,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-235",
     "title": "Brazil 2002 WC Home — Ronaldo #9",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5213,7 +5428,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-236",
     "title": "Chelsea 11/12 Home UCL Final Munich — Drogba #11",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5235,7 +5451,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-237",
     "title": "Man Utd 07/08 Away LS UCL",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -5256,7 +5473,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-238",
     "title": "FC Barcelona 10/11 Home UCL — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5319,7 +5537,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-241",
     "title": "Man Utd 07/08 Home LS UCL — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5718,7 +5937,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-260",
     "title": "Manchester United 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5733,14 +5953,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-special-edition-pink-player-261",
     "code": "JD-JRS-261",
     "title": "FC Barcelona 25/26 Special Edition Pink Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5755,14 +5976,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-kobe-26-27-away-player-262",
     "code": "JD-JRS-262",
     "title": "FC Barcelona x Kobe 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5777,14 +5999,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-26-27-third-player-263",
     "code": "JD-JRS-263",
     "title": "Inter Miami 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5799,7 +6022,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-emirates-cream-sleeve-quarter-zip-264",
@@ -5893,7 +6116,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-268",
     "title": "AC Milan 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5908,14 +6132,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "aston-villa-26-27-home-player-269",
     "code": "JD-JRS-269",
     "title": "Aston Villa 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5930,14 +6155,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-away-player-270",
     "code": "JD-JRS-270",
     "title": "Bayern Munich 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5952,14 +6178,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-kobe-edition-player-271",
     "code": "JD-JRS-271",
     "title": "FC Barcelona 26/27 Kobe Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5974,14 +6201,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-emerald-third-player-272",
     "code": "JD-JRS-272",
     "title": "Real Madrid 26/27 Emerald Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5996,14 +6224,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-26-27-home-player-273",
     "code": "JD-JRS-273",
     "title": "PSG 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6018,14 +6247,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-home-player-274",
     "code": "JD-JRS-274",
     "title": "Inter Milan 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6040,14 +6270,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-player-275",
     "code": "JD-JRS-275",
     "title": "FC Barcelona 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6062,14 +6293,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-heritage-monogram-player-276",
     "code": "JD-JRS-276",
     "title": "Real Madrid 26/27 Heritage Monogram Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6084,14 +6316,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-away-champions-edition-player-277",
     "code": "JD-JRS-277",
     "title": "Spain 2026 Away Champions Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6106,14 +6339,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-third-player-278",
     "code": "JD-JRS-278",
     "title": "Chelsea 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6128,14 +6362,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-aqua-third-player-279",
     "code": "JD-JRS-279",
     "title": "FC Barcelona 26/27 Aqua Split Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6150,14 +6385,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "team-india-2026-player-jersey-280",
     "code": "JD-JRS-280",
     "title": "Team India 2026 Player Jersey",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6172,14 +6408,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-pl-champions-edition-281",
     "code": "JD-JRS-281",
     "title": "Arsenal 25/26 PL Champions Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6194,14 +6431,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2026-away-player-282",
     "code": "JD-JRS-282",
     "title": "Inter Miami 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6216,14 +6454,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-home-player-283",
     "code": "JD-JRS-283",
     "title": "AC Milan 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6238,14 +6477,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "norway-2026-third-whiteout-player-284",
     "code": "JD-JRS-284",
     "title": "Norway 2026 Third Whiteout Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6260,14 +6500,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "norway-2026-away-blackout-player-285",
     "code": "JD-JRS-285",
     "title": "Norway 2026 Away Blackout Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6282,14 +6523,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-player-286",
     "code": "JD-JRS-286",
     "title": "Manchester United 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6304,14 +6546,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-third-player-287",
     "code": "JD-JRS-287",
     "title": "Liverpool 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6326,14 +6569,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2026-third-player-288",
     "code": "JD-JRS-288",
     "title": "Inter Miami 2026 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6348,14 +6592,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-26-27-away-player-289",
     "code": "JD-JRS-289",
     "title": "Juventus 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6370,14 +6615,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "al-nassr-26-27-away-player-290",
     "code": "JD-JRS-290",
     "title": "Al Nassr 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6392,14 +6638,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-home-player-291",
     "code": "JD-JRS-291",
     "title": "Spain 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6414,14 +6661,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-third-player-292",
     "code": "JD-JRS-292",
     "title": "AC Milan 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6436,14 +6684,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-away-player-293",
     "code": "JD-JRS-293",
     "title": "Inter Milan 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6458,14 +6707,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-third-player-294",
     "code": "JD-JRS-294",
     "title": "Inter Milan 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6480,14 +6730,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2026-home-player-295",
     "code": "JD-JRS-295",
     "title": "Argentina 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6502,14 +6753,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-third-player-296",
     "code": "JD-JRS-296",
     "title": "Manchester United 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6524,14 +6776,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-away-player-297",
     "code": "JD-JRS-297",
     "title": "Manchester City 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6546,14 +6799,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-26-27-home-player-298",
     "code": "JD-JRS-298",
     "title": "Juventus 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6568,14 +6822,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-player-299",
     "code": "JD-JRS-299",
     "title": "Real Madrid 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6590,14 +6845,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-home-player-300",
     "code": "JD-JRS-300",
     "title": "Manchester City 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6612,14 +6868,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-away-player-301",
     "code": "JD-JRS-301",
     "title": "Manchester City 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6634,14 +6891,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-home-player-302",
     "code": "JD-JRS-302",
     "title": "Liverpool 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6656,14 +6914,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-retro-half-zip-polo-10-303",
     "code": "JD-RET-303",
     "title": "Real Madrid Retro Half-Zip Polo #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -6684,7 +6943,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-304",
     "title": "FC Barcelona x Kobe Retro Half-Zip Polo #10",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -6705,7 +6965,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-305",
     "title": "Manchester City 26/27 Home Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6720,14 +6981,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-kit-306",
     "code": "JD-JRS-306",
     "title": "Real Madrid 26/27 Away Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6742,14 +7004,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-kobe-mamba-third-kit-307",
     "code": "JD-JRS-307",
     "title": "FC Barcelona x Kobe 26/27 Third Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6764,14 +7027,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-kit-308",
     "code": "JD-JRS-308",
     "title": "Real Madrid 26/27 Home Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6786,14 +7050,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-26-27-away-polo-kit-309",
     "code": "JD-JRS-309",
     "title": "Inter Miami 26/27 Away Polo Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6808,14 +7073,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-home-kit-310",
     "code": "JD-JRS-310",
     "title": "Bayern Munich 26/27 Home Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6830,14 +7096,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-third-trefoil-kit-311",
     "code": "JD-JRS-311",
     "title": "Arsenal 26/27 Third Trefoil Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6852,14 +7119,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-third-trefoil-kit-312",
     "code": "JD-JRS-312",
     "title": "Bayern Munich 26/27 Third Trefoil Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6874,14 +7142,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-kit-313",
     "code": "JD-JRS-313",
     "title": "Manchester United 26/27 Away Kit (Jersey & Shorts)",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6896,14 +7165,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-away-kit-set-314",
     "code": "JD-JRS-314",
     "title": "Chelsea 26/27 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6918,14 +7188,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-kit-set-315",
     "code": "JD-JRS-315",
     "title": "FC Barcelona 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6940,14 +7211,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-kit-set-316",
     "code": "JD-JRS-316",
     "title": "Manchester United 26/27 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6962,14 +7234,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-third-kit-set-317",
     "code": "JD-JRS-317",
     "title": "Manchester City 26/27 Third Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -6984,14 +7257,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-third-kit-set-318",
     "code": "JD-JRS-318",
     "title": "Arsenal 26/27 Third Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7006,14 +7280,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-home-kit-set-319",
     "code": "JD-JRS-319",
     "title": "Manchester United 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7028,14 +7303,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-away-kit-set-320",
     "code": "JD-JRS-320",
     "title": "Liverpool 26/27 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7050,14 +7326,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-away-kit-set-321",
     "code": "JD-JRS-321",
     "title": "Arsenal 26/27 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7072,14 +7349,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-125th-anniversary-script-edition-322",
     "code": "JD-JRS-322",
     "title": "FC Barcelona 125th Anniversary — Script Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7094,14 +7372,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-third-323",
     "code": "JD-JRS-323",
     "title": "AC Milan 26/27 Third",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7116,14 +7395,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-324",
     "code": "JD-JRS-324",
     "title": "FC Barcelona 26/27 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7138,14 +7418,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-away-325",
     "code": "JD-JRS-325",
     "title": "Bayern Munich 26/27 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7160,14 +7441,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-away-326",
     "code": "JD-JRS-326",
     "title": "Manchester City 26/27 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7182,14 +7464,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-third-player-burgundy-327",
     "code": "JD-JRS-327",
     "title": "Real Madrid 26/27 Third Player — Burgundy",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7204,14 +7487,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "borussia-dortmund-26-27-away-328",
     "code": "JD-JRS-328",
     "title": "Borussia Dortmund 26/27 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7226,14 +7510,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-third-kit-set-329",
     "code": "JD-JRS-329",
     "title": "Arsenal 26/27 Third Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7248,14 +7533,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2012-away-ls-retro-330",
     "code": "JD-RET-330",
     "title": "Portugal 2012 Away LS Retro — Euro Semi-Final",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7276,7 +7562,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-331",
     "title": "Real Madrid 14/15 Third LS Retro — Yohji Dragon",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7297,7 +7584,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-332",
     "title": "Real Madrid 16/17 Away Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7318,7 +7606,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-333",
     "title": "Mexico 1998 Home Retro — Aztec Sun Stone",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7339,7 +7628,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-334",
     "title": "England 2006 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7360,7 +7650,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-335",
     "title": "Argentina 1986 Away Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7381,7 +7672,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-336",
     "title": "Mercedes-AMG Petronas F1 2026 Driver Jersey — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7396,14 +7688,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mercedes-f1-2026-team-jersey-white-337",
     "code": "JD-JRS-337",
     "title": "Mercedes-AMG Petronas F1 2026 Team Jersey — White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7418,14 +7711,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mercedes-f1-2026-team-jersey-black-338",
     "code": "JD-JRS-338",
     "title": "Mercedes-AMG Petronas F1 2026 Team Jersey — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7440,14 +7734,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "cadillac-f1-2026-polo-black-339",
     "code": "JD-JRS-339",
     "title": "Cadillac F1 2026 Team Polo — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7462,14 +7757,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "cadillac-f1-2026-polo-white-340",
     "code": "JD-JRS-340",
     "title": "Cadillac F1 2026 Team Polo — White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7484,14 +7780,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mclaren-f1-2026-papaya-camo-tee-341",
     "code": "JD-JRS-341",
     "title": "McLaren F1 2026 Papaya Camo Team Tee",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7506,14 +7803,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mclaren-mastercard-f1-2026-polo-342",
     "code": "JD-JRS-342",
     "title": "McLaren Mastercard F1 2026 Team Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7528,14 +7826,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ferrari-2026-f1-team-tee-343",
     "code": "JD-JRS-343",
     "title": "Scuderia Ferrari 2026 F1 Team Tee",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7550,14 +7849,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mclaren-mastercard-f1-2026-1000-gp-edition-tee-344",
     "code": "JD-JRS-344",
     "title": "McLaren Mastercard F1 2026 1000 GP Edition Tee",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7572,14 +7872,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "scuderia-ferrari-2026-team-zip-polo-345",
     "code": "JD-JRS-345",
     "title": "Scuderia Ferrari 2026 Team Zip Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7595,14 +7896,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-polo-white-346",
     "code": "JD-JRS-346",
     "title": "Mercedes-AMG Petronas F1 2026 Team Polo — White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7618,14 +7920,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "oracle-red-bull-racing-2026-team-polo-347",
     "code": "JD-JRS-347",
     "title": "Oracle Red Bull Racing 2026 Team Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7641,14 +7944,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "scuderia-ferrari-2026-special-edition-gradient-t-348",
     "code": "JD-JRS-348",
     "title": "Scuderia Ferrari 2026 Special Edition Gradient Tee",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7664,14 +7968,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "tgr-haas-f1-team-2026-team-tee-349",
     "code": "JD-JRS-349",
     "title": "TGR Haas F1 Team 2026 Team Tee",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7687,14 +7992,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "scuderia-ferrari-2026-team-tee-350",
     "code": "JD-JRS-350",
     "title": "Scuderia Ferrari 2026 Team Tee",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7709,14 +8015,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mclaren-mastercard-f1-2026-team-polo-351",
     "code": "JD-JRS-351",
     "title": "McLaren Mastercard F1 2026 Team Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7731,14 +8038,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-polo-black-352",
     "code": "JD-JRS-352",
     "title": "Mercedes-AMG Petronas F1 2026 Team Polo — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7753,14 +8061,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "cadillac-f1-team-2026-tommy-hilfiger-polo-353",
     "code": "JD-JRS-353",
     "title": "Cadillac Formula 1 Team 2026 Tommy Hilfiger Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7775,14 +8084,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-polo-black-354",
     "code": "JD-JRS-354",
     "title": "Mercedes-AMG Petronas F1 2026 Team Polo — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7797,14 +8107,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-jersey-white-355",
     "code": "JD-JRS-355",
     "title": "Mercedes-AMG Petronas F1 2026 Team Jersey — White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7819,14 +8130,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "cadillac-f1-2026-tommy-hilfiger-team-polo-black-356",
     "code": "JD-JRS-356",
     "title": "Cadillac F1 2026 Tommy Hilfiger Team Polo — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7841,14 +8153,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-cf-2026-away-polo-kit-set-black-357",
     "code": "JD-JRS-357",
     "title": "Inter Miami CF 2026 Away Polo Kit Set — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7863,14 +8176,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-trefoil-kit-set-blue-358",
     "code": "JD-JRS-358",
     "title": "Manchester United 26/27 Trefoil Kit Set — Blue",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7885,14 +8199,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-kit-set-359",
     "code": "JD-JRS-359",
     "title": "FC Barcelona 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7907,14 +8222,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-eusebio-special-edition-polo-black-360",
     "code": "JD-JRS-360",
     "title": "Portugal 2026 Eusebio Special Edition Polo — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7929,14 +8245,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-trefoil-polo-kit-set-white-361",
     "code": "JD-JRS-361",
     "title": "Bayern Munich 26/27 Trefoil Polo Kit Set — White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7951,14 +8268,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-24-25-away-player-black-362",
     "code": "JD-JRS-362",
     "title": "FC Barcelona 24/25 Away Player — Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7973,14 +8291,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2006-world-cup-away-retro-17-363",
     "code": "JD-RET-363",
     "title": "Portugal 2006 World Cup Away Retro — #17",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8001,7 +8320,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-364",
     "title": "FC Barcelona 26/27 Third Player — Aqua",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8016,14 +8336,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2006-world-cup-home-retro-11-365",
     "code": "JD-RET-365",
     "title": "Argentina 2006 World Cup Home Retro — #11",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8044,7 +8365,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-366",
     "title": "Al-Nassr 26/27 Home Player — Yellow",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8059,14 +8381,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-cf-2026-trefoil-jersey-white-367",
     "code": "JD-JRS-367",
     "title": "Inter Miami CF 2026 Trefoil Jersey — White",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8081,14 +8404,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-kobe-bryant-special-edition-purple--368",
     "code": "JD-JRS-368",
     "title": "FC Barcelona x Kobe Bryant Special Edition — Purple Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8103,14 +8427,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-player-369",
     "code": "JD-JRS-369",
     "title": "Real Madrid 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8125,14 +8450,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "usa-2026-world-cup-home-player-370",
     "code": "JD-JRS-370",
     "title": "USA 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8147,14 +8473,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-away-kobe-player-371",
     "code": "JD-JRS-371",
     "title": "FC Barcelona 26/27 Away Kobe Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8169,14 +8496,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "croatia-2026-world-cup-away-player-372",
     "code": "JD-JRS-372",
     "title": "Croatia 2026 World Cup Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8191,14 +8519,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-eusebio-special-edition-player-373",
     "code": "JD-JRS-373",
     "title": "Portugal Eusebio Special Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8213,14 +8542,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "netherlands-2026-world-cup-home-player-374",
     "code": "JD-JRS-374",
     "title": "Netherlands 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8235,14 +8565,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-world-cup-home-player-375",
     "code": "JD-JRS-375",
     "title": "Portugal 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8257,14 +8588,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-world-cup-home-player-376",
     "code": "JD-JRS-376",
     "title": "Germany 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8279,14 +8611,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "belgium-2026-world-cup-home-player-377",
     "code": "JD-JRS-377",
     "title": "Belgium 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8301,14 +8634,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2026-world-cup-home-player-378",
     "code": "JD-JRS-378",
     "title": "Italy 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8323,14 +8657,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mexico-de-oro-special-edition-player-379",
     "code": "JD-JRS-379",
     "title": "Mexico de Oro Special Edition Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8345,14 +8680,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2026-world-cup-away-player-380",
     "code": "JD-JRS-380",
     "title": "Argentina 2026 World Cup Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8367,14 +8703,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-world-cup-away-jordan-player-381",
     "code": "JD-JRS-381",
     "title": "Brazil 2026 World Cup Away Jordan Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8389,14 +8726,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-world-cup-away-player-382",
     "code": "JD-JRS-382",
     "title": "Germany 2026 World Cup Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8411,14 +8749,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "france-2026-world-cup-home-player-383",
     "code": "JD-JRS-383",
     "title": "France 2026 World Cup Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8433,14 +8772,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "turkey-24-25-home-player-384",
     "code": "JD-JRS-384",
     "title": "Turkey 24/25 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8455,14 +8795,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-24-25-home-player-385",
     "code": "JD-JRS-385",
     "title": "Brazil 24/25 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8477,14 +8818,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-away-player-386",
     "code": "JD-JRS-386",
     "title": "Portugal 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8499,14 +8841,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mexico-2025-de-oro-authentic-387",
     "code": "JD-JRS-387",
     "title": "Mexico 2025 De Oro Authentic",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8521,14 +8864,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-04-06-home-retro-388",
     "code": "JD-RET-388",
     "title": "Man United 04/06 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8549,7 +8893,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-389",
     "title": "Real Madrid 16/17 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8570,7 +8915,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-390",
     "title": "Real Madrid 17/18 Home UCL Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8591,7 +8937,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-391",
     "title": "Real Madrid 14/15 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8612,7 +8959,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-392",
     "title": "Real Madrid 16/17 Away Cardiff Final LS",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8633,7 +8981,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-393",
     "title": "Real Madrid 13/14 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8654,7 +9003,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-394",
     "title": "Real Madrid 14/15 Away Pink Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8675,7 +9025,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-395",
     "title": "Real Madrid 12/13 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8696,7 +9047,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-396",
     "title": "Real Madrid 17/18 Away Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8717,7 +9069,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-397",
     "title": "Real Madrid 16/17 GK Black Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8738,7 +9091,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-398",
     "title": "Man United 09/10 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8759,7 +9113,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-399",
     "title": "Portugal 2004 Euro Home Retro — Ronaldo #17",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8780,7 +9135,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-400",
     "title": "Manchester United 08/09 Third LS Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8801,7 +9157,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-401",
     "title": "Real Madrid 14/15 Away Pink Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8822,7 +9179,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-402",
     "title": "Japan 1998 Away Retro — Stussy Edition",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8843,7 +9201,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-403",
     "title": "Real Madrid 06/07 Home LS Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8864,7 +9223,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-404",
     "title": "Portugal Euro 2016 Final LS Retro — #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8885,7 +9245,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-405",
     "title": "Sporting CP 02/03 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8906,7 +9267,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-406",
     "title": "Real Madrid 14/15 Third Yohji Dragon LS Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8927,7 +9289,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-407",
     "title": "Portugal Euro 2012 Away LS Retro — #7",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8948,7 +9311,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-RET-408",
     "title": "Manchester United 06/07 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8969,7 +9333,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-409",
     "title": "Real Madrid Dragon Concept Special Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8984,14 +9349,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-25-26-away-kit-set-410",
     "code": "JD-JRS-410",
     "title": "Chelsea 25/26 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9006,14 +9372,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-anime-vegeta-concept-kit-set-411",
     "code": "JD-JRS-411",
     "title": "Japan Anime Vegeta Concept Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9028,14 +9395,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-home-kit-set-412",
     "code": "JD-JRS-412",
     "title": "Manchester City 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9050,14 +9418,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-kit-set-413",
     "code": "JD-JRS-413",
     "title": "Real Madrid 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9072,14 +9441,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-away-kobe-mamba-414",
     "code": "JD-JRS-414",
     "title": "FC Barcelona 25/26 Away — Kobe Mamba",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9094,14 +9464,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2026-home-azzurri-laurel-415",
     "code": "JD-JRS-415",
     "title": "Italy 2026 Home — Azzurri Laurel",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9116,14 +9487,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-aurora-ivy-trefoil-416",
     "code": "JD-JRS-416",
     "title": "Real Madrid 26/27 Away — Aurora Ivy Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9138,14 +9510,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-home-geometric-red-417",
     "code": "JD-JRS-417",
     "title": "Liverpool 26/27 Home — Geometric Red",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9160,14 +9533,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-third-highbury-polo-418",
     "code": "JD-JRS-418",
     "title": "Arsenal 25/26 Third — Highbury Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9182,14 +9556,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-home-heritage-lion-polo-419",
     "code": "JD-JRS-419",
     "title": "Chelsea 26/27 Home — Heritage Lion Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9204,14 +9579,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-away-kobe-shadow-420",
     "code": "JD-JRS-420",
     "title": "FC Barcelona 26/27 Away — Kobe Shadow",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9226,14 +9602,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-away-midnight-volt-421",
     "code": "JD-JRS-421",
     "title": "Real Madrid 25/26 Away — Midnight Volt",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9248,14 +9625,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-26-27-home-gold-heritage-polo-422",
     "code": "JD-JRS-422",
     "title": "Juventus 26/27 Home — Gold Heritage Polo",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9270,14 +9648,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-away-bruised-navy-trefoil-423",
     "code": "JD-JRS-423",
     "title": "Arsenal 26/27 Away — Bruised Navy Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9292,14 +9671,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-away-heritage-shield-trefoil-424",
     "code": "JD-JRS-424",
     "title": "Liverpool 26/27 Away — Heritage Shield Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9314,14 +9694,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-home-milano-zig-zag-425",
     "code": "JD-JRS-425",
     "title": "Inter Milan 26/27 Home — Milano Zig-Zag",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9336,14 +9717,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-home-emirates-xx-426",
     "code": "JD-JRS-426",
     "title": "Arsenal 26/27 Home — Emirates XX",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9358,14 +9740,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-home-atlantic-wave-427",
     "code": "JD-JRS-427",
     "title": "Portugal 2026 Home — Atlantic Wave",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9380,14 +9763,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-22-23-away-black-gold-cannon-428",
     "code": "JD-JRS-428",
     "title": "Arsenal 22/23 Away — Black & Gold Cannon",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9402,14 +9786,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-25-26-black-yellow-kit-429",
     "code": "JD-JRS-429",
     "title": "Chelsea Black & Yellow Match Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9424,14 +9809,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-25-26-charcoal-polo-kit-430",
     "code": "JD-JRS-430",
     "title": "Inter Miami Charcoal Polo Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9446,14 +9832,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-26-27-home-kit-431",
     "code": "JD-JRS-431",
     "title": "Man United 26/27 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9468,14 +9855,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-trefoil-away-kit-432",
     "code": "JD-JRS-432",
     "title": "Bayern Munich Trefoil Away Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9490,14 +9878,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-25-26-home-kit-433",
     "code": "JD-JRS-433",
     "title": "AC Milan 25/26 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9512,14 +9901,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-hechter-home-kit-434",
     "code": "JD-JRS-434",
     "title": "PSG Classic Hechter Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9534,14 +9924,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-25-26-away-gradient-kit-435",
     "code": "JD-JRS-435",
     "title": "PSG 25/26 Away Gradient Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9556,14 +9947,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-home-kit-436",
     "code": "JD-JRS-436",
     "title": "FC Barcelona 25/26 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9578,14 +9970,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-worker-bee-edition-kit-437",
     "code": "JD-JRS-437",
     "title": "Man City Worker Bee Edition Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9600,14 +9993,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-emerald-trefoil-kit-438",
     "code": "JD-JRS-438",
     "title": "Arsenal Emerald Trefoil Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9622,14 +10016,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-pinstripe-away-kit-439",
     "code": "JD-JRS-439",
     "title": "Inter Milan Pinstripe Away Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9644,14 +10039,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-yellow-blue-away-kit-440",
     "code": "JD-JRS-440",
     "title": "Arsenal Yellow & Blue Away Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9666,14 +10062,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "borussia-dortmund-25-26-blackout-kit-441",
     "code": "JD-JRS-441",
     "title": "Borussia Dortmund 25/26 Blackout Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9688,14 +10085,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-25-26-third-kit-442",
     "code": "JD-JRS-442",
     "title": "Man United 25/26 Third Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9710,14 +10108,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-blm-special-edition-kit-443",
     "code": "JD-JRS-443",
     "title": "Real Madrid BLM Special Edition Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9732,14 +10131,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-great-wave-concept-kit-set-444",
     "code": "JD-JRS-444",
     "title": "Japan Great Wave Concept Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9754,14 +10154,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-away-kit-set-445",
     "code": "JD-JRS-445",
     "title": "Arsenal 25/26 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9776,14 +10177,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-home-kit-set-446",
     "code": "JD-JRS-446",
     "title": "Bayern Munich 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9798,14 +10200,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-home-kit-set-447",
     "code": "JD-JRS-447",
     "title": "FC Barcelona 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9820,14 +10223,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-away-kit-set-448",
     "code": "JD-JRS-448",
     "title": "Spain 2026 Away Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9842,14 +10246,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ajax-25-26-third-kit-set-449",
     "code": "JD-JRS-449",
     "title": "Ajax 25/26 Third Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9864,14 +10269,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-black-gold-special-kit-set-450",
     "code": "JD-JRS-450",
     "title": "Portugal 2026 Black & Gold Special Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9886,14 +10292,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-player-451",
     "code": "JD-JRS-451",
     "title": "FC Barcelona 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9908,14 +10315,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-25-26-home-kit-set-452",
     "code": "JD-JRS-452",
     "title": "Manchester United 25/26 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9930,14 +10338,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-crimson-brushstroke-kit-set-453",
     "code": "JD-JRS-453",
     "title": "FC Barcelona Crimson Brushstroke Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9952,14 +10361,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-messi-sunburst-special-edition-454",
     "code": "JD-JRS-454",
     "title": "Argentina Messi Sunburst Special Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9975,7 +10385,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-originals-retro-track-jacket-455",
@@ -10535,7 +10945,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-480",
     "title": "Germany 2026 Away Player — Navy & Mint",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10550,14 +10961,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-away-player-ocean-wave-481",
     "code": "JD-JRS-481",
     "title": "Portugal 2026 Away Player — Ocean Wave",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10572,14 +10984,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-jordan-away-player-midnight-blue-482",
     "code": "JD-JRS-482",
     "title": "Brazil 2026 Jordan Away Player — Midnight Blue",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10594,14 +11007,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2026-away-player-black-sky-483",
     "code": "JD-JRS-483",
     "title": "Argentina 2026 Away Player — Black & Sky",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10616,14 +11030,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "mexico-2025-mexico-de-oro-player-black-gold-484",
     "code": "JD-JRS-484",
     "title": "Mexico 2025 'México de Oro' Player — Black & Gold",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10638,14 +11053,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-home-player-485",
     "code": "JD-JRS-485",
     "title": "Germany 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10660,14 +11076,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "italy-2026-home-player-azzurri-laurel-486",
     "code": "JD-JRS-486",
     "title": "Italy 2026 Home Player — Azzurri Laurel",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10682,14 +11099,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-eusebio-1966-special-edition-player-bla-487",
     "code": "JD-JRS-487",
     "title": "Portugal Eusébio 1966 Special Edition Player — Black & Gold",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10704,14 +11122,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "usa-2026-away-player-midnight-stars-488",
     "code": "JD-JRS-488",
     "title": "USA 2026 Away Player — Midnight Stars",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10726,14 +11145,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "norway-2026-away-player-blackout-489",
     "code": "JD-JRS-489",
     "title": "Norway 2026 Away Player — Blackout",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10748,14 +11168,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "france-2026-home-player-490",
     "code": "JD-JRS-490",
     "title": "France 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10771,14 +11192,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "belgium-2026-home-player-491",
     "code": "JD-JRS-491",
     "title": "Belgium 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10793,14 +11215,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "turkey-2026-home-player-492",
     "code": "JD-JRS-492",
     "title": "Turkey 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10815,14 +11238,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-home-player-493",
     "code": "JD-JRS-493",
     "title": "Portugal 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10837,14 +11261,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "netherlands-2026-home-player-494",
     "code": "JD-JRS-494",
     "title": "Netherlands 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10859,14 +11284,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "croatia-2026-away-player-495",
     "code": "JD-JRS-495",
     "title": "Croatia 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10881,14 +11307,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "uruguay-2026-away-player-496",
     "code": "JD-JRS-496",
     "title": "Uruguay 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10903,14 +11330,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-home-player-497",
     "code": "JD-JRS-497",
     "title": "Brazil 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10925,14 +11353,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "usa-2026-home-player-498",
     "code": "JD-JRS-498",
     "title": "USA 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10947,14 +11376,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-home-fan-499",
     "code": "JD-JRS-499",
     "title": "Portugal 2026 Home Fan",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -10969,14 +11399,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-home-fan-500",
     "code": "JD-JRS-500",
     "title": "Brazil 2026 Home Fan",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -10991,14 +11422,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2026-home-player-501",
     "code": "JD-JRS-501",
     "title": "Argentina 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11013,14 +11445,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-home-fan-502",
     "code": "JD-JRS-502",
     "title": "Spain 2026 Home Fan",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11035,14 +11468,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-home-player-503",
     "code": "JD-JRS-503",
     "title": "Germany 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11057,14 +11491,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2026-away-player-504",
     "code": "JD-JRS-504",
     "title": "Argentina 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11079,14 +11514,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-pantera-negra-player-505",
     "code": "JD-JRS-505",
     "title": "Portugal 2026 Pantera Negra Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11101,14 +11537,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-away-506",
     "code": "JD-JRS-506",
     "title": "Portugal 2026 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11123,14 +11560,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "england-2026-away-507",
     "code": "JD-JRS-507",
     "title": "England 2026 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11145,14 +11583,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "brazil-2026-jordan-away-508",
     "code": "JD-JRS-508",
     "title": "Brazil 2026 Jordan Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11167,14 +11606,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-kobe-mamba-away-509",
     "code": "JD-JRS-509",
     "title": "FC Barcelona 26/27 Kobe Mamba Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11189,14 +11629,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "germany-2026-away-player-510",
     "code": "JD-JRS-510",
     "title": "Germany 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11211,14 +11652,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-away-player-511",
     "code": "JD-JRS-511",
     "title": "Manchester City 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11233,14 +11675,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-home-512",
     "code": "JD-JRS-512",
     "title": "AC Milan 26/27 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11255,14 +11698,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-home-player-513",
     "code": "JD-JRS-513",
     "title": "Chelsea 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11277,14 +11721,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-player-514",
     "code": "JD-JRS-514",
     "title": "Real Madrid 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11299,14 +11744,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-away-player-515",
     "code": "JD-JRS-515",
     "title": "Chelsea 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11321,14 +11767,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-home-player-516",
     "code": "JD-JRS-516",
     "title": "Arsenal 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11343,14 +11790,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-player-517",
     "code": "JD-JRS-517",
     "title": "Manchester United 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11365,14 +11813,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "borussia-dortmund-26-27-home-518",
     "code": "JD-JRS-518",
     "title": "Borussia Dortmund 26/27 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11387,14 +11836,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-player-519",
     "code": "JD-JRS-519",
     "title": "Real Madrid 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11409,14 +11859,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-away-player-520",
     "code": "JD-JRS-520",
     "title": "Manchester City 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11431,14 +11882,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-home-player-521",
     "code": "JD-JRS-521",
     "title": "Manchester United 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11453,14 +11905,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-bayern-munich-26-27-away-player-522",
     "code": "JD-JRS-522",
     "title": "FC Bayern Munich 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11475,14 +11928,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-away-player-523",
     "code": "JD-JRS-523",
     "title": "AC Milan 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11497,14 +11951,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-home-player-524",
     "code": "JD-JRS-524",
     "title": "Manchester City 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11519,14 +11974,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-third-player-525",
     "code": "JD-JRS-525",
     "title": "Arsenal 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11541,14 +11997,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-third-player-526",
     "code": "JD-JRS-526",
     "title": "Real Madrid 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11563,14 +12020,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-bayern-munich-26-27-home-player-527",
     "code": "JD-JRS-527",
     "title": "FC Bayern Munich 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11585,14 +12043,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-player-528",
     "code": "JD-JRS-528",
     "title": "Manchester United 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11607,14 +12066,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-25-26-away-kids-kit-529",
     "code": "JD-JRS-529",
     "title": "Chelsea 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11629,14 +12089,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-home-player-530",
     "code": "JD-JRS-530",
     "title": "FC Barcelona 25/26 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11651,14 +12112,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-24-25-fourth-jordan-wings-kids-kit-531",
     "code": "JD-JRS-531",
     "title": "PSG 24/25 Fourth Jordan Wings Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11673,14 +12135,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-25-26-home-kids-kit-532",
     "code": "JD-JRS-532",
     "title": "Manchester City 25/26 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11695,14 +12158,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-one-piece-luffy-edition-kids-kit-533",
     "code": "JD-JRS-533",
     "title": "Japan x One Piece Luffy Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11717,14 +12181,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-away-mamba-kids-kit-534",
     "code": "JD-JRS-534",
     "title": "FC Barcelona 25/26 Away Mamba Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11739,14 +12204,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2025-third-kids-kit-535",
     "code": "JD-JRS-535",
     "title": "Inter Miami 2025 Third Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11761,14 +12227,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-pink-dragon-special-kids-kit-536",
     "code": "JD-JRS-536",
     "title": "Real Madrid Pink Dragon Special Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11783,14 +12250,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-25-26-home-kids-kit-537",
     "code": "JD-JRS-537",
     "title": "Liverpool 25/26 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11805,14 +12273,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-tokyo-heritage-special-kids-kit-538",
     "code": "JD-JRS-538",
     "title": "Japan Tokyo Heritage Special Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11827,14 +12296,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-red-white-radial-kids-kit-539",
     "code": "JD-JRS-539",
     "title": "FC Barcelona 25/26 Red-White Radial Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11849,14 +12319,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "cristiano-ronaldo-career-mashup-kids-kit-540",
     "code": "JD-JRS-540",
     "title": "Cristiano Ronaldo Career Mashup Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11871,14 +12342,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-25-26-away-kids-kit-541",
     "code": "JD-JRS-541",
     "title": "AC Milan 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11893,14 +12365,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "al-nassr-25-26-away-70-years-kids-kit-542",
     "code": "JD-JRS-542",
     "title": "Al-Nassr 25/26 Away 70 Years Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11915,14 +12388,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-25-26-home-kids-kit-543",
     "code": "JD-JRS-543",
     "title": "Juventus 25/26 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11937,14 +12411,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-fire-ice-warrior-special-kids-kit-544",
     "code": "JD-JRS-544",
     "title": "Japan Fire & Ice Warrior Special Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -11959,14 +12434,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-25-26-third-total-90-kids-kit-545",
     "code": "JD-JRS-545",
     "title": "FC Barcelona 25/26 Third Total 90 Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -11981,14 +12457,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-125th-anniversary-retro-kids-kit-546",
     "code": "JD-RET-546",
     "title": "FC Barcelona 125th Anniversary Retro Kids Kit",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12009,7 +12486,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-547",
     "title": "Tottenham Hotspur 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12024,14 +12502,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-dragon-ball-goku-ssj3-kids-kit-548",
     "code": "JD-JRS-548",
     "title": "Japan Dragon Ball Goku SSJ3 Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -12046,14 +12525,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-away-kids-kit-549",
     "code": "JD-JRS-549",
     "title": "Arsenal 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12068,14 +12548,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-home-kids-kit-550",
     "code": "JD-JRS-550",
     "title": "Real Madrid 25/26 Home Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12090,14 +12571,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-24-25-away-kids-kit-551",
     "code": "JD-JRS-551",
     "title": "FC Barcelona 24/25 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -12112,14 +12594,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "sporting-cp-02-03-home-retro-kids-kit-552",
     "code": "JD-RET-552",
     "title": "Sporting CP 02/03 Home Retro Kids Kit",
     "category": "retros",
-    "price": 3999,
+    "price": 1399,
+    "originalPrice": 3999,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -12140,7 +12623,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-553",
     "title": "FC Barcelona Pink Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12155,14 +12639,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-naruto-sasuke-special-edition-kids-kit-554",
     "code": "JD-JRS-554",
     "title": "Japan x Naruto & Sasuke Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12177,14 +12662,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-dragon-ball-sakura-kids-kit-555",
     "code": "JD-JRS-555",
     "title": "Japan x Dragon Ball Sakura Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12199,14 +12685,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-25-26-away-kids-kit-556",
     "code": "JD-JRS-556",
     "title": "Manchester United 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12221,14 +12708,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-white-pink-dragon-kids-kit-557",
     "code": "JD-JRS-557",
     "title": "Real Madrid White & Pink Dragon Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12243,14 +12731,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-25-26-third-kids-kit-558",
     "code": "JD-JRS-558",
     "title": "Manchester United 25/26 Third Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12265,14 +12754,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-black-red-special-edition-kids-kit-559",
     "code": "JD-JRS-559",
     "title": "FC Barcelona Black & Red Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12287,14 +12777,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "france-navy-splatter-special-edition-kids-kit-560",
     "code": "JD-JRS-560",
     "title": "France Navy Splatter Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12309,14 +12800,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-white-navy-dragon-kids-kit-561",
     "code": "JD-JRS-561",
     "title": "Real Madrid White & Navy Dragon Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12331,14 +12823,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-dragon-ball-manga-goku-kids-kit-562",
     "code": "JD-JRS-562",
     "title": "Japan x Dragon Ball Manga Goku Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12353,14 +12846,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-25-26-away-kids-kit-563",
     "code": "JD-JRS-563",
     "title": "Manchester City 25/26 Away Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12375,14 +12869,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-dragon-special-kids-kit-564",
     "code": "JD-JRS-564",
     "title": "Real Madrid Dragon Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -12397,14 +12892,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "japan-goku-manga-special-kids-kit-565",
     "code": "JD-JRS-565",
     "title": "Japan Goku Manga Special Edition Kids Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -12419,14 +12915,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-25-26-away-566",
     "code": "JD-JRS-566",
     "title": "Manchester United 25/26 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12441,14 +12938,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-25-26-away-567",
     "code": "JD-JRS-567",
     "title": "Inter Miami 25/26 Away",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12463,14 +12961,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-25-26-home-play-edition-568",
     "code": "JD-JRS-568",
     "title": "FC Barcelona 25/26 Home — Play Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12485,14 +12984,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-25-26-home-569",
     "code": "JD-JRS-569",
     "title": "Manchester City 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12507,14 +13007,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-third-570",
     "code": "JD-JRS-570",
     "title": "Real Madrid 25/26 Third",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12529,14 +13030,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-25-26-home-571",
     "code": "JD-JRS-571",
     "title": "Inter Miami 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12551,14 +13053,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-25-26-home-572",
     "code": "JD-JRS-572",
     "title": "Real Madrid 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12573,14 +13076,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-25-26-home-573",
     "code": "JD-JRS-573",
     "title": "FC Barcelona 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12595,14 +13099,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-25-26-home-574",
     "code": "JD-JRS-574",
     "title": "Manchester United 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12617,14 +13122,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-25-26-home-575",
     "code": "JD-JRS-575",
     "title": "Inter Milan 25/26 Home",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12639,7 +13145,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-24-25-nike-windrunner-jacket-576",
@@ -13113,7 +13619,8 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-598",
     "title": "Man United 26/27 Home Kit Set — Red/Black",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13128,14 +13635,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-charcoal-volt-kit-set-599",
     "code": "JD-JRS-599",
     "title": "Chelsea Charcoal & Volt Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13150,14 +13658,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "india-2026-adidas-player-version-jersey-600",
     "code": "JD-JRS-600",
     "title": "India 2026 Adidas T20 Player Version Jersey",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13172,14 +13681,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-trefoil-white-kit-set-601",
     "code": "JD-JRS-601",
     "title": "Bayern Munich 26/27 Trefoil White Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13194,14 +13704,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2026-black-player-version-jersey-602",
     "code": "JD-JRS-602",
     "title": "Inter Miami 2026 Black & Pink Player Version",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13216,14 +13727,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-26-27-teal-split-player-version-603",
     "code": "JD-JRS-603",
     "title": "FC Barcelona 26/27 Teal Split Player Version",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13238,14 +13750,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-home-player-604",
     "code": "JD-JRS-604",
     "title": "AC Milan 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13260,14 +13773,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-25-26-pl-champions-special-edition-605",
     "code": "JD-JRS-605",
     "title": "Arsenal 25/26 PL Champions Special Edition",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13282,14 +13796,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-26-27-away-player-606",
     "code": "JD-JRS-606",
     "title": "Juventus 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13304,14 +13819,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-away-player-607",
     "code": "JD-JRS-607",
     "title": "Manchester United 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13326,14 +13842,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "norway-2026-away-blackout-player-608",
     "code": "JD-JRS-608",
     "title": "Norway 2026 Away Blackout Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13348,14 +13865,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-away-player-609",
     "code": "JD-JRS-609",
     "title": "Spain 2026 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13370,14 +13888,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "norway-2026-third-whiteout-player-610",
     "code": "JD-JRS-610",
     "title": "Norway 2026 Third Whiteout Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13392,14 +13911,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2026-third-cenit-player-611",
     "code": "JD-JRS-611",
     "title": "Inter Miami 2026 Third Cenit Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13414,14 +13934,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-whiteout-monogram-player-612",
     "code": "JD-JRS-612",
     "title": "Real Madrid 26/27 Whiteout Monogram Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13436,14 +13957,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "al-nassr-26-27-away-player-613",
     "code": "JD-JRS-613",
     "title": "Al-Nassr 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13458,14 +13980,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-away-player-614",
     "code": "JD-JRS-614",
     "title": "Inter Milan 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13480,14 +14003,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-home-player-615",
     "code": "JD-JRS-615",
     "title": "Spain 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13502,14 +14026,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "argentina-2026-home-player-616",
     "code": "JD-JRS-616",
     "title": "Argentina 2026 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13524,14 +14049,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-third-player-617",
     "code": "JD-JRS-617",
     "title": "AC Milan 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13546,14 +14072,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-third-player-618",
     "code": "JD-JRS-618",
     "title": "Liverpool 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13568,14 +14095,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-away-player-619",
     "code": "JD-JRS-619",
     "title": "Chelsea 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13590,14 +14118,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-third-player-620",
     "code": "JD-JRS-620",
     "title": "Inter Milan 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13612,14 +14141,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-player-621",
     "code": "JD-JRS-621",
     "title": "Real Madrid 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13634,14 +14164,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-third-player-622",
     "code": "JD-JRS-622",
     "title": "Real Madrid 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13656,14 +14187,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-26-27-away-player-623",
     "code": "JD-JRS-623",
     "title": "Manchester City 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13678,14 +14210,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-utd-26-27-third-player-624",
     "code": "JD-JRS-624",
     "title": "Manchester United 26/27 Third Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13700,14 +14233,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "juventus-26-27-home-player-625",
     "code": "JD-JRS-625",
     "title": "Juventus 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13722,14 +14256,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-26-27-home-player-626",
     "code": "JD-JRS-626",
     "title": "FC Barcelona 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13744,14 +14279,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "barcelona-kobe-26-27-away-player-627",
     "code": "JD-JRS-627",
     "title": "FC Barcelona x Kobe 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13766,14 +14302,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "psg-26-27-home-player-628",
     "code": "JD-JRS-628",
     "title": "PSG 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13788,14 +14325,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-26-27-home-player-629",
     "code": "JD-JRS-629",
     "title": "Manchester City 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -13810,14 +14348,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-home-player-630",
     "code": "JD-JRS-630",
     "title": "Liverpool 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13832,14 +14371,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "aston-villa-26-27-home-player-631",
     "code": "JD-JRS-631",
     "title": "Aston Villa 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -13854,14 +14394,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-away-player-632",
     "code": "JD-JRS-632",
     "title": "AC Milan 26/27 Away Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13876,14 +14417,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-milan-26-27-home-player-633",
     "code": "JD-JRS-633",
     "title": "Inter Milan 26/27 Home Player",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13898,14 +14440,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-26-27-third-ai-creator-player-634",
     "code": "JD-JRS-634",
     "title": "Manchester City 26/27 Third Player — AI Creator",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13920,14 +14463,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "borussia-dortmund-26-27-home-kit-set-635",
     "code": "JD-JRS-635",
     "title": "Borussia Dortmund 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -13942,14 +14486,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-away-trefoil-player-636",
     "code": "JD-JRS-636",
     "title": "Bayern Munich 26/27 Away Player — Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13964,14 +14509,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "inter-miami-2026-away-polo-kit-set-637",
     "code": "JD-JRS-637",
     "title": "Inter Miami 2026 Away Polo Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -13986,14 +14532,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-26-27-home-kit-set-638",
     "code": "JD-JRS-638",
     "title": "Manchester City 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -14008,14 +14555,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-pantera-negra-special-kit-set-639",
     "code": "JD-JRS-639",
     "title": "Portugal 2026 Pantera Negra Special Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14030,14 +14578,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-third-maroon-kit-set-640",
     "code": "JD-JRS-640",
     "title": "Real Madrid 26/27 Third Kit Set — Burgundy",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -14052,14 +14601,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "chelsea-26-27-away-black-yellow-kit-set-641",
     "code": "JD-JRS-641",
     "title": "Chelsea 26/27 Away Kit Set — Black Gold",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14074,14 +14624,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-26-27-third-rose-kit-set-642",
     "code": "JD-JRS-642",
     "title": "Manchester United 26/27 Third Kit Set — Ivory Rose",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14096,14 +14647,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-home-kit-set-643",
     "code": "JD-JRS-643",
     "title": "Bayern Munich 26/27 Home Kit Set",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -14118,14 +14670,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-away-trefoil-kit-set-644",
     "code": "JD-JRS-644",
     "title": "Arsenal 26/27 Away Kit Set — Navy Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14140,14 +14693,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-city-26-27-third-ai-creator-kit-set-645",
     "code": "JD-JRS-645",
     "title": "Manchester City 26/27 Third Kit Set — AI Creator",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -14162,14 +14716,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-away-green-trefoil-kit-set-646",
     "code": "JD-JRS-646",
     "title": "Real Madrid 26/27 Away Kit Set — Pine Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14184,14 +14739,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "liverpool-26-27-away-white-trefoil-kit-set-647",
     "code": "JD-JRS-647",
     "title": "Liverpool 26/27 Away Kit Set — White Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14206,14 +14762,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "man-united-26-27-away-blue-trefoil-kit-set-648",
     "code": "JD-JRS-648",
     "title": "Manchester United 26/27 Away Kit Set — Blue Trefoil",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14228,14 +14785,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "arsenal-26-27-third-kit-649",
     "code": "JD-JRS-649",
     "title": "Arsenal 26/27 Third Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14250,14 +14808,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "bayern-munich-26-27-away-kit-650",
     "code": "JD-JRS-650",
     "title": "Bayern Munich 26/27 Away Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14272,14 +14831,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-united-26-27-home-kit-651",
     "code": "JD-JRS-651",
     "title": "Manchester United 26/27 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14294,14 +14854,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "fc-barcelona-26-27-home-kit-652",
     "code": "JD-JRS-652",
     "title": "FC Barcelona 26/27 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14316,14 +14877,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "ac-milan-26-27-home-kit-653",
     "code": "JD-JRS-653",
     "title": "AC Milan 26/27 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14338,14 +14900,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "portugal-2026-home-kit-654",
     "code": "JD-JRS-654",
     "title": "Portugal 2026 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14360,14 +14923,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "real-madrid-26-27-home-kit-655",
     "code": "JD-JRS-655",
     "title": "Real Madrid 26/27 Home Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14382,14 +14946,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "spain-2026-away-kit-656",
     "code": "JD-JRS-656",
     "title": "Spain 2026 Away Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14404,14 +14969,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   },
   {
     "id": "manchester-city-26-27-away-kit-657",
     "code": "JD-JRS-657",
     "title": "Manchester City 26/27 Away Kit",
     "category": "jerseys",
-    "price": 2699,
+    "price": 1399,
+    "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -14426,7 +14992,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Eligible for Buy 2 Jerseys for ₹4,699"
+    "accentNote": "XMAS SALE — Flat ₹1,399"
   }
 ];
 

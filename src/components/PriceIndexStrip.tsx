@@ -66,7 +66,7 @@ export function PriceIndexStrip({
                     isActive ? 'text-[#F8F8F6]/90' : 'text-[#0B0B0C]/80'
                   }`}
                 >
-                  Starting {formatINR(item.startingPrice)}
+                  {item.pricePrefix ?? 'Starting'} {formatINR(item.startingPrice)}
                 </span>
               </div>
             </button>

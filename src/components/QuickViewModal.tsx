@@ -131,7 +131,9 @@ export function QuickViewModal({
               )}
               {product.originalPrice ? (
                 <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-[#0B0B0C]">
-                  XMAS SALE
+                  {product.category === 'jackets'
+                    ? 'WINTER SPECIAL'
+                    : 'XMAS SALE'}
                 </span>
               ) : (
                 product.accentNote && (

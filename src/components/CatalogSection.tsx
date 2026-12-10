@@ -131,7 +131,9 @@ export function CatalogSection({
                     <div className="flex flex-wrap items-center gap-1.5">
                       {product.originalPrice && (
                         <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#0B0B0C]">
-                          XMAS SALE
+                          {product.category === 'jackets'
+                            ? 'WINTER SPECIAL'
+                            : 'XMAS SALE'}
                         </span>
                       )}
                       {product.isNewDrop && !product.originalPrice && (
@@ -180,7 +182,9 @@ export function CatalogSection({
                     </div>
                     {product.originalPrice && (
                       <span className="font-mono text-[10px] uppercase tracking-wider text-[#0B0B0C]/70 font-semibold">
-                        XMAS SALE
+                        {product.category === 'jackets'
+                          ? 'WINTER SPECIAL'
+                          : 'XMAS SALE'}
                       </span>
                     )}
                   </div>

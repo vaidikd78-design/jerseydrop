@@ -52,8 +52,9 @@ export function formatOrderMessage(items: CartItem[], summary: BagSummary): stri
 
   items.forEach((item, index) => {
     const lineTotal = item.product.price * item.quantity;
+    const tierTag = item.product.tier === 'NORMAL' ? '[NORMAL - ₹800] ' : '';
     lines.push(
-      `${index + 1}. ${item.product.title} (${item.product.code})`,
+      `${index + 1}. ${tierTag}${item.product.title} (${item.product.code})`,
       `   Size: ${item.size} | Qty: ${item.quantity} | ${formatINR(lineTotal)}`
     );
   });
@@ -87,14 +88,15 @@ export function buildSingleProductWhatsAppUrl(
   size: string,
   phoneNumber: string = STORE_CONFIG.whatsappNumber
 ): string {
+  const tierTag = product.tier === 'NORMAL' ? '[NORMAL - ₹800] ' : '';
   const message = [
     `JERSEYDROP — DIRECT ITEM ORDER`,
     `--------------------------------`,
-    `Item: ${product.title} (${product.code})`,
+    `Item: ${tierTag}${product.title} (${product.code})`,
     `Size: ${size}`,
     `Price: ${formatINR(product.price)}`,
     ``,
-    `Delivery: Delhi NCR / Standard Dispatch`,
+    `Delivery: Faridabad & Delhi NCR / Standard Dispatch`,
     `Please confirm availability.`,
   ].join('\n');
 

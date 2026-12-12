@@ -9,7 +9,7 @@ import {
 import { calculateBagSummary, type CartItem } from './utils/cart';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { CatalogSection } from './components/CatalogSection';
+import { CatalogSection, type StoreTier } from './components/CatalogSection';
 import { LookbookAndCraft } from './components/LookbookAndCraft';
 import { Footer } from './components/Footer';
 import { QuickViewModal } from './components/QuickViewModal';
@@ -25,7 +25,30 @@ function isHoodieProduct(product: Product): boolean {
   );
 }
 
+function matchesSearch(product: Product, query: string): boolean {
+  if (!query) return true;
+  return (
+    product.title.toLowerCase().includes(query) ||
+    product.code.toLowerCase().includes(query) ||
+    product.category.toLowerCase().includes(query) ||
+    product.description.toLowerCase().includes(query)
+  );
+}
+
+function sortList(list: Product[], sortBy: SortOption): Product[] {
+  if (sortBy === 'price-asc') {
+    return [...list].sort((a, b) => a.price - b.price);
+  }
+  if (sortBy === 'price-desc') {
+    return [...list].sort((a, b) => b.price - a.price);
+  }
+  return [...list].sort(
+    (a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured))
+  );
+}
+
 export function App() {
+  const [activeTier, setActiveTier] = useState<StoreTier>('authentic');
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -56,10 +79,11 @@ export function App() {
 
   const bagSummary = useMemo(() => calculateBagSummary(bagItems), [bagItems]);
 
-  const filteredProducts = useMemo(() => {
+  const authenticProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-
     const filtered = PRODUCTS.filter((product) => {
+      if (product.tier === 'NORMAL') return false;
+
       if (activeTab === 'hoodies') {
         if (!isHoodieProduct(product)) return false;
       } else if (activeTab === 'jackets') {
@@ -70,25 +94,18 @@ export function App() {
         return false;
       }
 
-      if (!query) return true;
-      return (
-        product.title.toLowerCase().includes(query) ||
-        product.code.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query) ||
-        product.description.toLowerCase().includes(query)
-      );
+      return matchesSearch(product, query);
     });
-
-    if (sortBy === 'price-asc') {
-      return [...filtered].sort((a, b) => a.price - b.price);
-    }
-    if (sortBy === 'price-desc') {
-      return [...filtered].sort((a, b) => b.price - a.price);
-    }
-    return [...filtered].sort(
-      (a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured))
-    );
+    return sortList(filtered, sortBy);
   }, [activeTab, sortBy, searchQuery]);
+
+  const normalProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = PRODUCTS.filter(
+      (product) => product.tier === 'NORMAL' && matchesSearch(product, query)
+    );
+    return sortList(filtered, sortBy);
+  }, [sortBy, searchQuery]);
 
   const handleAddToBag = (product: Product, size: string) => {
     setBagItems((prev) => {
@@ -142,14 +159,20 @@ export function App() {
         bagCount={bagSummary.itemCount}
         searchOpen={searchOpen}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={(q) => {
+          setSearchQuery(q);
+          if (activeTier === 'dupes') setActiveTier('authentic');
+        }}
         onCloseSearch={() => setSearchOpen(false)}
       />
 
       <main className="flex-1">
         <Hero onSelectProduct={setQuickViewProduct} />
         <CatalogSection
-          products={filteredProducts}
+          activeTier={activeTier}
+          onSelectTier={setActiveTier}
+          authenticProducts={authenticProducts}
+          normalProducts={normalProducts}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
           sortBy={sortBy}

@@ -8,6 +8,7 @@ export interface Product {
   id: string;
   code: string;
   title: string;
+  tier?: 'AUTHENTIC' | 'NORMAL';
   category: ProductCategory;
   price: number;
   originalPrice?: number;
@@ -43,7 +44,7 @@ export const STORE_CONFIG = {
   logoImage: '', // Optional: set to '/images/logo.png' if using a custom wordmark image
   heroImage: '/images/hero.jpg',
   tickerText:
-    'XMAS SALE LIVE • MATCHDAY JERSEYS ₹800 FLAT • JACKETS FROM ₹2,299 • TILL NEW YEAR',
+    'XMAS SALE LIVE • AUTHENTIC JERSEYS ₹800 (LONG SLEEVES ₹1,700) • NORMAL JERSEYS ₹800 • DUPES ₹600 COMING SOON',
   whatsappNumber: '919211350050',
   whatsappDisplay: '+91 92113 50050',
   whatsappDesks: [
@@ -190,7 +191,7 @@ export const PRODUCTS: Product[] = [
     code: 'JD-JRS-001',
     title: 'FC Barcelona 25/26 Home Long Sleeve Player',
     category: 'jerseys',
-    price: 800,
+    price: 1700,
     originalPrice: 2699,
     isNewDrop: true,
     isFeatured: true,
@@ -200,14 +201,14 @@ export const PRODUCTS: Product[] = [
     fabric: '165 GSM Engineered Dri-Fit ADV Jacquard',
     fit: 'Player Slim Fit (Size up for boxy street drape)',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Authentic Matchday Kit — ₹800',
+    accentNote: 'Long Sleeve Authentic — ₹1,700',
   },
   {
     id: 'uruguay-2026-away-ls-player',
     code: 'JD-JRS-002',
     title: 'Uruguay 2026 Away Long Sleeve Player',
     category: 'jerseys',
-    price: 800,
+    price: 1700,
     originalPrice: 2699,
     isNewDrop: true,
     isFeatured: true,
@@ -217,7 +218,7 @@ export const PRODUCTS: Product[] = [
     fabric: '165 GSM Textured Player-Version Knit',
     fit: 'Player Slim Fit (Size up for relaxed drape)',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Authentic Matchday Kit — ₹800',
+    accentNote: 'Long Sleeve Authentic — ₹1,700',
   },
   {
     id: 'barcelona-2526-home-ss',
@@ -241,7 +242,7 @@ export const PRODUCTS: Product[] = [
     code: 'JD-JRS-004',
     title: 'Man City Home Long Sleeve Player Edition',
     category: 'jerseys',
-    price: 800,
+    price: 1700,
     originalPrice: 2699,
     isNewDrop: true,
     isFeatured: false,
@@ -251,7 +252,7 @@ export const PRODUCTS: Product[] = [
     fabric: '155 GSM Ultraweave Performance Jacquard',
     fit: 'Athletic Match Fit',
     sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Authentic Matchday Kit — ₹800',
+    accentNote: 'Long Sleeve Authentic — ₹1,700',
   },
   {
     id: 'ferrari-2025-team-jersey',
@@ -774,7 +775,7 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-032",
     "title": "AC Milan 26/27 Away Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -790,14 +791,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "barcelona-2627-third-player-ls-033",
     "code": "JD-JRS-033",
     "title": "FC Barcelona 26/27 Third Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -813,14 +814,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "juventus-2627-home-player-ls-034",
     "code": "JD-JRS-034",
     "title": "Juventus 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -836,14 +837,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "chelsea-2627-home-player-ls-035",
     "code": "JD-JRS-035",
     "title": "Chelsea 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -859,14 +860,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "man-city-2627-home-player-ls-036",
     "code": "JD-JRS-036",
     "title": "Manchester City 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -882,14 +883,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "ac-milan-2627-home-player-ls-037",
     "code": "JD-JRS-037",
     "title": "AC Milan 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -905,14 +906,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "bayern-munich-2627-home-player-ls-038",
     "code": "JD-JRS-038",
     "title": "Bayern Munich 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": true,
@@ -928,14 +929,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "inter-milan-2627-home-player-ls-039",
     "code": "JD-JRS-039",
     "title": "Inter Milan 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -951,14 +952,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "arsenal-2627-home-player-ls-040",
     "code": "JD-JRS-040",
     "title": "Arsenal 26/27 Home Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -974,14 +975,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "chelsea-2627-away-player-ls-041",
     "code": "JD-JRS-041",
     "title": "Chelsea 26/27 Away Player LS",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -997,14 +998,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "bayern-munich-26-27-away-long-sleeve-042",
     "code": "JD-JRS-042",
     "title": "Bayern Munich 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1020,14 +1021,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "man-utd-26-27-home-long-sleeve-043",
     "code": "JD-JRS-043",
     "title": "Manchester United 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1043,14 +1044,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "liverpool-26-27-home-long-sleeve-044",
     "code": "JD-JRS-044",
     "title": "Liverpool 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1066,14 +1067,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "man-utd-26-27-away-long-sleeve-045",
     "code": "JD-JRS-045",
     "title": "Manchester United 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1089,14 +1090,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "fc-barcelona-26-27-home-long-sleeve-046",
     "code": "JD-JRS-046",
     "title": "FC Barcelona 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1112,14 +1113,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "portugal-2026-pantera-negra-long-sleeve-047",
     "code": "JD-JRS-047",
     "title": "Portugal 2026 Pantera Negra Special Edition Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1135,14 +1136,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "portugal-2026-away-long-sleeve-048",
     "code": "JD-JRS-048",
     "title": "Portugal 2026 Away Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1158,14 +1159,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "arsenal-26-27-away-long-sleeve-049",
     "code": "JD-JRS-049",
     "title": "Arsenal 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1181,14 +1182,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "real-madrid-26-27-third-long-sleeve-050",
     "code": "JD-JRS-050",
     "title": "Real Madrid 26/27 Third Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1204,14 +1205,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "real-madrid-26-27-home-long-sleeve-051",
     "code": "JD-JRS-051",
     "title": "Real Madrid 26/27 Home Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1227,14 +1228,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "real-madrid-26-27-away-long-sleeve-052",
     "code": "JD-JRS-052",
     "title": "Real Madrid 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1250,14 +1251,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "fc-barcelona-26-27-away-kobe-long-sleeve-053",
     "code": "JD-JRS-053",
     "title": "FC Barcelona 26/27 Away Long Sleeve — Kobe Edition",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1273,14 +1274,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "man-city-26-27-away-long-sleeve-054",
     "code": "JD-JRS-054",
     "title": "Manchester City 26/27 Away Long Sleeve",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -1296,7 +1297,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "man-utd-25-26-away-kids-kit-055",
@@ -2492,7 +2493,7 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-107",
     "title": "AC Milan White & Gold Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2508,14 +2509,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "juventus-long-sleeve-home-player-108",
     "code": "JD-JRS-108",
     "title": "Juventus Long Sleeve Home Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2531,14 +2532,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "fc-barcelona-teal-split-long-sleeve-player-109",
     "code": "JD-JRS-109",
     "title": "FC Barcelona Teal Split Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2554,14 +2555,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "chelsea-embossed-crest-long-sleeve-player-110",
     "code": "JD-JRS-110",
     "title": "Chelsea Embossed Crest Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2577,14 +2578,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "ac-milan-home-long-sleeve-player-111",
     "code": "JD-JRS-111",
     "title": "AC Milan Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2600,14 +2601,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "bayern-munich-home-long-sleeve-player-112",
     "code": "JD-JRS-112",
     "title": "Bayern Munich Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2623,14 +2624,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "inter-milan-long-sleeve-home-player-113",
     "code": "JD-JRS-113",
     "title": "Inter Milan Long Sleeve Home Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2646,14 +2647,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "manchester-city-26-27-home-long-sleeve-player-114",
     "code": "JD-JRS-114",
     "title": "Manchester City 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2669,14 +2670,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "chelsea-26-27-away-long-sleeve-player-115",
     "code": "JD-JRS-115",
     "title": "Chelsea 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2692,14 +2693,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "bayern-munich-26-27-away-long-sleeve-player-116",
     "code": "JD-JRS-116",
     "title": "Bayern Munich 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2715,14 +2716,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "manchester-united-26-27-home-long-sleeve-player-117",
     "code": "JD-JRS-117",
     "title": "Manchester United 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2738,14 +2739,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "arsenal-26-27-home-long-sleeve-player-118",
     "code": "JD-JRS-118",
     "title": "Arsenal 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2761,14 +2762,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "manchester-united-26-27-away-long-sleeve-player-119",
     "code": "JD-JRS-119",
     "title": "Manchester United 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2784,14 +2785,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "liverpool-26-27-home-long-sleeve-player-120",
     "code": "JD-JRS-120",
     "title": "Liverpool 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2807,14 +2808,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "portugal-2026-away-long-sleeve-player-121",
     "code": "JD-JRS-121",
     "title": "Portugal 2026 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2830,14 +2831,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "portugal-25-26-eusebio-edition-long-sleeve-playe-122",
     "code": "JD-JRS-122",
     "title": "Portugal 25/26 Eusebio Edition Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2853,14 +2854,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "fc-barcelona-26-27-home-long-sleeve-player-123",
     "code": "JD-JRS-123",
     "title": "FC Barcelona 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2876,14 +2877,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "uruguay-2026-away-long-sleeve-player-124",
     "code": "JD-JRS-124",
     "title": "Uruguay 2026 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2899,14 +2900,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "aston-villa-26-27-home-long-sleeve-player-125",
     "code": "JD-JRS-125",
     "title": "Aston Villa 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2922,14 +2923,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "fc-barcelona-25-26-home-long-sleeve-player-126",
     "code": "JD-JRS-126",
     "title": "FC Barcelona 25/26 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
@@ -2945,14 +2946,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "india-25-26-test-cricket-long-sleeve-player-127",
     "code": "JD-JRS-127",
     "title": "India 25/26 Test Cricket Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
@@ -2968,14 +2969,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "arsenal-26-27-away-long-sleeve-player-128",
     "code": "JD-JRS-128",
     "title": "Arsenal 26/27 Away Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2991,14 +2992,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "real-madrid-26-27-home-ls-player-129",
     "code": "JD-JRS-129",
     "title": "Real Madrid 26/27 Home Long Sleeve Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3014,14 +3015,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "fc-barcelona-kobe-mamba-ls-player-130",
     "code": "JD-JRS-130",
     "title": "FC Barcelona x Kobe Mamba LS Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3037,14 +3038,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "manchester-city-worker-bee-black-ls-player-131",
     "code": "JD-JRS-131",
     "title": "Manchester City Worker Bee Black LS Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3060,14 +3061,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "real-madrid-emerald-trefoil-ls-player-132",
     "code": "JD-JRS-132",
     "title": "Real Madrid Emerald Trefoil LS Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3083,14 +3084,14 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "real-madrid-26-27-burgundy-ls-player-133",
     "code": "JD-JRS-133",
     "title": "Real Madrid 26/27 Burgundy Cream LS Player",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3106,7 +3107,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "man-united-originals-90s-chevron-track-jacket-134",
@@ -7787,7 +7788,7 @@ export const PRODUCTS: Product[] = [
     "code": "JD-JRS-342",
     "title": "McLaren Mastercard F1 2026 Team Polo",
     "category": "jerseys",
-    "price": 800,
+    "price": 1700,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7803,7 +7804,7 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Authentic Matchday Kit — ₹800"
+    "accentNote": "Long Sleeve Authentic — ₹1,700"
   },
   {
     "id": "ferrari-2026-f1-team-tee-343",
@@ -14988,6 +14989,733 @@ export const PRODUCTS: Product[] = [
       "XL"
     ],
     "accentNote": "Authentic Matchday Kit — ₹800"
+  },
+  {
+    "id": "normal-ac-milan-home-pulisic-11",
+    "code": "JD-NRM-001",
+    "title": "AC Milan Home Jersey (Pulisic #11) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-01-ac-milan-home-pulisic-11.jpeg"
+    ],
+    "description": "Classic Rossoneri red-and-black stripes with Emirates Fly Better chest print and Pulisic #11 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-bayern-munich-home-musiala-10",
+    "code": "JD-NRM-002",
+    "title": "FC Bayern Munich Home Jersey (Musiala #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-02-bayern-munich-home-musiala-10.jpeg"
+    ],
+    "description": "Tonal red pinstripe Bayern home shirt with white shoulder stripes, T-Mobile chest logo, and Musiala #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-real-madrid-home-valverde-8",
+    "code": "JD-NRM-003",
+    "title": "Real Madrid Home Jersey (Valverde #8) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-03-real-madrid-home-valverde-8.jpeg"
+    ],
+    "description": "Crisp white Madrid home jersey with navy collar, crimson shoulder stripes, and Valverde #8 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-spain-home-cubarsi-22",
+    "code": "JD-NRM-004",
+    "title": "Spain Home Jersey (Cubarsi #22) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-04-spain-home-cubarsi-22.jpeg"
+    ],
+    "description": "La Roja crimson home shirt with navy sleeves, gold shoulder stripes, and Cubarsi #22 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-sporting-cp-special-ronaldo-28",
+    "code": "JD-NRM-005",
+    "title": "Sporting CP Special Edition Jersey (C. Ronaldo #28) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-05-sporting-cp-special-ronaldo-28.jpeg"
+    ],
+    "description": "Charcoal-and-gold Sporting tribute shirt featuring CR7 chest mark and C. Ronaldo #28 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-germany-2018-home-kroos-8",
+    "code": "JD-NRM-006",
+    "title": "Germany 2018 Home Jersey (Kroos #8) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-06-germany-2018-home-kroos-8.jpeg"
+    ],
+    "description": "Iconic white Die Mannschaft shirt with stepped black chest graphic and Kroos #8 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-germany-2026-home",
+    "code": "JD-NRM-007",
+    "title": "Germany 2026 Home Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-07-germany-2026-home.jpeg",
+      "/products/normal/normal-07-germany-2026-home-2.jpeg"
+    ],
+    "description": "White Germany home shirt featuring the bold black, red, and gold diamond chest chevron.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-brazil-2026-away-neymar-10",
+    "code": "JD-NRM-008",
+    "title": "Brazil 2026 Away Jordan Jersey (Neymar Jr #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/normal-08-brazil-2026-away-neymar-10.jpeg"
+    ],
+    "description": "Black and cobalt blue wave-pattern Selecao away shirt with gold Jumpman and Neymar Jr #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-argentina-2026-away-messi-10",
+    "code": "JD-NRM-009",
+    "title": "Argentina 2026 Away Jersey (Messi #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-09-argentina-2026-away-messi-10.jpeg"
+    ],
+    "description": "Midnight navy Argentina away shirt with electric blue baroque swirl artwork and Messi #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-england-away-bellingham-10",
+    "code": "JD-NRM-010",
+    "title": "England Away Jersey (Bellingham #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-10-england-away-bellingham-10.jpeg"
+    ],
+    "description": "Crimson Three Lions away shirt with navy crew collar, centered crest, and Bellingham #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-portugal-2026-away-ronaldo-7",
+    "code": "JD-NRM-011",
+    "title": "Portugal 2026 Away Jersey (Ronaldo #7) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-11-portugal-2026-away-ronaldo-7.jpeg"
+    ],
+    "description": "Ice-aqua abstract wave Portugal away shirt with centered crest and crimson Ronaldo #7 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-real-madrid-2017-away-blue-ronaldo-7",
+    "code": "JD-NRM-012",
+    "title": "Real Madrid 2016/17 Away Blue Jersey (Ronaldo #7) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-12-real-madrid-2017-away-blue-ronaldo-7.jpeg"
+    ],
+    "description": "Cobalt blue Madrid away shirt with tonal navy geometric blocks, Fly Emirates, and Ronaldo #7 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-argentina-2026-home-messi-10",
+    "code": "JD-NRM-013",
+    "title": "Argentina 2026 Home Jersey (Messi #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-13-argentina-2026-home-messi-10.jpeg"
+    ],
+    "description": "Sky-blue gradient vertical stripes with World Champions badge and Messi #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-argentina-special-sun-home-messi-10",
+    "code": "JD-NRM-014",
+    "title": "Argentina Special Sun Home Jersey (Messi #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-14-argentina-special-sun-home-messi-10.jpeg"
+    ],
+    "description": "Sky-blue Argentina shirt with central white Sol de Mayo stripe, gold cresting, and Messi #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-brazil-2026-gk-ederson-23",
+    "code": "JD-NRM-015",
+    "title": "Brazil 2026 Goalkeeper Jordan Jersey (Ederson #23) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-15-brazil-2026-gk-ederson-23.jpeg"
+    ],
+    "description": "Vibrant magenta-to-violet wave goalkeeper kit with Jumpman logo and Ederson #23 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-chelsea-2016-away-white-hazard-10",
+    "code": "JD-NRM-016",
+    "title": "Chelsea 2016/17 Away White Jersey (Hazard #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-16-chelsea-2016-away-white-hazard-10.jpeg"
+    ],
+    "description": "Crisp white Blues away shirt with navy trim, Yokohama Tyres print, and Hazard #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-brazil-2026-away-yellow-trim-neymar-10",
+    "code": "JD-NRM-017",
+    "title": "Brazil 2026 Away Jordan Jersey (Yellow Trim, Neymar Jr #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-17-brazil-2026-away-yellow-trim-neymar-10.jpeg"
+    ],
+    "description": "Cobalt-and-black wave Brazil away shirt accented with yellow/aqua sleeve trim and Neymar Jr #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2018-home-messi-10",
+    "code": "JD-NRM-018",
+    "title": "FC Barcelona 2017/18 Home Jersey (Messi #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-18-barcelona-2018-home-messi-10.jpeg"
+    ],
+    "description": "Blaugrana tapered vertical stripes with Rakuten chest print and Messi #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-man-utd-2425-away-fernandes-8",
+    "code": "JD-NRM-019",
+    "title": "Manchester United 2024/25 Away Jersey (B. Fernandes #8) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-19-man-utd-2425-away-fernandes-8.jpeg"
+    ],
+    "description": "Royal blue United away shirt with tonal wave pattern, Snapdragon print, and B. Fernandes #8 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-santos-2012-home-neymar-11",
+    "code": "JD-NRM-020",
+    "title": "Santos FC 2012 Home Jersey (Neymar Jr #11) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-20-santos-2012-home-neymar-11.jpeg"
+    ],
+    "description": "Classic white Santos shirt with Banco BMG front logo and Neymar Jr #11 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-ac-milan-2014-away-kaka-22",
+    "code": "JD-NRM-021",
+    "title": "AC Milan 2013/14 Away Jersey (Kaka #22) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-21-ac-milan-2014-away-kaka-22.jpeg"
+    ],
+    "description": "White Milan away shirt with red-and-black chest band, Fly Emirates, and Kaka' #22 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-germany-euro-2024-away-kroos-8",
+    "code": "JD-NRM-022",
+    "title": "Germany Euro 2024 Away Jersey (Kroos #8) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-22-germany-euro-2024-away-kroos-8.jpeg"
+    ],
+    "description": "Pink-to-purple gradient geometric DFB away shirt with Kroos #8 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-chelsea-2012-ucl-home-drogba-11",
+    "code": "JD-NRM-023",
+    "title": "Chelsea 2011/12 UCL Home Jersey (Drogba #11) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-23-chelsea-2012-ucl-home-drogba-11.jpeg"
+    ],
+    "description": "Royal blue tonal-hoop Chelsea shirt with Samsung sponsor and Drogba #11 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-juventus-2019-home-ronaldo-7",
+    "code": "JD-NRM-024",
+    "title": "Juventus 2019/20 Home Jersey (Ronaldo #7) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-24-juventus-2019-home-ronaldo-7.jpeg"
+    ],
+    "description": "Split white-and-black Juve home shirt with pink center stripe, Jeep print, and Ronaldo #7 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-portugal-2004-away-t90-ronaldo-17",
+    "code": "JD-NRM-025",
+    "title": "Portugal 2004 Away Total 90 Jersey (C. Ronaldo #17) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-25-portugal-2004-away-t90-ronaldo-17.jpeg"
+    ],
+    "description": "White-and-gold monogram Total 90 Portugal away shirt with C. Ronaldo #17 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-real-madrid-2009-home-ronaldo-9",
+    "code": "JD-NRM-026",
+    "title": "Real Madrid 2009/10 Home Jersey (Ronaldo #9) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-26-real-madrid-2009-home-ronaldo-9.jpeg"
+    ],
+    "description": "White Bernabeu home shirt with gold piping, Bwin chest print, and Ronaldo #9 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2425-away-mint-pedri-8",
+    "code": "JD-NRM-027",
+    "title": "FC Barcelona 2024/25 Away Mint Jersey (Pedri #8) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-27-barcelona-2425-away-mint-pedri-8.jpeg"
+    ],
+    "description": "Mint-aqua Barca away shirt with navy/red side panels, Spotify cresting, and Pedri #8 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-liverpool-2526-home-salah-11",
+    "code": "JD-NRM-028",
+    "title": "Liverpool 2025/26 Home Jersey (M. Salah #11) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-28-liverpool-2526-home-salah-11.jpeg"
+    ],
+    "description": "Crimson Liverpool home shirt with white piping, Standard Chartered print, and M. Salah #11 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-arsenal-2526-third-gold-saka-7",
+    "code": "JD-NRM-029",
+    "title": "Arsenal 2025/26 Third Gold Jersey (Saka #7) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-29-arsenal-2526-third-gold-saka-7.jpeg"
+    ],
+    "description": "Gold diagonal-wave Gunners third shirt with maroon trim and Saka #7 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-chelsea-2013-away-sash-hazard-17",
+    "code": "JD-NRM-030",
+    "title": "Chelsea 2012/13 Away White Sash Jersey (Hazard #17) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-30-chelsea-2013-away-sash-hazard-17.jpeg"
+    ],
+    "description": "White Chelsea away shirt with diagonal sky-blue sash, Samsung print, and Hazard #17 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-santos-2012-away-striped-neymar-11",
+    "code": "JD-NRM-031",
+    "title": "Santos FC 2012 Away Striped Jersey (Neymar Jr #11) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-31-santos-2012-away-striped-neymar-11.jpeg"
+    ],
+    "description": "Black-and-white vertical striped Santos shirt with Banco BMG and Neymar Jr #11 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-uruguay-2026-away-valverde-15",
+    "code": "JD-NRM-032",
+    "title": "Uruguay 2026 Away Jersey (F. Valverde #15) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-32-uruguay-2026-away-valverde-15.jpeg"
+    ],
+    "description": "Black Uruguay away shirt with cobalt radial sun graphic, centered AUF crest, and F. Valverde #15 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-psg-2425-home-dembele-10",
+    "code": "JD-NRM-033",
+    "title": "PSG 2024/25 Home Jersey (O. Dembélé #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/normal-33-psg-2425-home-dembele-10.jpeg"
+    ],
+    "description": "Royal blue Paris home shirt with classic red-and-white Hechter center stripe and O. Dembélé #10 back print.",
+    "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
   }
 ];
 

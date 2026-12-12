@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import {
   CATEGORY_TABS,
@@ -8,10 +7,13 @@ import {
   type SortOption,
 } from '../data/catalog';
 
-type StoreTier = 'authentic' | 'dupes' | 'normal';
+export type StoreTier = 'authentic' | 'dupes' | 'normal';
 
 interface CatalogSectionProps {
-  products: Product[];
+  activeTier: StoreTier;
+  onSelectTier: (tier: StoreTier) => void;
+  authenticProducts: Product[];
+  normalProducts: Product[];
   activeTab: FilterTab;
   onSelectTab: (tab: FilterTab) => void;
   sortBy: SortOption;
@@ -24,18 +26,31 @@ interface CatalogSectionProps {
 const TIER_OPTIONS: {
   id: StoreTier;
   label: string;
+  sublabel?: string;
   status: string;
   isLive: boolean;
 }[] = [
   { id: 'authentic', label: 'AUTHENTIC', status: 'LIVE', isLive: true },
-  { id: 'dupes', label: 'DUPES', status: 'COMING SOON', isLive: false },
-  { id: 'normal', label: 'NORMAL', status: 'COMING SOON', isLive: false },
+  {
+    id: 'dupes',
+    label: 'DUPES',
+    sublabel: '₹600 EACH',
+    status: 'COMING SOON',
+    isLive: false,
+  },
+  {
+    id: 'normal',
+    label: 'NORMAL',
+    sublabel: '₹800 EACH',
+    status: 'LIVE',
+    isLive: true,
+  },
 ];
 
-const UPCOMING_CATEGORIES = [
+const UPCOMING_DUPES_CATEGORIES = [
   {
-    name: 'Jerseys',
-    note: 'Matchday silhouettes and training tops.',
+    name: 'Jerseys — ₹600',
+    note: 'Matchday silhouettes and training tops at ₹600 each.',
   },
   {
     name: 'Jackets',
@@ -52,7 +67,10 @@ const UPCOMING_CATEGORIES = [
 ];
 
 export function CatalogSection({
-  products,
+  activeTier,
+  onSelectTier,
+  authenticProducts,
+  normalProducts,
   activeTab,
   onSelectTab,
   sortBy,
@@ -61,17 +79,11 @@ export function CatalogSection({
   onSearchChange,
   onSelectProduct,
 }: CatalogSectionProps) {
-  const [activeTier, setActiveTier] = useState<StoreTier>('authentic');
+  const dupesWhatsAppUrl =
+    'https://wa.me/919211350050?text=Hi%20JERSEYDROP%2C%20notify%20me%20when%20DUPES%20(₹600)%20drop!';
 
-  const comingSoonCopy =
-    activeTier === 'dupes'
-      ? 'High-grade Dupe editions are currently being sourced with strict fabric and crest quality checks.'
-      : 'Everyday budget-friendly Normal editions for daily training and casual wear are dropping soon.';
-
-  const comingSoonWhatsAppUrl =
-    activeTier === 'dupes'
-      ? 'https://wa.me/919211350050?text=Hi%20JERSEYDROP%2C%20notify%20me%20when%20DUPES%20drop!'
-      : 'https://wa.me/919211350050?text=Hi%20JERSEYDROP%2C%20notify%20me%20when%20NORMAL%20editions%20drop!';
+  const displayedProducts =
+    activeTier === 'normal' ? normalProducts : authenticProducts;
 
   return (
     <section
@@ -96,28 +108,39 @@ export function CatalogSection({
               <button
                 key={tier.id}
                 type="button"
-                onClick={() => setActiveTier(tier.id)}
+                onClick={() => onSelectTier(tier.id)}
                 className={`py-5 sm:py-7 px-2 sm:px-6 text-center transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#00E5FF] text-[#070D19]'
                     : 'bg-transparent text-[#F8FAFC] hover:bg-[#0E172A]'
                 }`}
               >
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
-                  <span className="font-editorial font-bold text-lg sm:text-3xl tracking-[-0.02em] uppercase">
-                    {tier.label}
-                  </span>
-                  <span
-                    className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 border ${
-                      isSelected
-                        ? 'border-[#070D19]/30 bg-[#070D19] text-[#00E5FF]'
-                        : tier.isLive
-                          ? 'border-[#00E5FF]/40 text-[#00E5FF] bg-[#00E5FF]/10'
-                          : 'border-white/15 text-slate-400'
-                    }`}
-                  >
-                    {tier.status}
-                  </span>
+                <div className="flex flex-col items-center justify-center gap-1.5">
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5">
+                    <span className="font-editorial font-bold text-base sm:text-3xl tracking-[-0.02em] uppercase">
+                      {tier.label}
+                    </span>
+                    <span
+                      className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 border ${
+                        isSelected
+                          ? 'border-[#070D19]/30 bg-[#070D19] text-[#00E5FF]'
+                          : tier.isLive
+                            ? 'border-[#00E5FF]/40 text-[#00E5FF] bg-[#00E5FF]/10'
+                            : 'border-white/15 text-slate-400'
+                      }`}
+                    >
+                      {tier.status}
+                    </span>
+                  </div>
+                  {tier.sublabel && (
+                    <span
+                      className={`font-mono text-[10px] sm:text-xs font-semibold tracking-wider ${
+                        isSelected ? 'text-[#070D19]/85' : 'text-[#00E5FF]'
+                      }`}
+                    >
+                      {tier.sublabel}
+                    </span>
+                  )}
                 </div>
               </button>
             );
@@ -127,29 +150,103 @@ export function CatalogSection({
 
       {/* Tier Content */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        {activeTier === 'authentic' ? (
+        {activeTier === 'dupes' ? (
+          /* DUPES Coming Soon Showcase */
+          <div className="py-8 sm:py-12">
+            <div className="max-w-2xl mb-10">
+              <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/40 mb-4">
+                COMING SOON
+              </span>
+              <h2 className="font-editorial font-bold text-3xl sm:text-5xl tracking-[-0.02em] text-[#F8FAFC] mb-4">
+                DUPES — ₹600 EACH (COMING SOON)
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-7">
+                High-grade Dupe editions at ₹600 each are currently being
+                sourced with strict fabric and crest quality checks.
+              </p>
+
+              <a
+                href={dupesWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#00E5FF] text-[#070D19] hover:bg-[#47ECFF] text-xs font-bold uppercase tracking-widest transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Notify Me on WhatsApp (Desk 2)
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {UPCOMING_DUPES_CATEGORIES.map((cat, idx) => (
+                <div
+                  key={cat.name}
+                  className="p-6 border border-white/10 bg-[#0E172A] flex flex-col justify-between gap-8"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
+                        0{idx + 1} // DUPES
+                      </span>
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/35">
+                        COMING SOON
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold tracking-tight text-[#F8FAFC] mb-2">
+                      {cat.name}
+                    </h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      {cat.note}
+                    </p>
+                  </div>
+
+                  <a
+                    href={dupesWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-10 px-4 border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#070D19] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    Notify Me (Desk 2)
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
           <>
-            {/* Category Filter Pills + Sort */}
+            {/* Toolbar: Category Filter Pills (Authentic) or Normal Header + Sort */}
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-8 border-b border-white/10 mb-10">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
-                {CATEGORY_TABS.map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => onSelectTab(tab.id)}
-                      className={`px-4 py-2 text-xs uppercase tracking-widest whitespace-nowrap border transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#00E5FF] text-[#070D19] border-[#00E5FF] font-bold'
-                          : 'bg-[#0E172A] text-slate-300 border-white/10 hover:border-[#00E5FF]/50 hover:text-[#F8FAFC]'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
+              {activeTier === 'authentic' ? (
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                  {CATEGORY_TABS.map((tab) => {
+                    const isActive = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => onSelectTab(tab.id)}
+                        className={`px-4 py-2 text-xs uppercase tracking-widest whitespace-nowrap border transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-[#00E5FF] text-[#070D19] border-[#00E5FF] font-bold'
+                            : 'bg-[#0E172A] text-slate-300 border-white/10 hover:border-[#00E5FF]/50 hover:text-[#F8FAFC]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/40">
+                    LIVE NOW
+                  </span>
+                  <p className="text-sm font-medium text-[#F8FAFC]">
+                    Normal Edition Jerseys — Flat ₹800 Each ({normalProducts.length}{' '}
+                    Kits)
+                  </p>
+                </div>
+              )}
 
               <div className="flex items-center justify-between sm:justify-end gap-4">
                 {searchQuery && (
@@ -181,7 +278,7 @@ export function CatalogSection({
             </div>
 
             {/* Studio-Lit Gallery Grid */}
-            {products.length === 0 ? (
+            {displayedProducts.length === 0 ? (
               <div className="py-20 text-center">
                 <p className="font-editorial text-2xl font-semibold text-[#F8FAFC] mb-2">
                   No pieces match your filter
@@ -202,7 +299,7 @@ export function CatalogSection({
               </div>
             ) : (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                {products.map((product) => (
+                {displayedProducts.map((product) => (
                   <article
                     key={product.id}
                     onClick={() => onSelectProduct(product)}
@@ -230,12 +327,22 @@ export function CatalogSection({
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-1.5">
                           <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
-                            {product.category}
+                            {product.tier === 'NORMAL'
+                              ? 'NORMAL'
+                              : product.category}
                           </span>
-                          {product.category === 'jerseys' && (
+                          {product.tier === 'NORMAL' ? (
                             <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00E5FF]">
-                              XMAS ₹800
+                              NORMAL ₹800
                             </span>
+                          ) : (
+                            product.category === 'jerseys' && (
+                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00E5FF]">
+                                {product.price === 1700
+                                  ? 'LONG SLEEVE'
+                                  : 'XMAS ₹800'}
+                              </span>
+                            )
                           )}
                         </div>
                         <h3 className="text-sm sm:text-[15px] font-semibold text-[#F8FAFC] leading-snug group-hover:text-[#00E5FF] transition-colors">
@@ -259,67 +366,6 @@ export function CatalogSection({
               </div>
             )}
           </>
-        ) : (
-          /* Coming Soon Showcase for DUPES & NORMAL */
-          <div className="py-8 sm:py-12">
-            <div className="max-w-2xl mb-10">
-              <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/40 mb-4">
-                COMING SOON
-              </span>
-              <h2 className="font-editorial font-bold text-3xl sm:text-5xl tracking-[-0.02em] text-[#F8FAFC] mb-4">
-                {activeTier.toUpperCase()} COLLECTION
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-7">
-                {comingSoonCopy}
-              </p>
-
-              <a
-                href={comingSoonWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#00E5FF] text-[#070D19] hover:bg-[#47ECFF] text-xs font-bold uppercase tracking-widest transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Notify Me on WhatsApp (Desk 2)
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {UPCOMING_CATEGORIES.map((cat, idx) => (
-                <div
-                  key={cat.name}
-                  className="p-6 border border-white/10 bg-[#0E172A] flex flex-col justify-between gap-8"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
-                        0{idx + 1} // TIER
-                      </span>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/35">
-                        COMING SOON
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold tracking-tight text-[#F8FAFC] mb-2">
-                      {cat.name}
-                    </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      {cat.note}
-                    </p>
-                  </div>
-
-                  <a
-                    href={comingSoonWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-10 px-4 border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#070D19] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                    Notify Me (Desk 2)
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
         )}
       </div>
     </section>

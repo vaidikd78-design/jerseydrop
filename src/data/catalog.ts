@@ -43,42 +43,41 @@ export const STORE_CONFIG = {
   logoImage: '', // Optional: set to '/images/logo.png' if using a custom wordmark image
   heroImage: '/images/hero.jpg',
   tickerText:
-    'DELHI NCR DELIVERY • AUTHENTIC IN STOCK: MATCHDAY JERSEYS ₹800 • JACKETS FROM ₹2,299 • DUPES & NORMAL COMING SOON',
+    'XMAS SALE • MATCHDAY JERSEYS ₹800 FLAT • JACKETS FROM ₹2,299 • TILL NEW YEAR',
   whatsappNumber: '919211350050',
   whatsappDisplay: '+91 92113 50050',
   whatsappDesks: [
     {
-      id: 'desk1',
-      name: 'DESK 1 — Saharash',
-      buttonLabel: 'WHATSAPP — DESK 1',
+      id: 'desk2',
+      name: 'Desk 2',
+      buttonLabel: 'WHATSAPP — DESK 2',
       number: '919211350050',
       display: '+91 92113 50050',
     },
     {
-      id: 'desk2',
-      name: 'DESK 2 — Vaidik',
-      buttonLabel: 'WHATSAPP — DESK 2 (VAIDIK)',
+      id: 'vaidik',
+      name: 'Vaidik',
+      buttonLabel: 'WHATSAPP — VAIDIK',
       number: '919310367286',
       display: '+91 93103 67286',
     },
   ],
   instagramHandle: 'jersey.drop_admin',
   instagramUrl: 'https://instagram.com/jersey.drop_admin',
-  deliveryNote: 'Same/next-day dispatch across Delhi NCR. Pan-India tracked shipping.',
+  deliveryNote: 'Fast Faridabad & Delhi NCR delivery. Pan-India tracked shipping.',
   combo: {
     category: 'jerseys' as ProductCategory,
     pairPrice: 0,
-    label: 'XMAS SALE LIVE — ALL JERSEYS FLAT ₹1,399',
+    label: 'XMAS SALE • MATCHDAY JERSEYS ₹800 FLAT',
   },
 } as const;
 
 export const HERO_COPY = {
-  eyebrow: 'DROP 04 // DELHI NCR EDITION',
-  headline: 'WEAR THE GAME.',
+  eyebrow: 'CURATED FOOTBALL ARCHIVE // FARIDABAD & DELHI NCR',
+  headline: 'ARCHIVE & MATCHDAY KITS.',
   subline:
-    'Matchday authentic silhouettes, heavyweight archive retros, pitch-ready track shells, and firm-ground speed boots. Curated in limited runs.',
-  primaryCta: 'EXPLORE DROPS',
-  secondaryCta: 'SHOP RETROS',
+    'Authentic football jerseys, retros, track jackets & boots. Fast Faridabad & Delhi NCR delivery.',
+  primaryCta: 'EXPLORE COLLECTION',
 } as const;
 
 export const PRICE_INDEX_STRIP: PriceIndexItem[] = [
@@ -111,9 +110,9 @@ export const PRICE_INDEX_STRIP: PriceIndexItem[] = [
 
 export const CATEGORY_TABS: { id: FilterTab; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'jerseys', label: 'Matchday Jerseys — ₹800' },
+  { id: 'jerseys', label: 'Matchday Jerseys · ₹800' },
   { id: 'retros', label: 'Retros' },
-  { id: 'jackets', label: 'Jackets — From ₹2,299' },
+  { id: 'jackets', label: 'Jackets · From ₹2,299' },
   { id: 'hoodies', label: 'Hoodies' },
   { id: 'boots', label: 'Boots' },
 ];

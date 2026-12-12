@@ -9,10 +9,7 @@ import {
 import { calculateBagSummary, type CartItem } from './utils/cart';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { TierJumpBanner } from './components/TierJumpBanner';
-import { PriceIndexStrip } from './components/PriceIndexStrip';
 import { CatalogSection } from './components/CatalogSection';
-import { ComingSoonTierSection } from './components/ComingSoonTierSection';
 import { LookbookAndCraft } from './components/LookbookAndCraft';
 import { Footer } from './components/Footer';
 import { QuickViewModal } from './components/QuickViewModal';
@@ -137,7 +134,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F8F6] text-[#0B0B0C]">
+    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
       <Header
         onOpenSearch={() => setSearchOpen(true)}
         onOpenSizeGuide={() => handleOpenSizeGuide('apparel')}
@@ -150,12 +147,7 @@ export function App() {
       />
 
       <main className="flex-1">
-        <Hero onNavigateCategory={setActiveTab} />
-        <TierJumpBanner />
-        <PriceIndexStrip
-          activeTab={activeTab}
-          onSelectCategory={setActiveTab}
-        />
+        <Hero />
         <CatalogSection
           products={filteredProducts}
           activeTab={activeTab}
@@ -166,18 +158,12 @@ export function App() {
           onSearchChange={setSearchQuery}
           onSelectProduct={setQuickViewProduct}
         />
-        <ComingSoonTierSection variant="dupes" />
-        <ComingSoonTierSection variant="normal" />
         <LookbookAndCraft
-          onSelectProduct={setQuickViewProduct}
           onOpenSizeGuide={() => handleOpenSizeGuide('apparel')}
         />
       </main>
 
-      <Footer
-        onSelectTab={setActiveTab}
-        onOpenSizeGuide={() => handleOpenSizeGuide('apparel')}
-      />
+      <Footer onOpenSizeGuide={() => handleOpenSizeGuide('apparel')} />
 
       <QuickViewModal
         product={quickViewProduct}

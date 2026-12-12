@@ -1,108 +1,46 @@
 import { MessageCircle, Instagram, MapPin } from 'lucide-react';
-import { STORE_CONFIG, type FilterTab } from '../data/catalog';
+import { STORE_CONFIG } from '../data/catalog';
 
 interface FooterProps {
-  onSelectTab: (tab: FilterTab) => void;
   onOpenSizeGuide: () => void;
 }
 
-export function Footer({ onSelectTab, onOpenSizeGuide }: FooterProps) {
-  const jumpToCatalog = (tab: FilterTab) => {
-    onSelectTab(tab);
-    const el = document.getElementById('authentic-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export function Footer({ onOpenSizeGuide }: FooterProps) {
   return (
-    <footer className="bg-[#0B0B0C] text-[#F8F8F6]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
-        {/* Brand */}
-        <div className="md:col-span-2 space-y-4">
-          <div className="font-display font-extrabold text-3xl uppercase tracking-tight flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 bg-[#C8FF00]" />
+    <footer className="bg-[#09090B] text-[#FAFAFA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 md:grid-cols-3 gap-10">
+        {/* Column 1: Brand Statement */}
+        <div className="space-y-4">
+          <div className="text-xl font-semibold tracking-[-0.03em] uppercase">
             {STORE_CONFIG.brandName}
           </div>
-          <p className="text-sm text-[#F8F8F6]/70 max-w-md leading-relaxed">
-            Editorial football streetwear curated for pitch sessions and city
-            concrete. Limited drops, authentic silhouettes, zero clutter.
+          <p className="text-sm text-[#A1A1AA] max-w-sm leading-relaxed">
+            Editorial football streetwear &amp; matchday archive curated for
+            pitch sessions and city concrete.
           </p>
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#C8FF00]">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>{STORE_CONFIG.deliveryNote}</span>
-          </div>
         </div>
 
-        {/* Navigation */}
+        {/* Column 2: Direct Order Desks */}
         <div>
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8F8F6]/50 mb-4">
-            CATALOG
-          </h3>
-          <ul className="space-y-2.5 text-sm">
-            <li>
-              <button
-                type="button"
-                onClick={() => jumpToCatalog('jerseys')}
-                className="hover:text-[#C8FF00] transition-colors cursor-pointer"
-              >
-                Match Jerseys
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => jumpToCatalog('retros')}
-                className="hover:text-[#C8FF00] transition-colors cursor-pointer"
-              >
-                Archive Retros
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => jumpToCatalog('jackets')}
-                className="hover:text-[#C8FF00] transition-colors cursor-pointer"
-              >
-                Track Jackets
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => jumpToCatalog('boots')}
-                className="hover:text-[#C8FF00] transition-colors cursor-pointer"
-              >
-                FG Boots
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={onOpenSizeGuide}
-                className="hover:text-[#C8FF00] transition-colors cursor-pointer"
-              >
-                Size Guide
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        {/* Direct Channels */}
-        <div>
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F8F8F6]/50 mb-4">
-            DIRECT ORDER DESK
+          <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-4">
+            DIRECT ORDER DESKS
           </h3>
           <div className="space-y-3 font-mono text-xs">
-            {STORE_CONFIG.whatsappDesks.map((desk) => (
+            {STORE_CONFIG.whatsappDesks.map((desk, idx) => (
               <a
                 key={desk.id}
                 href={`https://wa.me/${desk.number}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 hover:text-[#C8FF00] transition-colors"
+                className="flex items-center gap-2.5 text-[#FAFAFA] hover:text-emerald-400 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#C8FF00] shrink-0" />
+                <MessageCircle
+                  className={`w-4 h-4 shrink-0 ${
+                    idx === 0 ? 'text-emerald-400' : 'text-[#A1A1AA]'
+                  }`}
+                />
                 <span>
-                  {desk.name} ({desk.display})
+                  {desk.name}: {desk.display}
                 </span>
               </a>
             ))}
@@ -111,21 +49,40 @@ export function Footer({ onSelectTab, onOpenSizeGuide }: FooterProps) {
               href={STORE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 hover:text-[#C8FF00] transition-colors"
+              className="flex items-center gap-2.5 text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors"
             >
-              <Instagram className="w-4 h-4 text-[#C8FF00] shrink-0" />
-              <span>Instagram — @{STORE_CONFIG.instagramHandle}</span>
+              <Instagram className="w-4 h-4 shrink-0" />
+              <span>@{STORE_CONFIG.instagramHandle}</span>
             </a>
           </div>
         </div>
+
+        {/* Column 3: Delivery Info */}
+        <div className="space-y-4">
+          <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+            DELIVERY &amp; SIZING
+          </h3>
+          <div className="flex items-start gap-2.5 text-sm text-[#A1A1AA] leading-relaxed">
+            <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <span>
+              Faridabad &amp; Delhi NCR express dispatch. Pan-India tracked
+              shipping via WhatsApp order desk.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenSizeGuide}
+            className="text-xs uppercase tracking-widest text-[#FAFAFA] hover:text-emerald-400 underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            View Size Guide
+          </button>
+        </div>
       </div>
 
-      <div className="border-t border-[#F8F8F6]/15">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[#F8F8F6]/50">
-          <span>© {new Date().getFullYear()} JERSEYDROP. ALL RIGHTS RESERVED.</span>
-          <span>
-            DELHI NCR • AUTHENTIC IN STOCK • JERSEYS ₹800 • JACKETS FROM ₹2,299
-          </span>
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[#A1A1AA]">
+          <span>© {new Date().getFullYear()} JERSEYDROP</span>
+          <span>FARIDABAD &amp; DELHI NCR</span>
         </div>
       </div>
     </footer>

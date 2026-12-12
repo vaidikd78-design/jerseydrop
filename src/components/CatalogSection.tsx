@@ -1,4 +1,5 @@
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import {
   CATEGORY_TABS,
   formatINR,
@@ -6,6 +7,8 @@ import {
   type Product,
   type SortOption,
 } from '../data/catalog';
+
+type StoreTier = 'authentic' | 'dupes' | 'normal';
 
 interface CatalogSectionProps {
   products: Product[];
@@ -18,6 +21,36 @@ interface CatalogSectionProps {
   onSelectProduct: (product: Product) => void;
 }
 
+const TIER_OPTIONS: {
+  id: StoreTier;
+  label: string;
+  status: string;
+  isLive: boolean;
+}[] = [
+  { id: 'authentic', label: 'AUTHENTIC', status: 'LIVE', isLive: true },
+  { id: 'dupes', label: 'DUPES', status: 'SOON', isLive: false },
+  { id: 'normal', label: 'NORMAL', status: 'SOON', isLive: false },
+];
+
+const UPCOMING_CATEGORIES = [
+  {
+    name: 'Jerseys',
+    note: 'Matchday silhouettes and training tops.',
+  },
+  {
+    name: 'Jackets',
+    note: 'Anthem track shells and windbreakers.',
+  },
+  {
+    name: 'Hoodies',
+    note: 'Heavyweight fleece and terrace pullovers.',
+  },
+  {
+    name: 'Boots',
+    note: 'Firm-ground and turf-ready speed silhouettes.',
+  },
+];
+
 export function CatalogSection({
   products,
   activeTab,
@@ -28,158 +61,224 @@ export function CatalogSection({
   onSearchChange,
   onSelectProduct,
 }: CatalogSectionProps) {
+  const [activeTier, setActiveTier] = useState<StoreTier>('authentic');
+
+  const comingSoonCopy =
+    activeTier === 'dupes'
+      ? 'High-grade Dupe editions are currently being sourced with strict fabric and crest quality checks.'
+      : 'Everyday budget-friendly Normal editions for daily training and casual wear are dropping soon.';
+
+  const comingSoonWhatsAppUrl =
+    activeTier === 'dupes'
+      ? 'https://wa.me/919211350050?text=Hi%20JERSEYDROP%2C%20notify%20me%20when%20DUPES%20drop!'
+      : 'https://wa.me/919211350050?text=Hi%20JERSEYDROP%2C%20notify%20me%20when%20NORMAL%20editions%20drop!';
+
   return (
     <section
-      id="authentic-section"
-      className="border-b-2 border-[#0B0B0C] bg-[#F8F8F6]"
+      id="catalog-section"
+      className="bg-[#09090B] text-[#FAFAFA] border-b border-white/10"
     >
-      <div className="max-w-[1440px] mx-auto">
-        {/* Massive Section Header */}
-        <div className="px-4 sm:px-6 lg:px-8 pt-12 pb-8 border-b border-[#E4E4E0]">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B0B0C]/60 block mb-2">
-            01 // TIER ONE COLLECTION
-          </span>
-          <div className="flex flex-wrap items-center gap-4">
-            <h2 className="font-display-tight font-extrabold text-5xl sm:text-7xl text-[#0B0B0C]">
-              AUTHENTIC
-            </h2>
-            <span className="bg-[#C8FF00] text-[#0B0B0C] border border-[#0B0B0C] font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] px-4 py-2">
-              IN STOCK
-            </span>
-          </div>
-          <p className="mt-3 text-sm sm:text-base text-[#0B0B0C]/75 max-w-2xl">
-            Authentic Matchday Kits, Archive Retros, Track Jackets, Hoodies &amp;
-            Boots — Ready to Ship
-          </p>
-        </div>
-
-        {/* Section Toolbar */}
-        <div className="px-4 sm:px-6 lg:px-8 py-5 border-b border-[#E4E4E0] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          {/* Category Filter Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-            {CATEGORY_TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => onSelectTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs uppercase tracking-[0.12em] font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[#0B0B0C] text-[#F8F8F6] border-[#0B0B0C]'
-                      : 'bg-transparent text-[#0B0B0C] border-[#E4E4E0] hover:border-[#0B0B0C]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search & Sort Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 text-[#0B0B0C]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Filter authentic catalog..."
-                className="w-full h-9 pl-9 pr-3 border border-[#E4E4E0] focus:border-[#0B0B0C] bg-transparent text-xs font-mono text-[#0B0B0C] placeholder:text-[#0B0B0C]/45 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex items-center gap-2 border border-[#E4E4E0] px-3 h-9 bg-transparent">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#0B0B0C]/60 shrink-0" />
-              <label htmlFor="catalog-sort" className="sr-only">
-                Sort products
-              </label>
-              <select
-                id="catalog-sort"
-                value={sortBy}
-                onChange={(e) => onSortChange(e.target.value as SortOption)}
-                className="bg-transparent text-xs font-mono uppercase tracking-wider text-[#0B0B0C] focus:outline-none cursor-pointer pr-1"
+      {/* Prominent, Full-Width, Large-Font 3-Tier Switcher */}
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto grid grid-cols-3 divide-x divide-white/10">
+          {TIER_OPTIONS.map((tier) => {
+            const isSelected = activeTier === tier.id;
+            return (
+              <button
+                key={tier.id}
+                type="button"
+                onClick={() => setActiveTier(tier.id)}
+                className={`py-6 sm:py-8 px-3 sm:px-6 text-center transition-colors relative cursor-pointer ${
+                  isSelected
+                    ? 'bg-white/[0.04] text-[#FAFAFA]'
+                    : 'bg-transparent text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.02]'
+                }`}
               >
-                <option value="featured">Sort: Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Product Grid */}
-        {products.length === 0 ? (
-          <div className="px-4 sm:px-6 lg:px-8 py-20 text-center">
-            <p className="font-display font-bold text-3xl uppercase tracking-tight mb-2">
-              No drops match your filter
-            </p>
-            <p className="text-sm text-[#0B0B0C]/65 mb-6">
-              Try clearing your search or switching back to all categories.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                onSelectTab('all');
-                onSearchChange('');
-              }}
-              className="px-6 py-2.5 bg-[#0B0B0C] text-[#F8F8F6] text-xs uppercase tracking-[0.12em] font-semibold cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-l border-[#E4E4E0]">
-            {products.map((product) => (
-              <article
-                key={product.id}
-                onClick={() => onSelectProduct(product)}
-                className="group border-r border-b border-[#E4E4E0] bg-[#F8F8F6] hover:bg-[#F1F1ED] transition-colors cursor-pointer flex flex-col"
-              >
-                {/* 4:5 Image Frame — Clean, zero micro-badges */}
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#141416] border-b border-[#E4E4E0]">
-                  <img
-                    src={product.images[0]}
-                    alt={product.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-
-                  {/* Quick-View Hover Cue */}
-                  <div className="hidden sm:flex absolute bottom-0 left-0 right-0 bg-[#0B0B0C]/90 text-[#F8F8F6] px-3 py-2 items-center justify-between translate-y-full group-hover:translate-y-0 transition-transform duration-200">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
-                      Quick View + Sizes
-                    </span>
-                    <span className="font-mono text-[10px] text-[#C8FF00]">
-                      {product.sizes.join(' / ')}
-                    </span>
-                  </div>
+                {isSelected && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FAFAFA]" />
+                )}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
+                  <span className="font-editorial font-semibold text-xl sm:text-3xl lg:text-4xl tracking-[-0.02em] uppercase">
+                    {tier.label}
+                  </span>
+                  <span
+                    className={`text-[9px] sm:text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border ${
+                      tier.isLive
+                        ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
+                        : 'border-white/10 text-[#A1A1AA]'
+                    }`}
+                  >
+                    {tier.status}
+                  </span>
                 </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-                {/* Card Metadata */}
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2">
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0B0B0C]/55 mb-1">
-                      {product.category}
+      {/* Tier Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        {activeTier === 'authentic' ? (
+          <>
+            {/* Minimalist Category Filter Pills + Sort */}
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-8 border-b border-white/10 mb-10">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                {CATEGORY_TABS.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => onSelectTab(tab.id)}
+                      className={`px-4 py-2 text-xs uppercase tracking-widest whitespace-nowrap border transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#FAFAFA] text-[#09090B] border-[#FAFAFA] font-semibold'
+                          : 'bg-transparent text-[#A1A1AA] border-white/10 hover:border-white/30 hover:text-[#FAFAFA]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between sm:justify-end gap-4">
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => onSearchChange('')}
+                    className="text-[11px] uppercase tracking-widest text-[#A1A1AA] hover:text-[#FAFAFA] underline underline-offset-4 cursor-pointer"
+                  >
+                    Clear "{searchQuery}"
+                  </button>
+                )}
+
+                <div className="flex items-center gap-2 border border-white/10 px-3 h-9">
+                  <label htmlFor="catalog-sort" className="sr-only">
+                    Sort products
+                  </label>
+                  <select
+                    id="catalog-sort"
+                    value={sortBy}
+                    onChange={(e) => onSortChange(e.target.value as SortOption)}
+                    className="bg-[#09090B] text-xs uppercase tracking-widest text-[#A1A1AA] focus:outline-none cursor-pointer"
+                  >
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Breathable Gallery Grid */}
+            {products.length === 0 ? (
+              <div className="py-20 text-center">
+                <p className="font-editorial text-2xl font-medium text-[#FAFAFA] mb-2">
+                  No pieces match your filter
+                </p>
+                <p className="text-sm text-[#A1A1AA] mb-6">
+                  Clear your search or switch to another category.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectTab('all');
+                    onSearchChange('');
+                  }}
+                  className="px-6 py-2.5 bg-[#FAFAFA] text-[#09090B] text-xs font-semibold uppercase tracking-widest cursor-pointer"
+                >
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12">
+                {products.map((product) => (
+                  <article
+                    key={product.id}
+                    onClick={() => onSelectProduct(product)}
+                    className="group cursor-pointer flex flex-col"
+                  >
+                    {/* Clean 4:5 Image Container — No Cluttered Badges */}
+                    <div className="aspect-[4/5] overflow-hidden bg-zinc-900 border border-white/10 mb-3.5">
+                      <img
+                        src={product.images[0]}
+                        alt={product.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <h3 className="font-display font-bold text-lg sm:text-xl uppercase tracking-tight leading-tight text-[#0B0B0C]">
+
+                    {/* Clean Title & Price */}
+                    <h3 className="text-sm sm:text-[15px] font-medium text-[#FAFAFA] leading-snug mb-1.5 group-hover:text-zinc-300 transition-colors">
                       {product.title}
                     </h3>
+
+                    <div className="flex items-baseline gap-2.5 font-mono text-xs sm:text-sm">
+                      <span className="text-[#FAFAFA] font-medium">
+                        {formatINR(product.price)}
+                      </span>
+                      {product.originalPrice && (
+                        <span className="text-[#A1A1AA]/60 line-through text-xs">
+                          {formatINR(product.originalPrice)}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          /* Editorial Coming Soon Showcase for DUPES & NORMAL */
+          <div className="py-10 sm:py-16">
+            <div className="max-w-2xl mb-12">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-emerald-400 mb-3">
+                {activeTier === 'dupes' ? '02 // DUPES TIER' : '03 // NORMAL TIER'}
+              </p>
+              <h2 className="font-editorial font-semibold text-4xl sm:text-5xl tracking-[-0.02em] text-[#FAFAFA] mb-4">
+                COMING SOON
+              </h2>
+              <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed mb-8">
+                {comingSoonCopy}
+              </p>
+
+              <a
+                href={comingSoonWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-emerald-500 text-[#09090B] hover:bg-emerald-400 text-xs font-semibold uppercase tracking-widest transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Get Notified on WhatsApp
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {UPCOMING_CATEGORIES.map((cat, idx) => (
+                <div
+                  key={cat.name}
+                  className="p-6 border border-white/10 bg-white/[0.02] flex flex-col justify-between gap-8"
+                >
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#A1A1AA] block mb-4">
+                      0{idx + 1} // UPCOMING
+                    </span>
+                    <h3 className="text-xl font-semibold tracking-tight text-[#FAFAFA] mb-2">
+                      {cat.name}
+                    </h3>
+                    <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                      {cat.note}
+                    </p>
                   </div>
 
-                  <div className="flex items-baseline gap-2 pt-2 border-t border-[#E4E4E0]/70">
-                    <span className="font-mono text-sm font-semibold text-[#0B0B0C]">
-                      {formatINR(product.price)}
-                    </span>
-                    {product.originalPrice && (
-                      <span className="font-mono text-xs text-[#0B0B0C]/45 line-through">
-                        {formatINR(product.originalPrice)}
-                      </span>
-                    )}
-                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#A1A1AA] border-t border-white/10 pt-3">
+                    {activeTier.toUpperCase()} — COMING SOON
+                  </span>
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         )}
       </div>

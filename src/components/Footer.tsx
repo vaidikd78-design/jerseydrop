@@ -9,7 +9,7 @@ interface FooterProps {
 export function Footer({ onSelectTab, onOpenSizeGuide }: FooterProps) {
   const jumpToCatalog = (tab: FilterTab) => {
     onSelectTab(tab);
-    const el = document.getElementById('catalog');
+    const el = document.getElementById('authentic-section');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -124,7 +124,7 @@ export function Footer({ onSelectTab, onOpenSizeGuide }: FooterProps) {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[#F8F8F6]/50">
           <span>© {new Date().getFullYear()} JERSEYDROP. ALL RIGHTS RESERVED.</span>
           <span>
-            DELHI NCR • XMAS SALE LIVE • JERSEYS FLAT ₹1,399 • JACKETS FROM ₹2,799
+            DELHI NCR • AUTHENTIC IN STOCK • JERSEYS ₹800 • JACKETS FROM ₹2,299
           </span>
         </div>
       </div>

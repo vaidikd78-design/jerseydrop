@@ -17,7 +17,7 @@ export function PriceIndexStrip({
 }: PriceIndexStripProps) {
   const handleSelect = (category: ProductCategory) => {
     onSelectCategory(category);
-    const el = document.getElementById('catalog');
+    const el = document.getElementById('authentic-section');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }

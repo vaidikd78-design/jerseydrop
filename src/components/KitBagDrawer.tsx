@@ -91,12 +91,12 @@ export function KitBagDrawer({
           </button>
         </div>
 
-        {/* Xmas Sale Banner */}
+        {/* Sale Banner */}
         {items.length > 0 && (
           <div className="px-5 py-2.5 border-b border-[#E4E4E0] flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider bg-[#C8FF00] text-[#0B0B0C] font-bold">
             <Tag className="w-3.5 h-3.5 shrink-0" />
             <span>
-              XMAS SALE LIVE • JERSEYS FLAT ₹1,399 • JACKETS FROM ₹2,799
+              AUTHENTIC IN STOCK • JERSEYS ₹800 • JACKETS FROM ₹2,299
             </span>
           </div>
         )}
@@ -109,8 +109,8 @@ export function KitBagDrawer({
                 YOUR KIT BAG IS EMPTY
               </p>
               <p className="text-xs text-[#0B0B0C]/65 max-w-xs mb-6 leading-relaxed">
-                Add matchday jerseys (flat ₹1,399), jackets (from ₹2,799),
-                archive retros, or FG boots.
+                Add matchday jerseys (₹800), jackets (from ₹2,299), archive
+                retros, hoodies, or FG boots.
               </p>
               <button
                 type="button"

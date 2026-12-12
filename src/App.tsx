@@ -9,8 +9,10 @@ import {
 import { calculateBagSummary, type CartItem } from './utils/cart';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { TierJumpBanner } from './components/TierJumpBanner';
 import { PriceIndexStrip } from './components/PriceIndexStrip';
 import { CatalogSection } from './components/CatalogSection';
+import { ComingSoonTierSection } from './components/ComingSoonTierSection';
 import { LookbookAndCraft } from './components/LookbookAndCraft';
 import { Footer } from './components/Footer';
 import { QuickViewModal } from './components/QuickViewModal';
@@ -18,6 +20,13 @@ import { KitBagDrawer } from './components/KitBagDrawer';
 import { SizeGuideModal } from './components/SizeGuideModal';
 
 const STORAGE_KEY = 'jerseydrop_kit_bag_v1';
+
+function isHoodieProduct(product: Product): boolean {
+  if (product.category !== 'jackets') return false;
+  return /hoodie|pullover|sweatshirt/i.test(
+    `${product.title} ${product.description}`
+  );
+}
 
 export function App() {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
@@ -54,12 +63,13 @@ export function App() {
     const query = searchQuery.trim().toLowerCase();
 
     const filtered = PRODUCTS.filter((product) => {
-      if (activeTab === 'new' && !product.isNewDrop) return false;
-      if (
-        activeTab !== 'all' &&
-        activeTab !== 'new' &&
-        product.category !== activeTab
-      ) {
+      if (activeTab === 'hoodies') {
+        if (!isHoodieProduct(product)) return false;
+      } else if (activeTab === 'jackets') {
+        if (product.category !== 'jackets' || isHoodieProduct(product)) {
+          return false;
+        }
+      } else if (activeTab !== 'all' && product.category !== activeTab) {
         return false;
       }
 
@@ -129,8 +139,6 @@ export function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F8F6] text-[#0B0B0C]">
       <Header
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenSizeGuide={() => handleOpenSizeGuide('apparel')}
         onOpenBag={() => setBagOpen(true)}
@@ -143,6 +151,7 @@ export function App() {
 
       <main className="flex-1">
         <Hero onNavigateCategory={setActiveTab} />
+        <TierJumpBanner />
         <PriceIndexStrip
           activeTab={activeTab}
           onSelectCategory={setActiveTab}
@@ -157,6 +166,8 @@ export function App() {
           onSearchChange={setSearchQuery}
           onSelectProduct={setQuickViewProduct}
         />
+        <ComingSoonTierSection variant="dupes" />
+        <ComingSoonTierSection variant="normal" />
         <LookbookAndCraft
           onSelectProduct={setQuickViewProduct}
           onOpenSizeGuide={() => handleOpenSizeGuide('apparel')}

@@ -29,8 +29,30 @@ export function CatalogSection({
   onSelectProduct,
 }: CatalogSectionProps) {
   return (
-    <section id="catalog" className="border-b border-[#E4E4E0] bg-[#F8F8F6]">
+    <section
+      id="authentic-section"
+      className="border-b-2 border-[#0B0B0C] bg-[#F8F8F6]"
+    >
       <div className="max-w-[1440px] mx-auto">
+        {/* Massive Section Header */}
+        <div className="px-4 sm:px-6 lg:px-8 pt-12 pb-8 border-b border-[#E4E4E0]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B0B0C]/60 block mb-2">
+            01 // TIER ONE COLLECTION
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <h2 className="font-display-tight font-extrabold text-5xl sm:text-7xl text-[#0B0B0C]">
+              AUTHENTIC
+            </h2>
+            <span className="bg-[#C8FF00] text-[#0B0B0C] border border-[#0B0B0C] font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] px-4 py-2">
+              IN STOCK
+            </span>
+          </div>
+          <p className="mt-3 text-sm sm:text-base text-[#0B0B0C]/75 max-w-2xl">
+            Authentic Matchday Kits, Archive Retros, Track Jackets, Hoodies &amp;
+            Boots — Ready to Ship
+          </p>
+        </div>
+
         {/* Section Toolbar */}
         <div className="px-4 sm:px-6 lg:px-8 py-5 border-b border-[#E4E4E0] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           {/* Category Filter Tabs */}
@@ -49,9 +71,6 @@ export function CatalogSection({
                   }`}
                 >
                   {tab.label}
-                  {tab.id === 'new' && (
-                    <span className="ml-1.5 inline-block w-1.5 h-1.5 bg-[#C8FF00] align-middle" />
-                  )}
                 </button>
               );
             })}
@@ -65,7 +84,7 @@ export function CatalogSection({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Filter catalog..."
+                placeholder="Filter authentic catalog..."
                 className="w-full h-9 pl-9 pr-3 border border-[#E4E4E0] focus:border-[#0B0B0C] bg-transparent text-xs font-mono text-[#0B0B0C] placeholder:text-[#0B0B0C]/45 focus:outline-none"
               />
             </div>
@@ -117,7 +136,7 @@ export function CatalogSection({
                 onClick={() => onSelectProduct(product)}
                 className="group border-r border-b border-[#E4E4E0] bg-[#F8F8F6] hover:bg-[#F1F1ED] transition-colors cursor-pointer flex flex-col"
               >
-                {/* 4:5 Image Frame */}
+                {/* 4:5 Image Frame — Clean, zero micro-badges */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#141416] border-b border-[#E4E4E0]">
                   <img
                     src={product.images[0]}
@@ -125,27 +144,6 @@ export function CatalogSection({
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-
-                  {/* Top Badges */}
-                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2 pointer-events-none">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {product.originalPrice && (
-                        <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#0B0B0C]">
-                          {product.category === 'jackets'
-                            ? 'WINTER SPECIAL'
-                            : 'XMAS SALE'}
-                        </span>
-                      )}
-                      {product.isNewDrop && !product.originalPrice && (
-                        <span className="bg-[#C8FF00] text-[#0B0B0C] font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#0B0B0C]">
-                          NEW DROP
-                        </span>
-                      )}
-                    </div>
-                    <span className="bg-[#0B0B0C]/80 text-[#F8F8F6] font-mono text-[10px] tracking-[0.08em] px-1.5 py-0.5 shrink-0">
-                      {product.code}
-                    </span>
-                  </div>
 
                   {/* Quick-View Hover Cue */}
                   <div className="hidden sm:flex absolute bottom-0 left-0 right-0 bg-[#0B0B0C]/90 text-[#F8F8F6] px-3 py-2 items-center justify-between translate-y-full group-hover:translate-y-0 transition-transform duration-200">
@@ -169,22 +167,13 @@ export function CatalogSection({
                     </h3>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#E4E4E0]/70">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-mono text-sm font-semibold text-[#0B0B0C]">
-                        {formatINR(product.price)}
-                      </span>
-                      {product.originalPrice && (
-                        <span className="font-mono text-xs text-[#0B0B0C]/45 line-through">
-                          {formatINR(product.originalPrice)}
-                        </span>
-                      )}
-                    </div>
+                  <div className="flex items-baseline gap-2 pt-2 border-t border-[#E4E4E0]/70">
+                    <span className="font-mono text-sm font-semibold text-[#0B0B0C]">
+                      {formatINR(product.price)}
+                    </span>
                     {product.originalPrice && (
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#0B0B0C]/70 font-semibold">
-                        {product.category === 'jackets'
-                          ? 'WINTER SPECIAL'
-                          : 'XMAS SALE'}
+                      <span className="font-mono text-xs text-[#0B0B0C]/45 line-through">
+                        {formatINR(product.originalPrice)}
                       </span>
                     )}
                   </div>

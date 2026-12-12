@@ -11,7 +11,7 @@ export function Hero({ onNavigateCategory }: HeroProps) {
 
   const handleCta = (tab: FilterTab) => {
     onNavigateCategory(tab);
-    const el = document.getElementById('catalog');
+    const el = document.getElementById('authentic-section');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }

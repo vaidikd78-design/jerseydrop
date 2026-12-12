@@ -1,9 +1,7 @@
 import { Search, ShoppingBag, Ruler, X } from 'lucide-react';
-import { CATEGORY_TABS, STORE_CONFIG, type FilterTab } from '../data/catalog';
+import { STORE_CONFIG } from '../data/catalog';
 
 interface HeaderProps {
-  activeTab: FilterTab;
-  onSelectTab: (tab: FilterTab) => void;
   onOpenSearch: () => void;
   onOpenSizeGuide: () => void;
   onOpenBag: () => void;
@@ -14,9 +12,13 @@ interface HeaderProps {
   onCloseSearch: () => void;
 }
 
+const TIER_NAV_LINKS = [
+  { id: 'authentic-section', label: '01. Authentic', badge: 'IN STOCK' },
+  { id: 'dupes-section', label: '02. Dupes', badge: 'SOON' },
+  { id: 'normal-section', label: '03. Normal', badge: 'SOON' },
+];
+
 export function Header({
-  activeTab,
-  onSelectTab,
   onOpenSearch,
   onOpenSizeGuide,
   onOpenBag,
@@ -26,11 +28,8 @@ export function Header({
   onSearchChange,
   onCloseSearch,
 }: HeaderProps) {
-  const navTabs = CATEGORY_TABS.filter((tab) => tab.id !== 'new');
-
-  const handleNavClick = (tab: FilterTab) => {
-    onSelectTab(tab);
-    const el = document.getElementById('catalog');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -80,29 +79,25 @@ export function Header({
             )}
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Desktop 3-Tier Navigation */}
           <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-            {navTabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleNavClick(tab.id)}
-                  className={`text-xs uppercase tracking-[0.12em] font-semibold transition-colors py-1 border-b-2 cursor-pointer ${
-                    isActive
-                      ? 'border-[#0B0B0C] text-[#0B0B0C]'
-                      : 'border-transparent text-[#0B0B0C]/65 hover:text-[#0B0B0C]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+            {TIER_NAV_LINKS.map((link) => (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => scrollToSection(link.id)}
+                className="text-xs uppercase tracking-[0.12em] font-semibold text-[#0B0B0C]/80 hover:text-[#0B0B0C] transition-colors py-1 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>{link.label}</span>
+                {link.badge === 'IN STOCK' && (
+                  <span className="w-1.5 h-1.5 bg-[#C8FF00] border border-[#0B0B0C]" />
+                )}
+              </button>
+            ))}
             <button
               type="button"
               onClick={onOpenSizeGuide}
-              className="text-xs uppercase tracking-[0.12em] font-semibold text-[#0B0B0C]/65 hover:text-[#0B0B0C] transition-colors py-1 border-b-2 border-transparent cursor-pointer"
+              className="text-xs uppercase tracking-[0.12em] font-semibold text-[#0B0B0C]/65 hover:text-[#0B0B0C] transition-colors py-1 cursor-pointer"
             >
               Size Guide
             </button>
@@ -163,8 +158,11 @@ export function Header({
                 type="text"
                 autoFocus
                 value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search kits, retros, jackets, boots, or codes (e.g. Portugal, 1998, FG)..."
+                onChange={(e) => {
+                  onSearchChange(e.target.value);
+                  scrollToSection('authentic-section');
+                }}
+                placeholder="Search kits, retros, jackets, hoodies, boots, or codes..."
                 className="w-full bg-transparent text-sm text-[#0B0B0C] placeholder:text-[#0B0B0C]/45 focus:outline-none font-mono"
               />
               {searchQuery && (

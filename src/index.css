@@ -5,21 +5,23 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #09090B;
-  --color-crisp: #FAFAFA;
-  --color-muted: #A1A1AA;
+  --color-navy: #070D19;
+  --color-slate-navy: #0E172A;
+  --color-modal-navy: #0B1324;
+  --color-crisp: #F8FAFC;
+  --color-cyan-brand: #00E5FF;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #09090B;
-    color: #FAFAFA;
+    background-color: #070D19;
+    color: #F8FAFC;
     scroll-behavior: smooth;
   }
 
   * {
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(248, 250, 252, 0.1);
   }
 }
 

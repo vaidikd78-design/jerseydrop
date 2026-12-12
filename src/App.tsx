@@ -134,7 +134,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]">
+    <div className="min-h-screen flex flex-col bg-[#070D19] text-[#F8FAFC]">
       <Header
         onOpenSearch={() => setSearchOpen(true)}
         onOpenSizeGuide={() => handleOpenSizeGuide('apparel')}
@@ -147,7 +147,7 @@ export function App() {
       />
 
       <main className="flex-1">
-        <Hero />
+        <Hero onSelectProduct={setQuickViewProduct} />
         <CatalogSection
           products={filteredProducts}
           activeTab={activeTab}

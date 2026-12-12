@@ -43,7 +43,7 @@ export const STORE_CONFIG = {
   logoImage: '', // Optional: set to '/images/logo.png' if using a custom wordmark image
   heroImage: '/images/hero.jpg',
   tickerText:
-    'XMAS SALE • MATCHDAY JERSEYS ₹800 FLAT • JACKETS FROM ₹2,299 • TILL NEW YEAR',
+    'XMAS SALE LIVE • MATCHDAY JERSEYS ₹800 FLAT • JACKETS FROM ₹2,299 • TILL NEW YEAR',
   whatsappNumber: '919211350050',
   whatsappDisplay: '+91 92113 50050',
   whatsappDesks: [
@@ -73,11 +73,11 @@ export const STORE_CONFIG = {
 } as const;
 
 export const HERO_COPY = {
-  eyebrow: 'CURATED FOOTBALL ARCHIVE // FARIDABAD & DELHI NCR',
-  headline: 'ARCHIVE & MATCHDAY KITS.',
+  eyebrow: 'NEW SEASON & ARCHIVE DROPS',
+  headline: 'MATCHDAY KITS. BUILT DIFFERENT.',
   subline:
-    'Authentic football jerseys, retros, track jackets & boots. Fast Faridabad & Delhi NCR delivery.',
-  primaryCta: 'EXPLORE COLLECTION',
+    'Authentic football jerseys at ₹800, track jackets from ₹2,299, archive retros & FG boots. Fast Faridabad & Delhi NCR delivery.',
+  primaryCta: 'SHOP AUTHENTIC DROP',
 } as const;
 
 export const PRICE_INDEX_STRIP: PriceIndexItem[] = [

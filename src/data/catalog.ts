@@ -8,7 +8,7 @@ export interface Product {
   id: string;
   code: string;
   title: string;
-  tier?: 'AUTHENTIC' | 'NORMAL';
+  tier?: 'AUTHENTIC' | 'DUPES' | 'NORMAL';
   category: ProductCategory;
   price: number;
   originalPrice?: number;
@@ -44,7 +44,7 @@ export const STORE_CONFIG = {
   logoImage: '', // Optional: set to '/images/logo.png' if using a custom wordmark image
   heroImage: '/images/hero.jpg',
   tickerText:
-    'XMAS SALE LIVE • AUTHENTIC JERSEYS ₹1,399 FLAT (LONG SLEEVES ₹1,700) • NORMAL JERSEYS ₹800 LIVE • DUPES ₹600 COMING SOON',
+    'XMAS SALE LIVE • AUTHENTIC JERSEYS ₹1,399 FLAT (LONG SLEEVES ₹1,700) • NORMAL JERSEYS ₹800 LIVE • DUPES ₹600 LIVE',
   whatsappNumber: '919211350050',
   whatsappDisplay: '+91 92113 50050',
   whatsappDesks: [
@@ -15709,6 +15709,211 @@ export const PRODUCTS: Product[] = [
     ],
     "description": "Royal blue Paris home shirt with classic red-and-white Hechter center stripe and O. Dembélé #10 back print.",
     "fabric": "155 GSM Breathable Everyday Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-portugal-2026-away-ronaldo-7",
+    "code": "JD-DUP-001",
+    "title": "Portugal 2026 Away Ice-Aqua Jersey (Ronaldo #7) — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.49.jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.48.jpeg"
+    ],
+    "description": "Ice-aqua abstract wave Portugal away shirt with centered crest, teal side panels, and Ronaldo #7 back print.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-real-madrid-2012-gold-polo-ronaldo-7",
+    "code": "JD-DUP-002",
+    "title": "Real Madrid 2011/12 Home Gold Polo (Ronaldo #7) — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.50 (2).jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.50 (1).jpeg"
+    ],
+    "description": "Iconic white Madrid polo-collar kit with gold 3-stripes, Bwin chest print, and gold Ronaldo #7 back print.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-japan-zoro-anime-white",
+    "code": "JD-DUP-003",
+    "title": "Japan Special Edition Zoro Anime White Jersey — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.50.jpeg"
+    ],
+    "description": "White Japan graphic shirt with burgundy sleeve pattern and bold monochrome Zoro sword-art illustration.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-japan-black-ink-dragon-white",
+    "code": "JD-DUP-004",
+    "title": "Japan Special Edition Black Ink Dragon Jersey — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.52 (1).jpeg"
+    ],
+    "description": "Crisp white Japan jersey featuring black shoulder stripes and sumi-e ink dragon artwork.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-japan-blue-dragon-white",
+    "code": "JD-DUP-005",
+    "title": "Japan Special Edition Blue Dragon White Jersey — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.52.jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.51.jpeg"
+    ],
+    "description": "White-and-slate Japan graphic shirt featuring a cobalt blue dragon print across the front and sleeves.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-real-madrid-2526-home-mbappe-10",
+    "code": "JD-DUP-006",
+    "title": "Real Madrid 2025/26 Home Jersey (Mbappé #10) — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.54.jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.53.jpeg"
+    ],
+    "description": "White Madrid home shirt with navy collar, crimson shoulder stripes, Emirates Fly Better, and Mbappé #10 back print.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-real-madrid-black-dragon-polo",
+    "code": "JD-DUP-007",
+    "title": "Real Madrid Special Edition Black Dragon Polo — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.55 (2).jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.54 (1).jpeg"
+    ],
+    "description": "Black polo-collar Madrid jersey with contrast white collar, tonal dragon jacquard, and white sleeve dragon artwork.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-real-madrid-2627-away-green-mbappe-10",
+    "code": "JD-DUP-008",
+    "title": "Real Madrid 2026/27 Away Forest Green Jersey (Mbappé #10) — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.55 (1).jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.55.jpeg"
+    ],
+    "description": "Forest green geometric-knit Madrid away shirt with crisp white trim and Mbappé #10 back print.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "dupes-ac-milan-2007-athens-ls-maldini-3",
+    "code": "JD-DUP-009",
+    "title": "AC Milan 2007 Athens Final Long Sleeve (Maldini #3) — Dupe Edition",
+    "tier": "DUPES",
+    "category": "jerseys",
+    "price": 600,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.56 (1).jpeg",
+      "/products/Dupes/WhatsApp Image 2026-12-12 at 21.50.56.jpeg"
+    ],
+    "description": "White 2007 Champions League Final long sleeve with gold Athens chest embroidery, Bwin print, and Maldini #3 back print.",
+    "fabric": "150 GSM Lightweight Match Polyester",
     "fit": "Standard Regular Fit",
     "sizes": [
       "S",

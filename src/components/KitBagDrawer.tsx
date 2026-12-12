@@ -95,8 +95,8 @@ export function KitBagDrawer({
                 Your bag is empty
               </p>
               <p className="text-xs text-slate-300 max-w-xs mb-6 leading-relaxed">
-                Add matchday jerseys (₹1,399), Normal jerseys (₹800), jackets
-                (from ₹2,299), archive retros, hoodies, or FG boots.
+                Add Authentic jerseys (₹1,399), Normal jerseys (₹800), Dupes
+                (₹600), jackets (from ₹2,299), retros, hoodies, or FG boots.
               </p>
               <button
                 type="button"

@@ -82,7 +82,7 @@ export function App() {
   const authenticProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = PRODUCTS.filter((product) => {
-      if (product.tier === 'NORMAL') return false;
+      if (product.tier === 'NORMAL' || product.tier === 'DUPES') return false;
 
       if (activeTab === 'hoodies') {
         if (!isHoodieProduct(product)) return false;
@@ -98,6 +98,14 @@ export function App() {
     });
     return sortList(filtered, sortBy);
   }, [activeTab, sortBy, searchQuery]);
+
+  const dupesProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = PRODUCTS.filter(
+      (product) => product.tier === 'DUPES' && matchesSearch(product, query)
+    );
+    return sortList(filtered, sortBy);
+  }, [sortBy, searchQuery]);
 
   const normalProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -159,10 +167,7 @@ export function App() {
         bagCount={bagSummary.itemCount}
         searchOpen={searchOpen}
         searchQuery={searchQuery}
-        onSearchChange={(q) => {
-          setSearchQuery(q);
-          if (activeTier === 'dupes') setActiveTier('authentic');
-        }}
+        onSearchChange={setSearchQuery}
         onCloseSearch={() => setSearchOpen(false)}
       />
 
@@ -172,6 +177,7 @@ export function App() {
           activeTier={activeTier}
           onSelectTier={setActiveTier}
           authenticProducts={authenticProducts}
+          dupesProducts={dupesProducts}
           normalProducts={normalProducts}
           activeTab={activeTab}
           onSelectTab={setActiveTab}

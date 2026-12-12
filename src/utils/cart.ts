@@ -45,6 +45,7 @@ export function calculateBagSummary(items: CartItem[]): BagSummary {
 }
 
 function getOrderTierTag(product: Product): string {
+  if (product.tier === 'DUPES') return '[DUPES - ₹600] ';
   if (product.tier === 'NORMAL') return '[NORMAL - ₹800] ';
   if (product.category === 'jerseys') {
     return product.price === 1700

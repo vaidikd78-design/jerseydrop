@@ -340,7 +340,7 @@ export function CatalogSection({
                               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00E5FF]">
                                 {product.price === 1700
                                   ? 'LONG SLEEVE'
-                                  : 'XMAS ₹800'}
+                                  : 'XMAS ₹1,399'}
                               </span>
                             )
                           )}

@@ -44,6 +44,16 @@ export function calculateBagSummary(items: CartItem[]): BagSummary {
   };
 }
 
+function getOrderTierTag(product: Product): string {
+  if (product.tier === 'NORMAL') return '[NORMAL - ₹800] ';
+  if (product.category === 'jerseys') {
+    return product.price === 1700
+      ? '[AUTHENTIC LONG SLEEVE - ₹1,700] '
+      : '[AUTHENTIC - ₹1,399] ';
+  }
+  return '';
+}
+
 export function formatOrderMessage(items: CartItem[], summary: BagSummary): string {
   const lines: string[] = [
     `JERSEYDROP — NEW ORDER REQUEST`,
@@ -52,7 +62,7 @@ export function formatOrderMessage(items: CartItem[], summary: BagSummary): stri
 
   items.forEach((item, index) => {
     const lineTotal = item.product.price * item.quantity;
-    const tierTag = item.product.tier === 'NORMAL' ? '[NORMAL - ₹800] ' : '';
+    const tierTag = getOrderTierTag(item.product);
     lines.push(
       `${index + 1}. ${tierTag}${item.product.title} (${item.product.code})`,
       `   Size: ${item.size} | Qty: ${item.quantity} | ${formatINR(lineTotal)}`
@@ -88,7 +98,7 @@ export function buildSingleProductWhatsAppUrl(
   size: string,
   phoneNumber: string = STORE_CONFIG.whatsappNumber
 ): string {
-  const tierTag = product.tier === 'NORMAL' ? '[NORMAL - ₹800] ' : '';
+  const tierTag = getOrderTierTag(product);
   const message = [
     `JERSEYDROP — DIRECT ITEM ORDER`,
     `--------------------------------`,

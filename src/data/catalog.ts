@@ -1,6 +1,22 @@
-export type ProductCategory = 'jerseys' | 'retros' | 'jackets' | 'boots';
+export type ProductCategory =
+  | 'jerseys'
+  | 'retros'
+  | 'f1'
+  | 'jackets'
+  | 'hoodies'
+  | 'boots';
 
-export type FilterTab = 'all' | ProductCategory | 'hoodies';
+export type ProductTier =
+  | 'AUTHENTIC'
+  | 'NORMAL'
+  | 'DUPES'
+  | 'JACKETS'
+  | 'HOODIES'
+  | 'BOOTS';
+
+export type FilterTab = 'all' | 'jerseys' | 'long-sleeves' | 'retros' | 'f1';
+export type NormalFilterTab = 'all' | 'jerseys' | 'retros';
+export type BootsFilterTab = 'all' | 'trainer' | 'elite';
 
 export type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
@@ -8,8 +24,9 @@ export interface Product {
   id: string;
   code: string;
   title: string;
-  tier?: 'AUTHENTIC' | 'DUPES' | 'NORMAL';
+  tier?: ProductTier;
   category: ProductCategory;
+  bootGrade?: 'trainer' | 'elite';
   price: number;
   originalPrice?: number;
   isNewDrop: boolean;
@@ -44,7 +61,7 @@ export const STORE_CONFIG = {
   logoImage: '', // Optional: set to '/images/logo.png' if using a custom wordmark image
   heroImage: '/images/hero.jpg',
   tickerText:
-    'XMAS SALE LIVE • AUTHENTIC JERSEYS ₹1,399 FLAT (LONG SLEEVES ₹1,700) • NORMAL JERSEYS ₹800 LIVE • DUPES ₹600 LIVE',
+    'XMAS SALE LIVE • AUTHENTIC JERSEYS ₹1,399 • F1 JERSEYS ₹2,200 • NORMAL ₹800 (RETROS ₹1,000) • DUPES ₹600 • JACKETS & HOODIES ₹2,550 • BOOTS FROM ₹4,000',
   whatsappNumber: '919211350050',
   whatsappDisplay: '+91 92113 50050',
   whatsappDesks: [
@@ -65,7 +82,7 @@ export const STORE_CONFIG = {
   ],
   instagramHandle: 'jersey.drop_admin',
   instagramUrl: 'https://instagram.com/jersey.drop_admin',
-  deliveryNote: 'Fast Faridabad & Delhi NCR delivery. Pan-India tracked shipping.',
+  deliveryNote: 'Faridabad & Delhi NCR dispatch. Pan-India tracked shipping.',
   combo: {
     category: 'jerseys' as ProductCategory,
     pairPrice: 0,
@@ -77,7 +94,7 @@ export const HERO_COPY = {
   eyebrow: 'NEW SEASON & ARCHIVE DROPS',
   headline: 'MATCHDAY KITS. BUILT DIFFERENT.',
   subline:
-    'Authentic football jerseys at ₹1,399, track jackets from ₹2,299, archive retros & FG boots. Fast Faridabad & Delhi NCR delivery.',
+    'Authentic jerseys at ₹1,399, F1 jerseys at ₹2,200, archive retros at ₹2,300, jackets & hoodies at ₹2,550 & boots from ₹4,000.',
   primaryCta: 'SHOP AUTHENTIC DROP',
 } as const;
 
@@ -92,30 +109,41 @@ export const PRICE_INDEX_STRIP: PriceIndexItem[] = [
   {
     category: 'retros',
     label: 'Retros',
-    startingPrice: 3999,
+    startingPrice: 2300,
     countLabel: '02 / ARCHIVE',
   },
   {
     category: 'jackets',
     label: 'Jackets',
-    startingPrice: 2299,
+    startingPrice: 2550,
     countLabel: '03 / OUTERWEAR',
   },
   {
     category: 'boots',
     label: 'Boots',
-    startingPrice: 4499,
-    countLabel: '04 / FG PLATES',
+    startingPrice: 4000,
+    countLabel: '04 / FG & TF',
   },
 ];
 
 export const CATEGORY_TABS: { id: FilterTab; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'jerseys', label: 'Matchday Jerseys · ₹1,399' },
-  { id: 'retros', label: 'Retros' },
-  { id: 'jackets', label: 'Jackets · From ₹2,299' },
-  { id: 'hoodies', label: 'Hoodies' },
-  { id: 'boots', label: 'Boots' },
+  { id: 'long-sleeves', label: 'Long Sleeves · ₹1,700' },
+  { id: 'retros', label: 'Authentic Retros · ₹2,300' },
+  { id: 'f1', label: 'F1 Jerseys · ₹2,200' },
+];
+
+export const NORMAL_TABS: { id: NormalFilterTab; label: string }[] = [
+  { id: 'all', label: 'All Normal' },
+  { id: 'jerseys', label: 'Matchday Jerseys · ₹800' },
+  { id: 'retros', label: 'Normal Retros · ₹1,000' },
+];
+
+export const BOOTS_TABS: { id: BootsFilterTab; label: string }[] = [
+  { id: 'all', label: 'All Boots' },
+  { id: 'trainer', label: 'Trainer Boots · ₹4,000' },
+  { id: 'elite', label: 'Elite Boots · ₹4,500' },
 ];
 
 export const SIZE_GUIDE_DATA = {
@@ -187,235 +215,333 @@ export const LOOKBOOK_FRAMES: LookbookFrame[] = [
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'barcelona-2526-home-ls-player',
-    code: 'JD-JRS-001',
-    title: 'FC Barcelona 25/26 Home Long Sleeve Player',
-    category: 'jerseys',
-    price: 1700,
-    originalPrice: 2699,
-    isNewDrop: true,
-    isFeatured: true,
-    images: ['/products/barcelona-2526-home-ls-player.jpeg'],
-    description:
-      'Player-spec long sleeve Blaugrana gradient stripes with royal sleeves, yellow Spotify cresting, and Ambilight sleeve hit.',
-    fabric: '165 GSM Engineered Dri-Fit ADV Jacquard',
-    fit: 'Player Slim Fit (Size up for boxy street drape)',
-    sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Long Sleeve Authentic — ₹1,700',
-  },
-  {
-    id: 'uruguay-2026-away-ls-player',
-    code: 'JD-JRS-002',
-    title: 'Uruguay 2026 Away Long Sleeve Player',
-    category: 'jerseys',
-    price: 1700,
-    originalPrice: 2699,
-    isNewDrop: true,
-    isFeatured: true,
-    images: ['/products/uruguay-2026-away-ls-player.jpeg'],
-    description:
-      'Midnight navy player-spec long sleeve with electric cobalt radial sun graphic and centered 4-star AUF crest.',
-    fabric: '165 GSM Textured Player-Version Knit',
-    fit: 'Player Slim Fit (Size up for relaxed drape)',
-    sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Long Sleeve Authentic — ₹1,700',
-  },
-  {
-    id: 'barcelona-2526-home-ss',
-    code: 'JD-JRS-003',
-    title: 'FC Barcelona 25/26 Home Short Sleeve',
-    category: 'jerseys',
-    price: 1399,
-    originalPrice: 2699,
-    isNewDrop: true,
-    isFeatured: true,
-    images: ['/products/barcelona-2526-home-ss.jpeg'],
-    description:
-      'Classic Blaugrana vertical stripe matchday shirt with gold Swoosh, yellow Spotify chest badge, and breathable side gussets.',
-    fabric: '160 GSM Dri-Fit Micro-Mesh Polyester',
-    fit: 'Standard Fan / Street Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'XMAS SALE — Flat ₹1,399',
-  },
-  {
-    id: 'man-city-home-ls-player',
-    code: 'JD-JRS-004',
-    title: 'Man City Home Long Sleeve Player Edition',
-    category: 'jerseys',
-    price: 1700,
-    originalPrice: 2699,
-    isNewDrop: true,
-    isFeatured: false,
-    images: ['/products/man-city-home-ls-player.jpeg'],
-    description:
-      'Sky-blue-to-ice-white diamond jacquard long sleeve featuring Ultraweave construction and crisp white CITY cuffs.',
-    fabric: '155 GSM Ultraweave Performance Jacquard',
-    fit: 'Athletic Match Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'Long Sleeve Authentic — ₹1,700',
-  },
-  {
-    id: 'ferrari-2025-team-jersey',
-    code: 'JD-JRS-005',
-    title: 'Scuderia Ferrari 2025 Team Jersey',
-    category: 'jerseys',
-    price: 1399,
-    originalPrice: 2699,
-    isNewDrop: true,
-    isFeatured: false,
-    images: ['/products/ferrari-2025-team-jersey.jpeg'],
-    description:
-      'Rosso Corsa paddock jersey with crisp white side piping, official Scuderia shield, and full 2025 team sponsor lockups.',
-    fabric: '165 GSM DryCell Motorsport Knit',
-    fit: 'Standard Street / Paddock Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
-    accentNote: 'XMAS SALE — Flat ₹1,399',
-  },
-  {
-    id: 'man-utd-2008-ronaldo-ls-retro',
-    code: 'JD-RET-006',
-    title: 'Man Utd 2008 Moscow Final LS — Ronaldo #7',
-    category: 'retros',
-    price: 3999,
-    isNewDrop: true,
-    isFeatured: true,
-    images: [
-      '/products/man-utd-2008-ronaldo-ls-front.jpeg',
-      '/products/man-utd-2008-ronaldo-ls-back.jpeg',
+    "id": "barcelona-2526-home-ls-player",
+    "code": "JD-JRS-001",
+    "title": "FC Barcelona 25/26 Home Long Sleeve Player",
+    "category": "jerseys",
+    "price": 1700,
+    "originalPrice": 2699,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/barcelona-2526-home-ls-player.jpeg"
     ],
-    description:
-      'Luzhniki 2008 Champions League Final long sleeve with gold Moscow chest embroidery, AIG box logo, and Ronaldo #7 back print.',
-    fabric: '220 GSM Vintage NikeFIT Interlock',
-    fit: 'Boxy 00s Archive Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "description": "Player-spec long sleeve Blaugrana gradient stripes with royal sleeves, yellow Spotify cresting, and Ambilight sleeve hit.",
+    "fabric": "165 GSM Engineered Dri-Fit ADV Jacquard",
+    "fit": "Player Slim Fit (Size up for boxy street drape)",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'france-1998-zidane-retro',
-    code: 'JD-RET-007',
-    title: 'France 1998 World Cup Final — Zidane #10',
-    category: 'retros',
-    price: 3999,
-    isNewDrop: true,
-    isFeatured: true,
-    images: ['/products/france-1998-zidane-retro.jpeg'],
-    description:
-      'Iconic Stade de France 98 royal blue shirt with tri-color polo collar, red-and-white chest bands, and #10 front print.',
-    fabric: '235 GSM Heavyweight 90s Mesh Knit',
-    fit: 'Relaxed 90s Terrace Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "uruguay-2026-away-ls-player",
+    "code": "JD-JRS-002",
+    "title": "Uruguay 2026 Away Long Sleeve Player",
+    "category": "jerseys",
+    "price": 1700,
+    "originalPrice": 2699,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/uruguay-2026-away-ls-player.jpeg"
+    ],
+    "description": "Midnight navy player-spec long sleeve with electric cobalt radial sun graphic and centered 4-star AUF crest.",
+    "fabric": "165 GSM Textured Player-Version Knit",
+    "fit": "Player Slim Fit (Size up for relaxed drape)",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'real-madrid-2018-ronaldo-ls-retro',
-    code: 'JD-RET-008',
-    title: 'Real Madrid 2017/18 UCL LS — Ronaldo #7',
-    category: 'retros',
-    price: 3999,
-    isNewDrop: true,
-    isFeatured: false,
-    images: ['/products/real-madrid-2018-ronaldo-ls-retro.jpeg'],
-    description:
-      'Crisp white long sleeve archive edition with sky-blue Ronaldo #7 typography and 12-time Champions League sleeve badges.',
-    fabric: '190 GSM Climacool Archive Poly',
-    fit: 'Standard Match Archive Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "barcelona-2526-home-ss",
+    "code": "JD-JRS-003",
+    "title": "FC Barcelona 25/26 Home Short Sleeve",
+    "category": "jerseys",
+    "price": 1399,
+    "originalPrice": 2699,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/barcelona-2526-home-ss.jpeg"
+    ],
+    "description": "Classic Blaugrana vertical stripe matchday shirt with gold Swoosh, yellow Spotify chest badge, and breathable side gussets.",
+    "fabric": "160 GSM Dri-Fit Micro-Mesh Polyester",
+    "fit": "Standard Fan / Street Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'portugal-2012-away-ls-retro',
-    code: 'JD-RET-009',
-    title: 'Portugal 2012 Euro Semi-Final LS Retro',
-    category: 'retros',
-    price: 3999,
-    isNewDrop: false,
-    isFeatured: false,
-    images: ['/products/portugal-2012-away-ls-retro.jpeg'],
-    description:
-      'Clean white long sleeve featuring the signature green-and-red cross and Portugal vs Spain 27/06/2012 match detail.',
-    fabric: '195 GSM Dri-FIT Vintage Knit',
-    fit: 'Tailored Classic Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "man-city-home-ls-player",
+    "code": "JD-JRS-004",
+    "title": "Man City Home Long Sleeve Player Edition",
+    "category": "jerseys",
+    "price": 1700,
+    "originalPrice": 2699,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/man-city-home-ls-player.jpeg"
+    ],
+    "description": "Sky-blue-to-ice-white diamond jacquard long sleeve featuring Ultraweave construction and crisp white CITY cuffs.",
+    "fabric": "155 GSM Ultraweave Performance Jacquard",
+    "fit": "Athletic Match Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'santos-2012-centenary-retro',
-    code: 'JD-RET-010',
-    title: 'Santos FC 2012 Centenary Home Retro',
-    category: 'retros',
-    price: 3999,
-    isNewDrop: false,
-    isFeatured: false,
-    images: ['/products/santos-2012-centenary-retro.jpeg'],
-    description:
-      'Neymar-era Vila Belmiro centenary white shirt with 1912–2012 crown crest, Banco BMG front hit, and Netshoes sleeves.',
-    fabric: '200 GSM Dri-FIT Pique Knit',
-    fit: 'Relaxed Classic Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "ferrari-2025-team-jersey",
+    "code": "JD-JRS-005",
+    "title": "Scuderia Ferrari 2025 Team Jersey",
+    "category": "f1",
+    "price": 2200,
+    "originalPrice": 2699,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/ferrari-2025-team-jersey.jpeg"
+    ],
+    "description": "Rosso Corsa paddock jersey with crisp white side piping, official Scuderia shield, and full 2025 team sponsor lockups.",
+    "fabric": "165 GSM DryCell Motorsport Knit",
+    "fit": "Standard Street / Paddock Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'real-madrid-originals-jacket',
-    code: 'JD-JKT-011',
-    title: 'Real Madrid Originals Raglan Track Jacket',
-    category: 'jackets',
-    price: 2699,
-    originalPrice: 3499,
-    isNewDrop: true,
-    isFeatured: true,
-    images: ['/products/real-madrid-originals-jacket.jpeg'],
-    description:
-      'Cream heavyweight fleece body contrasted with royal blue 3-stripe raglan sleeves, Trefoil logo, and embroidered Madrid crest.',
-    fabric: '320 GSM Cotton-Poly Brushed Fleece',
-    fit: 'Boxy Street Track Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "man-utd-2008-ronaldo-ls-retro",
+    "code": "JD-RET-006",
+    "title": "Man Utd 2008 Moscow Final LS — Ronaldo #7",
+    "category": "retros",
+    "price": 2300,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/man-utd-2008-ronaldo-ls-front.jpeg",
+      "/products/man-utd-2008-ronaldo-ls-back.jpeg"
+    ],
+    "description": "Luzhniki 2008 Champions League Final long sleeve with gold Moscow chest embroidery, AIG box logo, and Ronaldo #7 back print.",
+    "fabric": "220 GSM Vintage NikeFIT Interlock",
+    "fit": "Boxy 00s Archive Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'man-utd-2008-moscow-hoodie-black',
-    code: 'JD-JKT-012',
-    title: 'Man Utd 2008 Moscow Final Hoodie — Black',
-    category: 'jackets',
-    price: 3499,
-    isNewDrop: false,
-    isFeatured: false,
-    images: ['/products/man-utd-2008-moscow-hoodie-black.jpeg'],
-    description:
-      'Stealth matte black pullover hoodie with gold Luzhniki 2008 Final embroidery, stitched club crest, and crisp AIG chest print.',
-    fabric: '360 GSM Heavyweight French Terry',
-    fit: 'Oversized Boxy Street Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "france-1998-zidane-retro",
+    "code": "JD-RET-007",
+    "title": "France 1998 World Cup Final — Zidane #10",
+    "category": "retros",
+    "price": 2300,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/france-1998-zidane-retro.jpeg"
+    ],
+    "description": "Iconic Stade de France 98 royal blue shirt with tri-color polo collar, red-and-white chest bands, and #10 front print.",
+    "fabric": "235 GSM Heavyweight 90s Mesh Knit",
+    "fit": "Relaxed 90s Terrace Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'man-utd-2008-moscow-hoodie-red',
-    code: 'JD-JKT-013',
-    title: 'Man Utd 2008 Moscow Final Hoodie — Red',
-    category: 'jackets',
-    price: 3499,
-    isNewDrop: false,
-    isFeatured: false,
-    images: ['/products/man-utd-2008-moscow-hoodie-red.jpeg'],
-    description:
-      'Heritage devil-red pullover hoodie celebrating the 2008 Moscow Final with gold chest detailing and kangaroo pocket.',
-    fabric: '360 GSM Heavyweight French Terry',
-    fit: 'Oversized Boxy Street Fit',
-    sizes: ['S', 'M', 'L', 'XL'],
+    "id": "real-madrid-2018-ronaldo-ls-retro",
+    "code": "JD-RET-008",
+    "title": "Real Madrid 2017/18 UCL LS — Ronaldo #7",
+    "category": "retros",
+    "price": 2300,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/real-madrid-2018-ronaldo-ls-retro.jpeg"
+    ],
+    "description": "Crisp white long sleeve archive edition with sky-blue Ronaldo #7 typography and 12-time Champions League sleeve badges.",
+    "fabric": "190 GSM Climacool Archive Poly",
+    "fit": "Standard Match Archive Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "AUTHENTIC"
   },
   {
-    id: 'vapor-16-volt-fg',
-    code: 'JD-BTS-014',
-    title: 'Nike Mercurial Vapor 16 Elite FG — Volt/White',
-    category: 'boots',
-    price: 4499,
-    isNewDrop: true,
-    isFeatured: true,
-    images: ['/products/vapor-16-volt-fg.jpeg'],
-    description:
-      'High-vis volt GripKnit speed boot with bold outlined Swoosh, low-cut Flyknit collar, and translucent chevron FG soleplate.',
-    fabric: 'GripKnit Upper / Air-Zoom FG Plate',
-    fit: 'Snug Speed Last (True to UK size)',
-    sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+    "id": "portugal-2012-away-ls-retro",
+    "code": "JD-RET-009",
+    "title": "Portugal 2012 Euro Semi-Final LS Retro",
+    "category": "retros",
+    "price": 2300,
+    "isNewDrop": false,
+    "isFeatured": false,
+    "images": [
+      "/products/portugal-2012-away-ls-retro.jpeg"
+    ],
+    "description": "Clean white long sleeve featuring the signature green-and-red cross and Portugal vs Spain 27/06/2012 match detail.",
+    "fabric": "195 GSM Dri-FIT Vintage Knit",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "AUTHENTIC"
+  },
+  {
+    "id": "santos-2012-centenary-retro",
+    "code": "JD-RET-010",
+    "title": "Santos 2012/13 Home — Neymar Jr #11",
+    "category": "retros",
+    "price": 2300,
+    "isNewDrop": false,
+    "isFeatured": false,
+    "images": [
+      "/products/santos-2012-centenary-retro.jpeg",
+      "/products/jd-024-santos-12-13-home-neymar-jr-11.jpeg"
+    ],
+    "description": "Neymar-era Vila Belmiro centenary white shirt with 1912–2012 crown crest, Banco BMG front hit, and Netshoes sleeves.",
+    "fabric": "200 GSM Dri-FIT Pique Knit",
+    "fit": "Relaxed Classic Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "AUTHENTIC"
+  },
+  {
+    "id": "real-madrid-originals-jacket",
+    "code": "JD-JKT-011",
+    "title": "Real Madrid Originals Raglan Track Jacket",
+    "category": "jackets",
+    "price": 2550,
+    "originalPrice": 3499,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/real-madrid-originals-jacket.jpeg"
+    ],
+    "description": "Cream heavyweight fleece body contrasted with royal blue 3-stripe raglan sleeves, Trefoil logo, and embroidered Madrid crest.",
+    "fabric": "320 GSM Cotton-Poly Brushed Fleece",
+    "fit": "Boxy Street Track Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "JACKETS"
+  },
+  {
+    "id": "man-utd-2008-moscow-hoodie-black",
+    "code": "JD-JKT-012",
+    "title": "Man Utd 2008 Moscow Final Hoodie — Black",
+    "category": "hoodies",
+    "price": 2550,
+    "isNewDrop": false,
+    "isFeatured": false,
+    "images": [
+      "/products/man-utd-2008-moscow-hoodie-black.jpeg"
+    ],
+    "description": "Stealth matte black pullover hoodie with gold Luzhniki 2008 Final embroidery, stitched club crest, and crisp AIG chest print.",
+    "fabric": "360 GSM Heavyweight French Terry",
+    "fit": "Oversized Boxy Street Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "HOODIES"
+  },
+  {
+    "id": "man-utd-2008-moscow-hoodie-red",
+    "code": "JD-JKT-013",
+    "title": "Man Utd 2008 Moscow Final Hoodie — Red",
+    "category": "hoodies",
+    "price": 2550,
+    "isNewDrop": false,
+    "isFeatured": false,
+    "images": [
+      "/products/man-utd-2008-moscow-hoodie-red.jpeg"
+    ],
+    "description": "Heritage devil-red pullover hoodie celebrating the 2008 Moscow Final with gold chest detailing and kangaroo pocket.",
+    "fabric": "360 GSM Heavyweight French Terry",
+    "fit": "Oversized Boxy Street Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "tier": "HOODIES"
+  },
+  {
+    "id": "vapor-16-volt-fg",
+    "code": "JD-BTS-014",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Volt/White",
+    "category": "boots",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/vapor-16-volt-fg.jpeg"
+    ],
+    "description": "High-vis volt GripKnit speed boot with bold outlined Swoosh, low-cut Flyknit collar, and translucent chevron FG soleplate.",
+    "fabric": "GripKnit Upper / Air-Zoom FG Plate",
+    "fit": "Snug Speed Last (True to UK size)",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ],
+    "tier": "BOOTS",
+    "bootGrade": "elite"
   },
   {
     "id": "real-madrid-11-12-home-ls-ronaldo-7-015",
     "code": "JD-RET-015",
     "title": "Real Madrid 11/12 Home Long Sleeve — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -430,14 +556,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-14-15-home-ucl-final-messi-10-016",
     "code": "JD-RET-016",
     "title": "FC Barcelona 14/15 Home UCL Final — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -452,14 +579,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2002-world-cup-home-9-017",
     "code": "JD-RET-017",
     "title": "Brazil 2002 World Cup Home — #9",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -473,14 +601,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-07-08-ucl-moscow-ls-duo-018",
     "code": "JD-RET-018",
     "title": "Man Utd 07/08 UCL Final Moscow Home & Away LS Duo",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -494,14 +623,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-16-17-away-ls-cardiff-ronaldo-7-019",
     "code": "JD-RET-019",
     "title": "Real Madrid 16/17 Away LS Cardiff Final — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -516,14 +646,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "france-1998-world-cup-home-zidane-10-020",
     "code": "JD-RET-020",
     "title": "France 1998 World Cup Home — Zidane #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -537,14 +668,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2014-world-cup-final-away-10-021",
     "code": "JD-RET-021",
     "title": "Argentina 2014 World Cup Final Away — #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -558,14 +690,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-17-18-home-ls-ucl-022",
     "code": "JD-RET-022",
     "title": "Real Madrid 17/18 Home Long Sleeve UCL",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -579,14 +712,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-2007-ucl-final-athens-away-ls-023",
     "code": "JD-RET-023",
     "title": "AC Milan 2007 UCL Final Athens Away Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -600,39 +734,20 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "santos-12-13-home-neymar-jr-11-024",
-    "code": "JD-RET-024",
-    "title": "Santos 12/13 Home — Neymar Jr #11",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": true,
-    "images": [
-      "/products/jd-024-santos-12-13-home-neymar-jr-11.jpeg"
     ],
-    "description": "Iconic Santos 2012/13 white home shirt carrying Neymar Jr #11, BMG back hit, and Netshoes sleeve branding.",
-    "fabric": "165 GSM Breathable Poly Mesh",
-    "fit": "Regular Stadium Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-06-07-home-ls-ucl-025",
     "code": "JD-RET-025",
-    "title": "AC Milan 06/07 Home Long Sleeve UCL",
+    "title": "AC Milan 06/07 Home Long Sleeve UCL — Kaká #22",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
-      "/products/jd-025-ac-milan-06-07-home-ls-ucl.jpeg"
+      "/products/jd-025-ac-milan-06-07-home-ls-ucl.jpeg",
+      "/products/jd-030-ac-milan-2007-ucl-retro-ls-kaka-22.jpeg"
     ],
     "description": "Classic 2006/07 Rossoneri black-and-red striped long-sleeve framed by gold piping, polo collar, bwin sponsor, and UCL badges.",
     "fabric": "175 GSM Adidas Climacool Interlock",
@@ -642,18 +757,20 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-2012-ucl-final-munich-home-026",
     "code": "JD-RET-026",
-    "title": "Chelsea 2012 UCL Final Munich Home",
+    "title": "Chelsea 2012 UCL Final Munich Home — Drogba #11",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
-      "/products/jd-026-chelsea-2012-ucl-final-munich-home.jpeg"
+      "/products/jd-026-chelsea-2012-ucl-final-munich-home.jpeg",
+      "/products/jd-028-chelsea-0608-home-retro-drogba-11.jpeg"
     ],
     "description": "2012 Munich UCL Final royal blue Chelsea shirt with tonal horizontal hoops, Samsung front print, and matchday chest detail.",
     "fabric": "165 GSM Adidas Climacool Jacquard",
@@ -663,14 +780,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2002-home-retro-ronaldo-9-027",
     "code": "JD-RET-027",
     "title": "Brazil 2002 World Cup Home Retro — Ronaldo #9",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -684,35 +802,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "chelsea-0608-home-retro-drogba-11-028",
-    "code": "JD-RET-028",
-    "title": "Chelsea 06/08 Home Retro — Drogba #11",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-028-chelsea-0608-home-retro-drogba-11.jpeg"
     ],
-    "description": "Royal blue Stamford Bridge classic with white mesh yoke, curved hem panels, Drogba #11 cup lettering, and Right To Play print.",
-    "fabric": "200 GSM ClimaCool Mesh",
-    "fit": "Classic Relaxed Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-0708-away-ucl-retro-ls-029",
     "code": "JD-RET-029",
     "title": "Manchester United 07/08 Away UCL Retro LS",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -726,35 +824,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "ac-milan-2007-ucl-retro-ls-kaka-22-030",
-    "code": "JD-RET-030",
-    "title": "AC Milan 2007 UCL Home Retro LS — Kaka #22",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-030-ac-milan-2007-ucl-retro-ls-kaka-22.jpeg"
     ],
-    "description": "Athens 2007 European triumph Rossoneri long-sleeve in red-and-black stripes with gold Kaka #22 print and dual UCL sleeve patches.",
-    "fabric": "215 GSM ClimaCool Jacquard",
-    "fit": "Classic Long-Sleeve Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-0708-home-ucl-retro-ls-ronaldo-7-031",
     "code": "JD-RET-031",
     "title": "Manchester United 07/08 Home UCL Retro LS — Ronaldo #7",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -768,7 +846,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-2627-away-player-ls-032",
@@ -791,7 +870,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2627-third-player-ls-033",
@@ -814,7 +894,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-2627-home-player-ls-034",
@@ -837,7 +918,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-2627-home-player-ls-035",
@@ -860,30 +942,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "man-city-2627-home-player-ls-036",
-    "code": "JD-JRS-036",
-    "title": "Manchester City 26/27 Home Player LS",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": true,
-    "images": [
-      "/products/jd-036-man-city-2627-home-player-ls.jpeg"
-    ],
-    "description": "Sky-blue-to-ice-white gradient 26/27 Cityzens player long-sleeve finished with crisp white mesh flanks and monochrome crest.",
-    "fabric": "145 GSM PUMA ULTRAWEAVE",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-2627-home-player-ls-037",
@@ -906,7 +966,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-2627-home-player-ls-038",
@@ -929,7 +990,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-2627-home-player-ls-039",
@@ -952,7 +1014,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-2627-home-player-ls-040",
@@ -975,7 +1038,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-2627-away-player-ls-041",
@@ -998,7 +1062,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-away-long-sleeve-042",
@@ -1021,7 +1086,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-26-27-home-long-sleeve-043",
@@ -1044,7 +1110,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-home-long-sleeve-044",
@@ -1067,7 +1134,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-26-27-away-long-sleeve-045",
@@ -1090,7 +1158,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-long-sleeve-046",
@@ -1113,7 +1182,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-pantera-negra-long-sleeve-047",
@@ -1136,7 +1206,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-away-long-sleeve-048",
@@ -1159,7 +1230,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-away-long-sleeve-049",
@@ -1182,99 +1254,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "real-madrid-26-27-third-long-sleeve-050",
-    "code": "JD-JRS-050",
-    "title": "Real Madrid 26/27 Third Long Sleeve",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-050-real-madrid-26-27-third-long-sleeve.jpeg"
-    ],
-    "description": "Deep berry-pink 26/27 Real Madrid third long-sleeve detailed with breathable checker mesh and crisp off-white V-neck and cuff trim.",
-    "fabric": "160 GSM Climacool Engineered Mesh",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "real-madrid-26-27-home-long-sleeve-051",
-    "code": "JD-JRS-051",
-    "title": "Real Madrid 26/27 Home Long Sleeve",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-051-real-madrid-26-27-home-long-sleeve.jpeg"
-    ],
-    "description": "Pure white 26/27 Real Madrid home long-sleeve accented by dark emerald collar trim, deep berry sleeve stripes, and sculptural chest knit.",
-    "fabric": "160 GSM Climacool Engineered Mesh",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "real-madrid-26-27-away-long-sleeve-052",
-    "code": "JD-JRS-052",
-    "title": "Real Madrid 26/27 Away Long Sleeve",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-052-real-madrid-26-27-away-long-sleeve.jpeg"
-    ],
-    "description": "Forest green 26/27 Real Madrid away long-sleeve woven with an all-over geometric pattern and cream Trefoil heritage branding.",
-    "fabric": "165 GSM Climacool Patterned Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "fc-barcelona-26-27-away-kobe-long-sleeve-053",
-    "code": "JD-JRS-053",
-    "title": "FC Barcelona 26/27 Away Long Sleeve — Kobe Edition",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-053-fc-barcelona-26-27-away-kobe-long-sleeve.jpeg"
-    ],
-    "description": "Black-to-purple gradient 26/27 FC Barcelona Kobe Bryant away long-sleeve sculpted with Mamba snakeskin texture and a gold sheath emblem.",
-    "fabric": "165 GSM Dri-Fit ADV Snakeskin Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-26-27-away-long-sleeve-054",
@@ -1297,7 +1278,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-25-26-away-kids-kit-055",
@@ -1320,7 +1302,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-kidsuper-2025-kids-kit-056",
@@ -1343,7 +1326,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-2425-away-kit-set-057",
@@ -1366,7 +1350,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2024-home-kit-set-058",
@@ -1389,7 +1374,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-2526-home-kit-set-059",
@@ -1412,7 +1398,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-2425-away-kit-set-060",
@@ -1435,7 +1422,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "england-2026-away-kit-set-061",
@@ -1458,7 +1446,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-home-kit-set-062",
@@ -1481,7 +1470,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-home-kit-set-063",
@@ -1504,7 +1494,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-2526-home-kit-set-064",
@@ -1527,7 +1518,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2026-home-kit-set-065",
@@ -1550,7 +1542,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-home-kit-set-066",
@@ -1573,7 +1566,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2425-third-kit-set-067",
@@ -1596,7 +1590,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-2526-home-kit-set-068",
@@ -1619,7 +1614,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-home-kit-set-069",
@@ -1642,7 +1638,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-2526-home-kit-set-070",
@@ -1665,7 +1662,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-2425-home-kit-set-071",
@@ -1688,7 +1686,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2024-away-kids-kit-072",
@@ -1711,7 +1710,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2026-away-trefoil-kids-kit-073",
@@ -1734,7 +1734,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-25-26-home-kids-kit-074",
@@ -1757,7 +1758,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-away-jordan-kids-kit-075",
@@ -1780,7 +1782,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-24-25-home-kids-kit-076",
@@ -1803,7 +1806,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-home-kids-kit-077",
@@ -1826,7 +1830,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-away-kids-kit-078",
@@ -1849,7 +1854,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "england-2026-home-kids-kit-079",
@@ -1872,7 +1878,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-25-26-away-mamba-kids-kit-080",
@@ -1895,14 +1902,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-2008-moscow-retro-kids-kit-081",
     "code": "JD-RET-081",
     "title": "Man Utd 2008 UCL Final Retro Kids Kit",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -1916,7 +1924,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-25-26-home-kids-kit-082",
@@ -1939,7 +1948,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-home-kids-kit-083",
@@ -1962,7 +1972,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "netherlands-2026-away-kids-kit-084",
@@ -1985,7 +1996,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-50th-anniversary-kids-kit-085",
@@ -2008,7 +2020,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-dragon-special-kids-kit-086",
@@ -2031,7 +2044,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-25-26-home-kit-set-087",
@@ -2054,7 +2068,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "belgium-2026-home-kit-set-088",
@@ -2077,7 +2092,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-away-kit-set-089",
@@ -2100,7 +2116,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-black-panther-special-edition-kit--090",
@@ -2123,7 +2140,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "france-2026-away-kit-set-091",
@@ -2146,7 +2164,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-goalkeeper-kit-set-teal-092",
@@ -2169,7 +2188,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2025-away-kit-set-093",
@@ -2192,7 +2212,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-24-25-home-kit-set-094",
@@ -2215,7 +2236,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-third-kit-set-095",
@@ -2238,14 +2260,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-originals-track-jacket-red-096",
     "code": "JD-JKT-096",
     "title": "Manchester United Originals Track Jacket — Red",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2262,7 +2285,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "fc-barcelona-spiderman-tornem-a-casa-pack-097",
@@ -2285,14 +2309,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-1996-retro-odi-jersey-trefoil-098",
     "code": "JD-RET-098",
     "title": "India 1996 Retro ODI Jersey — Trefoil Edition",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2306,7 +2331,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-25-26-test-jersey-apollo-tyres-099",
@@ -2329,14 +2355,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-trefoil-track-jacket-100",
     "code": "JD-JKT-100",
     "title": "Manchester United Trefoil Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -2351,7 +2378,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "argentina-messi-sun-of-may-edition-101",
@@ -2375,7 +2403,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-trefoil-floral-edition-102",
@@ -2398,14 +2427,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-2006-07-home-retro-kit-set-103",
     "code": "JD-RET-103",
     "title": "AC Milan 2006/07 Home Retro Kit Set",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2419,7 +2449,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-burgundy-climacool-kit-set-104",
@@ -2442,7 +2473,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-forest-green-trefoil-kit-set-105",
@@ -2465,14 +2497,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-heritage-script-polo-kit-set-106",
     "code": "JD-RET-106",
     "title": "FC Barcelona Heritage Script Polo Kit Set",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -2486,421 +2519,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "ac-milan-white-gold-long-sleeve-player-107",
-    "code": "JD-JRS-107",
-    "title": "AC Milan White & Gold Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-107-ac-milan-white-gold-long-sleeve-player.jpeg"
     ],
-    "description": "Crisp white AC Milan long-sleeve player jersey finished with a gold Puma cat, laurel-framed crest, and red-black ribbed trim.",
-    "fabric": "145 GSM Ultraweave Ripstop",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "juventus-long-sleeve-home-player-108",
-    "code": "JD-JRS-108",
-    "title": "Juventus Long Sleeve Home Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-108-juventus-long-sleeve-home-player.jpeg"
-    ],
-    "description": "Long-sleeve Juventus home player shirt featuring woven houndstooth Bianconeri stripes, a crisp white polo collar, and gold Jeep branding.",
-    "fabric": "160 GSM Climacool Engineered Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "fc-barcelona-teal-split-long-sleeve-player-109",
-    "code": "JD-JRS-109",
-    "title": "FC Barcelona Teal Split Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-109-fc-barcelona-teal-split-long-sleeve-player.jpeg"
-    ],
-    "description": "Two-tone teal FC Barcelona long-sleeve player shirt with a jagged center split, navy Spotify emblem, and crimson shoulder accents.",
-    "fabric": "155 GSM Dri-Fit ADV Engineered Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "chelsea-embossed-crest-long-sleeve-player-110",
-    "code": "JD-JRS-110",
-    "title": "Chelsea Embossed Crest Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-110-chelsea-embossed-crest-long-sleeve-player.jpeg"
-    ],
-    "description": "Royal blue Chelsea long-sleeve player jersey featuring a massive tonal embossed crest across the chest, buttoned polo collar, and yellow lion badge.",
-    "fabric": "160 GSM Dri-Fit ADV Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "ac-milan-home-long-sleeve-player-111",
-    "code": "JD-JRS-111",
-    "title": "AC Milan Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-111-ac-milan-home-long-sleeve-player.jpeg"
-    ],
-    "description": "Broad red-and-black striped AC Milan long-sleeve player jersey built in ultra-lightweight Ultraweave with black sleeves and crew collar.",
-    "fabric": "145 GSM Ultraweave Poly",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "bayern-munich-home-long-sleeve-player-112",
-    "code": "JD-JRS-112",
-    "title": "Bayern Munich Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-112-bayern-munich-home-long-sleeve-player.jpeg"
-    ],
-    "description": "Crimson Bayern Munich long-sleeve player jersey featuring tonal pixelated vertical stripes, white Telekom sponsor, and gold-trimmed collar.",
-    "fabric": "160 GSM Climacool Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "inter-milan-long-sleeve-home-player-113",
-    "code": "JD-JRS-113",
-    "title": "Inter Milan Long Sleeve Home Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-113-inter-milan-long-sleeve-home-player.jpeg"
-    ],
-    "description": "Inter Milan long-sleeve player jersey in sawtooth black-and-blue stripes with a buttoned polo collar and vibrant yellow two-star crest.",
-    "fabric": "160 GSM Dri-Fit ADV Engineered Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "manchester-city-26-27-home-long-sleeve-player-114",
-    "code": "JD-JRS-114",
-    "title": "Manchester City 26/27 Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-114-manchester-city-26-27-home-long-sleeve-player.jpeg"
-    ],
-    "description": "Sky-blue-to-white ombre gradient match shirt with metallic monochrome Etihad branding and tonal crest.",
-    "fabric": "145 GSM Puma Ultraweave Engineered Mesh",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "chelsea-26-27-away-long-sleeve-player-115",
-    "code": "JD-JRS-115",
-    "title": "Chelsea 26/27 Away Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-115-chelsea-26-27-away-long-sleeve-player.jpeg"
-    ],
-    "description": "Stealth black away edition accented with Midwest Gold laurel-trim cuffs and a standalone lion crest.",
-    "fabric": "165 GSM Dri-FIT ADV Knit Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "bayern-munich-26-27-away-long-sleeve-player-116",
-    "code": "JD-JRS-116",
-    "title": "Bayern Munich 26/27 Away Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-116-bayern-munich-26-27-away-long-sleeve-player.jpeg"
-    ],
-    "description": "Crisp white away strip pairing an Adidas Trefoil and vintage e.V. crest with a navy-and-red polo collar.",
-    "fabric": "160 GSM Adidas Climacool+ Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "manchester-united-26-27-home-long-sleeve-player-117",
-    "code": "JD-JRS-117",
-    "title": "Manchester United 26/27 Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-117-manchester-united-26-27-home-long-sleeve-player.jpeg"
-    ],
-    "description": "70s-inspired red home shirt featuring a tipped polo collar, pixel-knit chest texture, and Snapdragon front print.",
-    "fabric": "160 GSM Adidas Climacool+ Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "arsenal-26-27-home-long-sleeve-player-118",
-    "code": "JD-JRS-118",
-    "title": "Arsenal 26/27 Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-118-arsenal-26-27-home-long-sleeve-player.jpeg"
-    ],
-    "description": "Classic red-and-white raglan match shirt upgraded with maroon shoulder stripes and geometric chest jacquard.",
-    "fabric": "160 GSM Adidas Climacool+ Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "manchester-united-26-27-away-long-sleeve-player-119",
-    "code": "JD-JRS-119",
-    "title": "Manchester United 26/27 Away Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-119-manchester-united-26-27-away-long-sleeve-player.jpeg"
-    ],
-    "description": "Royal blue throwback away kit woven with wavy River Irwell stripes, Adidas Trefoil, and tricolour V-neck trim.",
-    "fabric": "160 GSM Adidas Climacool+ Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "liverpool-26-27-home-long-sleeve-player-120",
-    "code": "JD-JRS-120",
-    "title": "Liverpool 26/27 Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-120-liverpool-26-27-home-long-sleeve-player.jpeg"
-    ],
-    "description": "Active Maroon home shirt slashed with crisp white geometric shards and classic three-stripe sleeves.",
-    "fabric": "160 GSM Adidas Climacool+ Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "portugal-2026-away-long-sleeve-player-121",
-    "code": "JD-JRS-121",
-    "title": "Portugal 2026 Away Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-121-portugal-2026-away-long-sleeve-player.jpeg"
-    ],
-    "description": "Lagoon-green and white maritime wave graphic away shirt finished with a centered FPF crest and dark teal panels.",
-    "fabric": "145 GSM Puma Ultraweave Ripstop Mesh",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "portugal-25-26-eusebio-edition-long-sleeve-playe-122",
-    "code": "JD-JRS-122",
-    "title": "Portugal 25/26 Eusebio Edition Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-122-portugal-25-26-eusebio-edition-long-sleeve-playe.jpeg"
-    ],
-    "description": "All-black Pantera Negra tribute shirt featuring embossed FPF shield jacquard, gold cresting, and tricolour collar tips.",
-    "fabric": "145 GSM Puma Ultraweave Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "fc-barcelona-26-27-home-long-sleeve-player-123",
-    "code": "JD-JRS-123",
-    "title": "FC Barcelona 26/27 Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-123-fc-barcelona-26-27-home-long-sleeve-player.jpeg"
-    ],
-    "description": "Blaugrana 26/27 home shirt blending multi-tone vertical stripes onto matching sleeves with soft yellow Spotify branding.",
-    "fabric": "165 GSM Dri-FIT ADV Engineered Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "uruguay-2026-away-long-sleeve-player-124",
-    "code": "JD-JRS-124",
-    "title": "Uruguay 2026 Away Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-124-uruguay-2026-away-long-sleeve-player.jpeg"
-    ],
-    "description": "Deep navy away kit radiating electric-blue Sun of May rays beneath a centralized four-star AUF crest.",
-    "fabric": "165 GSM Dri-FIT ADV Engineered Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "tier": "AUTHENTIC"
   },
   {
     "id": "aston-villa-26-27-home-long-sleeve-player-125",
@@ -2923,30 +2543,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "fc-barcelona-25-26-home-long-sleeve-player-126",
-    "code": "JD-JRS-126",
-    "title": "FC Barcelona 25/26 Home Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-126-fc-barcelona-25-26-home-long-sleeve-player.jpeg"
-    ],
-    "description": "25/26 Blaugrana player-issue long sleeve pairing gradient-fade torso stripes with solid royal-blue sleeves.",
-    "fabric": "165 GSM Dri-FIT ADV Engineered Knit",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-25-26-test-cricket-long-sleeve-player-127",
@@ -2969,30 +2567,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "arsenal-26-27-away-long-sleeve-player-128",
-    "code": "JD-JRS-128",
-    "title": "Arsenal 26/27 Away Long Sleeve Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-128-arsenal-26-27-away-long-sleeve-player.jpeg"
-    ],
-    "description": "Collegiate Navy reimagining of the 90s Bruised Banana chevron weave with yellow Adidas Trefoil and cannon crest.",
-    "fabric": "160 GSM Adidas Climacool+ Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-home-ls-player-129",
@@ -3015,7 +2591,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-kobe-mamba-ls-player-130",
@@ -3038,30 +2615,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
-  },
-  {
-    "id": "manchester-city-worker-bee-black-ls-player-131",
-    "code": "JD-JRS-131",
-    "title": "Manchester City Worker Bee Black LS Player",
-    "category": "jerseys",
-    "price": 1700,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-131-manchester-city-worker-bee-black-ls-player.jpeg"
-    ],
-    "description": "Charcoal Manchester City Ultraweave long-sleeve shirt patterned with tonal worker bees and bold yellow side-panel accents.",
-    "fabric": "145 GSM Puma Ultraweave Jacquard",
-    "fit": "Player Slim Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-emerald-trefoil-ls-player-132",
@@ -3084,7 +2639,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-burgundy-ls-player-133",
@@ -3107,14 +2663,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-originals-90s-chevron-track-jacket-134",
     "code": "JD-JKT-134",
     "title": "Manchester United Originals 90s Chevron Track Jacket",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3129,14 +2686,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "arsenal-originals-red-navy-track-jacket-135",
     "code": "JD-JKT-135",
     "title": "Arsenal Originals Red Navy Cannon Track Jacket",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3151,14 +2709,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-navy-amber-piping-track-jacket-136",
     "code": "JD-JKT-136",
     "title": "Real Madrid Navy Amber-Piping Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -3173,14 +2732,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "ac-milan-puma-black-red-track-jacket-137",
     "code": "JD-JKT-137",
     "title": "AC Milan Puma Black Red Panel Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -3195,14 +2755,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "germany-dfb-white-tricolor-track-jacket-138",
     "code": "JD-JKT-138",
     "title": "Germany DFB White Tricolor Heritage Track Jacket",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3217,14 +2778,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "arsenal-originals-blue-cannon-track-jacket-139",
     "code": "JD-JKT-139",
     "title": "Arsenal Originals Blue Cannon Firebird Track Jacket",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3239,14 +2801,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "borussia-dortmund-puma-black-yellow-track-jacket-140",
     "code": "JD-JKT-140",
     "title": "Borussia Dortmund Puma Black Yellow Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -3261,14 +2824,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "man-city-puma-navy-sky-track-jacket-141",
     "code": "JD-JKT-141",
     "title": "Manchester City Puma Navy Sky Panel Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -3283,14 +2847,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "psg-jordan-crimson-white-track-jacket-142",
     "code": "JD-JKT-142",
     "title": "PSG x Jordan Crimson White Sleeve Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3305,14 +2870,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "chelsea-nike-black-blue-zip-track-jacket-143",
     "code": "JD-JKT-143",
     "title": "Chelsea Nike Black Blue-Zip Heritage Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3327,14 +2893,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-2526-anthem-jacket-navy-144",
     "code": "JD-JKT-144",
     "title": "Real Madrid 25/26 Anthem Jacket — Navy & Orange",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3349,14 +2916,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "man-utd-teamgeist-track-jacket-blue-145",
     "code": "JD-JKT-145",
     "title": "Man Utd Teamgeist Track Jacket — Royal Blue",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -3371,14 +2939,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "arsenal-teamgeist-track-jacket-red-146",
     "code": "JD-JKT-146",
     "title": "Arsenal Teamgeist Track Jacket — Red & Yellow",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -3393,14 +2962,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "mexico-2025-originals-track-jacket-black-gold-147",
     "code": "JD-JKT-147",
     "title": "Mexico 2025 Originals Track Jacket — Black & Gold",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3415,14 +2985,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "liverpool-2526-zip-hoodie-black-148",
     "code": "JD-JKT-148",
     "title": "Liverpool 25/26 Zip Hoodie — Black & Red",
-    "category": "jackets",
-    "price": 3499,
+    "category": "hoodies",
+    "price": 2550,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3436,14 +3007,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "HOODIES"
   },
   {
     "id": "liverpool-2526-zip-hoodie-cream-149",
     "code": "JD-JKT-149",
     "title": "Liverpool 25/26 Zip Hoodie — Cream & Burgundy",
-    "category": "jackets",
-    "price": 3499,
+    "category": "hoodies",
+    "price": 2550,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -3457,14 +3029,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "HOODIES"
   },
   {
     "id": "spain-originals-collar-track-jacket-cream-150",
     "code": "JD-JKT-150",
     "title": "Spain Originals Collar Track Jacket — Cream & Maroon",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -3479,7 +3052,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "ajax-2526-third-jersey-151",
@@ -3502,7 +3076,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-2526-third-jersey-152",
@@ -3525,7 +3100,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-125th-anniversary-special-153",
@@ -3548,7 +3124,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-kobe-mamba-special-154",
@@ -3571,7 +3148,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2025-third-jersey-155",
@@ -3594,7 +3172,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-third-total-90-156",
@@ -3617,7 +3196,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-2526-home-jersey-157",
@@ -3640,7 +3220,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-2526-third-total-90-158",
@@ -3663,7 +3244,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-away-kobe-player-159",
@@ -3686,7 +3268,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-third-160",
@@ -3709,7 +3292,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-third-player-161",
@@ -3732,7 +3316,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-25-26-home-player-162",
@@ -3755,14 +3340,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-originals-terrace-retro-yellow-pinstripe-163",
     "code": "JD-RET-163",
     "title": "Arsenal Originals Terrace Retro — Yellow Pinstripe",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3776,7 +3362,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-24-25-fourth-player-jordan-wings-164",
@@ -3799,7 +3386,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-24-25-third-player-165",
@@ -3822,7 +3410,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-25-26-third-player-166",
@@ -3845,14 +3434,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-1990-92-away-retro-167",
     "code": "JD-RET-167",
     "title": "Manchester United 1990-92 Away Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3866,7 +3456,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-third-player-168",
@@ -3889,7 +3480,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-special-edition-player-white--169",
@@ -3913,7 +3505,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-25-26-third-player-total-90-170",
@@ -3936,7 +3529,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-special-edition-player-pastel-171",
@@ -3959,14 +3553,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-originals-terrace-retro-red-pi-172",
     "code": "JD-RET-172",
     "title": "Manchester United Originals Terrace Retro — Red Pinstripe",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -3980,7 +3575,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-special-pink-player-173",
@@ -4003,7 +3599,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-2526-home-player-174",
@@ -4026,7 +3623,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-diner-menu-special-player-175",
@@ -4049,7 +3647,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-total90-blue-pink-player-176",
@@ -4072,7 +3671,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-2526-sash-sketch-player-177",
@@ -4095,7 +3695,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-away-mamba-player-178",
@@ -4118,14 +3719,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-originals-teal-pinstripe-retro-179",
     "code": "JD-RET-179",
     "title": "Liverpool Originals Teal Pinstripe Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4140,7 +3742,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-2526-home-player-180",
@@ -4163,14 +3766,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-originals-red-pinstripe-retro-181",
     "code": "JD-RET-181",
     "title": "Man Utd Originals Red Pinstripe Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4184,7 +3788,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "newcastle-2526-home-player-182",
@@ -4207,7 +3812,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ajax-2526-third-polo-player-183",
@@ -4230,7 +3836,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-2526-home-player-184",
@@ -4253,7 +3860,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-2526-third-coral-player-185",
@@ -4276,7 +3884,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-2526-away-player-186",
@@ -4299,7 +3908,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-25-26-away-player-187",
@@ -4322,7 +3932,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-25-26-third-riptide-blue-188",
@@ -4345,7 +3956,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-25-26-special-black-gold-player-189",
@@ -4368,7 +3980,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-third-highbury-white-190",
@@ -4391,7 +4004,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-25-26-home-191",
@@ -4414,7 +4028,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-away-lightning-navy-192",
@@ -4437,7 +4052,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-special-white-gold-player-193",
@@ -4460,7 +4076,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-125th-anniversary-special-player-194",
@@ -4483,14 +4100,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-lfstlr-retro-purple-chevron-195",
     "code": "JD-RET-195",
     "title": "Real Madrid LFSTLR Retro — Purple Chevron",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -4504,7 +4122,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-25-26-away-player-onyx-196",
@@ -4527,7 +4146,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-jordan-25-26-fourth-liquid-gold-marble-197",
@@ -4550,7 +4170,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-24-25-cactus-jack-black-player-198",
@@ -4573,7 +4194,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-home-199",
@@ -4596,7 +4218,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-home-200",
@@ -4619,7 +4242,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-home-player-201",
@@ -4642,7 +4266,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-25-26-third-player-202",
@@ -4665,7 +4290,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "al-nassr-25-26-home-player-203",
@@ -4688,7 +4314,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-special-edition-player-204",
@@ -4711,14 +4338,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-adidas-originals-diamond-retro-205",
     "code": "JD-RET-205",
     "title": "Bayern Munich Adidas Originals Diamond Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4732,7 +4360,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "tottenham-hotspur-25-26-away-player-206",
@@ -4755,7 +4384,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-ice-blue-special-edition-player-207",
@@ -4778,14 +4408,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-adidas-originals-purple-retro-208",
     "code": "JD-RET-208",
     "title": "Real Madrid Adidas Originals Purple Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4799,7 +4430,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-one-piece-luffy-special-edition-209",
@@ -4822,7 +4454,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-home-player-210",
@@ -4845,7 +4478,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-home-player-211",
@@ -4868,14 +4502,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-adidas-originals-track-jacket-cream-212",
     "code": "JD-JKT-212",
     "title": "Spain Adidas Originals Track Jacket — Cream",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -4890,7 +4525,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "portugal-2026-away-player-213",
@@ -4913,14 +4549,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-adidas-originals-90s-retro-214",
     "code": "JD-RET-214",
     "title": "India Adidas Originals 90s Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -4934,7 +4571,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-test-match-home-player-dream11-215",
@@ -4957,7 +4595,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-black-gold-special-edition-player-216",
@@ -4980,7 +4619,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-25-26-odi-home-player-217",
@@ -5003,7 +4643,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-25-26-test-polo-218",
@@ -5026,141 +4667,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
-  },
-  {
-    "id": "man-utd-2008-ucl-final-moscow-ls-ronaldo-7-219",
-    "code": "JD-RET-219",
-    "title": "Man Utd 2008 UCL Final Moscow LS — Ronaldo #7",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-219-man-utd-2008-ucl-final-moscow-ls-ronaldo-7.jpeg",
-      "/products/jd-219-man-utd-2008-ucl-final-moscow-ls-ronaldo-7-2.jpeg"
-    ],
-    "description": "Iconic 2008 Champions League Final Moscow long-sleeve home shirt with gold matchday chest embroidery, AIG sponsor, and Ronaldo #7 on the back.",
-    "fabric": "180 GSM NikeFIT Dri-Fit Interlock",
-    "fit": "Classic 2000s Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "man-utd-07-08-ucl-home-away-ls-pack-220",
-    "code": "JD-RET-220",
-    "title": "Man Utd 07/08 UCL Home & Away LS Duo",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-220-man-utd-07-08-ucl-home-away-ls-pack.jpeg"
-    ],
-    "description": "Collector duo pairing the 2008 Moscow Final red long-sleeve with Manchester United's stealth black 07/08 UCL away long-sleeve featuring red piping and AIG print.",
-    "fabric": "180 GSM NikeFIT Performance Poly",
-    "fit": "Classic 2000s Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "france-1998-world-cup-final-retro-10-221",
-    "code": "JD-RET-221",
-    "title": "France 1998 World Cup Final Retro #10",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-221-france-1998-world-cup-final-retro-10.jpeg"
-    ],
-    "description": "Legendary France 1998 World Cup Final retro shirt complete with tricolor polo collar, horizontal chest stripes, Brazil vs France match text, and #10 on the front.",
-    "fabric": "220 GSM Vintage Satin-Finish Poly",
-    "fit": "Boxy 90s Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "santos-2012-centenary-home-retro-222",
-    "code": "JD-RET-222",
-    "title": "Santos FC 2012 Centenary Home Retro",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-222-santos-2012-centenary-home-retro.jpeg"
-    ],
-    "description": "Santos FC 2012 centenary white home shirt honoring 1912–2012 above the crest with classic Banco BMG and Netshoes sponsors from the Neymar era.",
-    "fabric": "170 GSM Dri-Fit Pique Knit",
-    "fit": "Regular Retro Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "real-madrid-17-18-home-ls-ronaldo-7-223",
-    "code": "JD-RET-223",
-    "title": "Real Madrid 17/18 UCL Home LS — Ronaldo #7",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-223-real-madrid-17-18-home-ls-ronaldo-7.jpeg"
-    ],
-    "description": "Real Madrid 17/18 white long-sleeve home kit stamped with sky-blue Ronaldo #7 printing, 12-times UCL winner crest, and 2017 champion sleeve patches.",
-    "fabric": "165 GSM ClimaCool Micro-Mesh",
-    "fit": "Regular Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "barcelona-2015-ucl-final-berlin-home-224",
-    "code": "JD-RET-224",
-    "title": "FC Barcelona 2015 UCL Final Berlin Home",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-224-barcelona-2015-ucl-final-berlin-home.jpeg"
-    ],
-    "description": "FC Barcelona 2014/15 treble-winning home shirt featuring gold Berlin Final 2015 match details, Senyera neck insert, and UCL Starball and Respect badges.",
-    "fabric": "165 GSM Nike Dri-Fit Laser-Perforated Poly",
-    "fit": "Athletic Match Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2014-world-cup-away-messi-10-225",
     "code": "JD-RET-225",
     "title": "Argentina 2014 World Cup Away — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -5174,270 +4689,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "real-madrid-11-12-home-ls-ronaldo-7-226",
-    "code": "JD-RET-226",
-    "title": "Real Madrid 11/12 Home LS — Ronaldo #7",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-226-real-madrid-11-12-home-ls-ronaldo-7.jpeg",
-      "/products/jd-226-real-madrid-11-12-home-ls-ronaldo-7-2.jpeg"
     ],
-    "description": "Cult-favorite Real Madrid 11/12 white and gold long-sleeve home shirt with button-placket collar, bwin front print, and metallic gold Ronaldo #7 lettering.",
-    "fabric": "175 GSM ClimaCool Satin-Stripe Poly",
-    "fit": "Regular Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "brasil-2002-world-cup-home-ronaldo-9-227",
-    "code": "JD-RET-227",
-    "title": "Brasil 2002 World Cup Home #9",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-227-brasil-2002-world-cup-home-ronaldo-9.jpeg"
-    ],
-    "description": "Iconic Brasil 2002 World Cup penta-winning yellow home jersey accented with forest green collar piping, NikeFIT hem tag, and central #9.",
-    "fabric": "185 GSM NikeFIT Vintage Mesh",
-    "fit": "Boxy 2000s Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "real-madrid-2017-ucl-final-cardiff-away-ls-ronal-228",
-    "code": "JD-RET-228",
-    "title": "Real Madrid 2017 UCL Final Cardiff Away LS — Ronaldo #7",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-228-real-madrid-2017-ucl-final-cardiff-away-ls-ronal.jpeg",
-      "/products/jd-228-real-madrid-2017-ucl-final-cardiff-away-ls-ronal-2.jpeg"
-    ],
-    "description": "Real Madrid 2017 Champions League Final Cardiff royal purple long-sleeve away kit with Club World Cup gold crest, match details, and Ronaldo #7.",
-    "fabric": "155 GSM Adizero Ultra-Light Knit",
-    "fit": "Player Slim Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "argentina-2014-wc-final-away-messi-10-229",
-    "code": "JD-RET-229",
-    "title": "Argentina 2014 WC Final Away — Messi #10",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-229-argentina-2014-wc-final-away-messi-10.jpeg"
-    ],
-    "description": "Argentina's 2014 World Cup Final away kit in deep navy and royal blue with gold Maracana matchday print and Messi's #10.",
-    "fabric": "160 GSM Adidas Climacool Mesh",
-    "fit": "Classic Stadium Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "real-madrid-17-18-home-ls-ucl-230",
-    "code": "JD-RET-230",
-    "title": "Real Madrid 17/18 Home LS UCL",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-230-real-madrid-17-18-home-ls-ucl.jpeg"
-    ],
-    "description": "Long-sleeve Real Madrid 17/18 home shirt in crisp white and teal, badged up with the 2017 UCL winners and 12-trophy patches.",
-    "fabric": "165 GSM Adidas Climacool Interlock",
-    "fit": "Classic Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "france-1998-home-zidane-10-231",
-    "code": "JD-RET-231",
-    "title": "France 1998 Home — Zidane #10",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-231-france-1998-home-zidane-10.jpeg"
-    ],
-    "description": "Iconic France 1998 World Cup home shirt featuring striped knit collar and cuffs with Zidane's classic #10 drop-shadow print.",
-    "fabric": "210 GSM Vintage Poly Knit",
-    "fit": "Boxy 90s Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "santos-2012-home-neymar-jr-11-232",
-    "code": "JD-RET-232",
-    "title": "Santos 2012 Home — Neymar Jr #11",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-232-santos-2012-home-neymar-jr-11.jpeg"
-    ],
-    "description": "Santos 2012 white home jersey with vintage BMG and Netshoes sponsor hits and Neymar Jr's iconic #11 back print.",
-    "fabric": "165 GSM Breathable Poly Interlock",
-    "fit": "Regular Retro Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "ac-milan-06-07-home-ls-kaka-22-233",
-    "code": "JD-RET-233",
-    "title": "AC Milan 06/07 Home LS — Kaka #22",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-233-ac-milan-06-07-home-ls-kaka-22.jpeg",
-      "/products/jd-233-ac-milan-06-07-home-ls-kaka-22-2.jpeg"
-    ],
-    "description": "Long-sleeve AC Milan 06/07 Rossoneri home shirt trimmed in gold piping with UCL sleeve patches and Kaka's #22.",
-    "fabric": "180 GSM Adidas Climacool Knit",
-    "fit": "Relaxed 2000s Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "ac-milan-2007-ucl-final-athens-away-ls-234",
-    "code": "JD-RET-234",
-    "title": "AC Milan 2007 UCL Final Athens Away LS",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-234-ac-milan-2007-ucl-final-athens-away-ls.jpeg"
-    ],
-    "description": "Sacred white AC Milan 2007 UCL Final Athens long-sleeve away shirt with gold chest match details and UCL patches.",
-    "fabric": "170 GSM Adidas Formotion Poly",
-    "fit": "Relaxed 2000s Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "brazil-2002-wc-home-ronaldo-9-235",
-    "code": "JD-RET-235",
-    "title": "Brazil 2002 WC Home — Ronaldo #9",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-235-brazil-2002-wc-home-ronaldo-9.jpeg"
-    ],
-    "description": "Brazil's 2002 World Cup triumphant canary yellow home shirt featuring forest green trim and Ronaldo's legendary #9.",
-    "fabric": "185 GSM Vintage Dri-Fit Mesh",
-    "fit": "Boxy 2000s Terrace Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "chelsea-11-12-home-ucl-final-munich-drogba-11-236",
-    "code": "JD-RET-236",
-    "title": "Chelsea 11/12 Home UCL Final Munich — Drogba #11",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-236-chelsea-11-12-home-ucl-final-munich-drogba-11.jpeg",
-      "/products/jd-236-chelsea-11-12-home-ucl-final-munich-drogba-11-2.jpeg"
-    ],
-    "description": "Chelsea 11/12 royal blue home shirt celebrating the Munich UCL Final triumph with Drogba's #11 and Right To Play print.",
-    "fabric": "165 GSM Adidas Climacool Poly",
-    "fit": "Classic Stadium Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
-  },
-  {
-    "id": "man-utd-07-08-away-ls-ucl-237",
-    "code": "JD-RET-237",
-    "title": "Man Utd 07/08 Away LS UCL",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-237-man-utd-07-08-away-ls-ucl.jpeg"
-    ],
-    "description": "Stealth black Manchester United 07/08 away long-sleeve with crimson cuff and shoulder piping, AIG box sponsor, and UCL starball.",
-    "fabric": "175 GSM Nike Dri-Fit Poly",
-    "fit": "Relaxed 2000s Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-10-11-home-ucl-messi-10-238",
     "code": "JD-RET-238",
     "title": "FC Barcelona 10/11 Home UCL — Messi #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -5451,14 +4711,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-25-26-half-zip-tracksuit-239",
     "code": "JD-JKT-239",
     "title": "Inter Miami 25/26 Half-Zip Tracksuit",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5473,14 +4734,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "portugal-2025-puma-half-zip-tracksuit-240",
     "code": "JD-JKT-240",
     "title": "Portugal 2025 Puma Half-Zip Tracksuit",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5495,35 +4757,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "man-utd-07-08-home-ls-ucl-ronaldo-7-241",
-    "code": "JD-RET-241",
-    "title": "Man Utd 07/08 Home LS UCL — Ronaldo #7",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-241-man-utd-07-08-home-ls-ucl-ronaldo-7.jpeg"
     ],
-    "description": "Manchester United 07/08 Moscow UCL-era red long-sleeve home shirt with the signature back stripe and gold Ronaldo #7 print.",
-    "fabric": "175 GSM Nike Dri-Fit Poly",
-    "fit": "Relaxed 2000s Long-Sleeve Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "tier": "JACKETS"
   },
   {
     "id": "liverpool-24-25-strike-quarter-zip-tracksuit-whi-242",
     "code": "JD-JKT-242",
     "title": "Liverpool 24/25 Strike Quarter-Zip Tracksuit — White / Black",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5538,14 +4780,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "portugal-2025-puma-quarter-zip-tracksuit-white-n-243",
     "code": "JD-JKT-243",
     "title": "Portugal 2025 Puma Quarter-Zip Tracksuit — White / Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5560,14 +4803,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-24-25-training-quarter-zip-tra-244",
     "code": "JD-JKT-244",
     "title": "Manchester United 24/25 Training Quarter-Zip Tracksuit — Black / Blue",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5582,14 +4826,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "flamengo-24-25-originals-quarter-zip-tracksuit-b-245",
     "code": "JD-JKT-245",
     "title": "Flamengo 24/25 Originals Quarter-Zip Tracksuit — Black / Red",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5604,14 +4849,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "psg-24-25-strike-quarter-zip-tracksuit-navy-red-246",
     "code": "JD-JKT-246",
     "title": "PSG 24/25 Strike Quarter-Zip Tracksuit — Navy / Red",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5626,14 +4872,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "bayern-munich-24-25-originals-quarter-zip-tracks-247",
     "code": "JD-JKT-247",
     "title": "Bayern Munich 24/25 Originals Quarter-Zip Tracksuit — Burgundy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5648,14 +4895,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "psg-jordan-24-25-strike-quarter-zip-tracksuit-re-248",
     "code": "JD-JKT-248",
     "title": "PSG x Jordan 24/25 Strike Quarter-Zip Tracksuit — Red / Blue",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5670,14 +4918,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "fc-barcelona-25-26-kobe-quarter-zip-tracksuit-bl-249",
     "code": "JD-JKT-249",
     "title": "FC Barcelona 25/26 Kobe Quarter-Zip Tracksuit — Black / Violet",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5692,14 +4941,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-25-26-teamgeist-quarter-zip-tracksui-250",
     "code": "JD-JKT-250",
     "title": "Real Madrid 25/26 Teamgeist Quarter-Zip Tracksuit — Navy / Lime",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5714,14 +4964,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-24-25-training-quarter-zip-tracksuit-251",
     "code": "JD-JKT-251",
     "title": "Real Madrid 24/25 Training Quarter-Zip Tracksuit — Mint / Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5736,14 +4987,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "arsenal-24-25-training-quarter-zip-tracksuit-aqu-252",
     "code": "JD-JKT-252",
     "title": "Arsenal 24/25 Training Quarter-Zip Tracksuit — Aqua / Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5758,14 +5010,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "bayern-munich-24-25-training-quarter-zip-tracksu-253",
     "code": "JD-JKT-253",
     "title": "Bayern Munich 24/25 Training Quarter-Zip Tracksuit — Olive / Red",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5780,14 +5033,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-25-26-originals-quarter-zip-tracksui-254",
     "code": "JD-JKT-254",
     "title": "Real Madrid 25/26 Originals Quarter-Zip Tracksuit — Cream / Purple",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5802,14 +5056,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-25-26-originals-quarter-zip-tracksui-255",
     "code": "JD-JKT-255",
     "title": "Real Madrid 25/26 Originals Quarter-Zip Tracksuit — Sky Blue / Purple",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -5824,14 +5079,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "inter-milan-24-25-strike-quarter-zip-tracksuit-w-256",
     "code": "JD-JKT-256",
     "title": "Inter Milan 24/25 Strike Quarter-Zip Tracksuit — White / Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5846,14 +5102,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "ajax-originals-burgundy-quarter-zip-tracksuit-257",
     "code": "JD-JKT-257",
     "title": "Ajax Terrace Icons Quarter-Zip Tracksuit — Burgundy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5868,14 +5125,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "arsenal-originals-red-navy-quarter-zip-tracksuit-258",
     "code": "JD-JKT-258",
     "title": "Arsenal Terrace Icons Quarter-Zip Tracksuit — Red / Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5890,14 +5148,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "fc-barcelona-nike-navy-magenta-drill-tracksuit-259",
     "code": "JD-JKT-259",
     "title": "FC Barcelona 25/26 Strike Drill Tracksuit — Navy / Magenta",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -5912,7 +5171,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-26-27-third-player-260",
@@ -5935,7 +5195,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-special-edition-pink-player-261",
@@ -5958,7 +5219,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-kobe-26-27-away-player-262",
@@ -5981,7 +5243,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-26-27-third-player-263",
@@ -6004,14 +5267,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-emirates-cream-sleeve-quarter-zip-264",
     "code": "JD-JKT-264",
     "title": "Arsenal Emirates Quarter-Zip Fleece — Red / Cream",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -6029,14 +5293,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "matchday-scarves-milan-argentina-france-spain-en-265",
     "code": "JD-JKT-265",
     "title": "Matchday Terrace Scarves — Milan / Argentina / France / Spain / England",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -6051,14 +5316,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "matchday-scarves-city-brazil-chelsea-germany-bar-266",
     "code": "JD-JKT-266",
     "title": "Matchday Terrace Scarves — Man City / Brazil / Chelsea / Germany / Barca",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -6073,14 +5339,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "matchday-scarves-portugal-barca-arsenal-united-l-267",
     "code": "JD-JKT-267",
     "title": "Matchday Terrace Scarves — Portugal / Barca / Arsenal / Man Utd / Liverpool / Madrid",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -6095,7 +5362,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "ac-milan-26-27-away-player-268",
@@ -6118,7 +5386,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "aston-villa-26-27-home-player-269",
@@ -6141,7 +5410,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-away-player-270",
@@ -6164,7 +5434,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-kobe-edition-player-271",
@@ -6187,7 +5458,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-emerald-third-player-272",
@@ -6210,7 +5482,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-26-27-home-player-273",
@@ -6233,7 +5506,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-home-player-274",
@@ -6256,7 +5530,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-player-275",
@@ -6279,7 +5554,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-heritage-monogram-player-276",
@@ -6302,7 +5578,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-away-champions-edition-player-277",
@@ -6325,7 +5602,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-third-player-278",
@@ -6348,7 +5626,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-aqua-third-player-279",
@@ -6371,7 +5650,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "team-india-2026-player-jersey-280",
@@ -6394,7 +5674,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-pl-champions-edition-281",
@@ -6417,7 +5698,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2026-away-player-282",
@@ -6440,7 +5722,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-home-player-283",
@@ -6463,7 +5746,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "norway-2026-third-whiteout-player-284",
@@ -6486,7 +5770,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "norway-2026-away-blackout-player-285",
@@ -6509,7 +5794,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-away-player-286",
@@ -6532,7 +5818,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-third-player-287",
@@ -6555,7 +5842,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2026-third-player-288",
@@ -6578,7 +5866,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-26-27-away-player-289",
@@ -6601,7 +5890,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "al-nassr-26-27-away-player-290",
@@ -6624,7 +5914,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-home-player-291",
@@ -6647,7 +5938,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-third-player-292",
@@ -6670,7 +5962,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-away-player-293",
@@ -6693,7 +5986,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-third-player-294",
@@ -6716,7 +6010,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2026-home-player-295",
@@ -6739,7 +6034,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-third-player-296",
@@ -6762,7 +6058,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-away-player-297",
@@ -6785,7 +6082,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-26-27-home-player-298",
@@ -6808,7 +6106,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-player-299",
@@ -6831,7 +6130,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-home-player-300",
@@ -6854,7 +6154,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-away-player-301",
@@ -6877,7 +6178,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-home-player-302",
@@ -6900,14 +6202,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-retro-half-zip-polo-10-303",
     "code": "JD-RET-303",
     "title": "Real Madrid Retro Half-Zip Polo #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -6921,14 +6224,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-kobe-retro-half-zip-polo-10-304",
     "code": "JD-RET-304",
     "title": "FC Barcelona x Kobe Retro Half-Zip Polo #10",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -6942,7 +6246,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-home-kit-305",
@@ -6965,7 +6270,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-kit-306",
@@ -6988,7 +6294,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-kobe-mamba-third-kit-307",
@@ -7011,7 +6318,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-home-kit-308",
@@ -7034,7 +6342,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-26-27-away-polo-kit-309",
@@ -7057,7 +6366,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-home-kit-310",
@@ -7080,7 +6390,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-third-trefoil-kit-311",
@@ -7103,7 +6414,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-third-trefoil-kit-312",
@@ -7126,7 +6438,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-away-kit-313",
@@ -7149,7 +6462,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-away-kit-set-314",
@@ -7172,7 +6486,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-kit-set-315",
@@ -7195,7 +6510,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-away-kit-set-316",
@@ -7218,7 +6534,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-third-kit-set-317",
@@ -7241,7 +6558,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-third-kit-set-318",
@@ -7264,7 +6582,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-home-kit-set-319",
@@ -7287,7 +6606,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-away-kit-set-320",
@@ -7310,7 +6630,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-away-kit-set-321",
@@ -7333,7 +6654,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-125th-anniversary-script-edition-322",
@@ -7356,7 +6678,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-third-323",
@@ -7379,7 +6702,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-324",
@@ -7402,7 +6726,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-away-325",
@@ -7425,30 +6750,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
-  },
-  {
-    "id": "manchester-city-26-27-away-326",
-    "code": "JD-JRS-326",
-    "title": "Manchester City 26/27 Away",
-    "category": "jerseys",
-    "price": 1399,
-    "originalPrice": 2699,
-    "isNewDrop": true,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-326-manchester-city-26-27-away.jpeg"
-    ],
-    "description": "City's 26/27 away shirt pairs an embossed Manchester worker-bee black body with bright yellow collar, cuffs, and flaxen club branding.",
-    "fabric": "155 GSM dryCELL Jacquard",
-    "fit": "Regular Stadium Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-third-player-burgundy-327",
@@ -7471,7 +6774,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "borussia-dortmund-26-27-away-328",
@@ -7494,7 +6798,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-third-kit-set-329",
@@ -7517,35 +6822,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
-  },
-  {
-    "id": "portugal-2012-away-ls-retro-330",
-    "code": "JD-RET-330",
-    "title": "Portugal 2012 Away LS Retro — Euro Semi-Final",
-    "category": "retros",
-    "price": 3999,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-330-portugal-2012-away-ls-retro.jpeg"
-    ],
-    "description": "Long-sleeve Euro 2012 semi-final edition featuring the green-and-red chest cross and Portugal vs Spain matchday print under the crest.",
-    "fabric": "180 GSM Dri-Fit Interlock Polyester",
-    "fit": "Classic Athletic Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-14-15-dragon-ls-retro-331",
     "code": "JD-RET-331",
     "title": "Real Madrid 14/15 Third LS Retro — Yohji Dragon",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7559,14 +6844,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-16-17-away-retro-332",
     "code": "JD-RET-332",
     "title": "Real Madrid 16/17 Away Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7580,14 +6866,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mexico-1998-home-aztec-retro-333",
     "code": "JD-RET-333",
     "title": "Mexico 1998 Home Retro — Aztec Sun Stone",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -7601,14 +6888,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "england-2006-home-retro-334",
     "code": "JD-RET-334",
     "title": "England 2006 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7622,14 +6910,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-1986-away-retro-335",
     "code": "JD-RET-335",
     "title": "Argentina 1986 Away Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -7643,14 +6932,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-f1-2026-driver-jersey-black-336",
     "code": "JD-JRS-336",
     "title": "Mercedes-AMG Petronas F1 2026 Driver Jersey — Black",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7666,14 +6956,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-f1-2026-team-jersey-white-337",
     "code": "JD-JRS-337",
     "title": "Mercedes-AMG Petronas F1 2026 Team Jersey — White",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7689,14 +6980,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-f1-2026-team-jersey-black-338",
     "code": "JD-JRS-338",
     "title": "Mercedes-AMG Petronas F1 2026 Team Jersey — Black",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7712,14 +7004,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "cadillac-f1-2026-polo-black-339",
     "code": "JD-JRS-339",
     "title": "Cadillac F1 2026 Team Polo — Black",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7735,14 +7028,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "cadillac-f1-2026-polo-white-340",
     "code": "JD-JRS-340",
     "title": "Cadillac F1 2026 Team Polo — White",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7758,14 +7052,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mclaren-f1-2026-papaya-camo-tee-341",
     "code": "JD-JRS-341",
     "title": "McLaren F1 2026 Papaya Camo Team Tee",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7781,14 +7076,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mclaren-mastercard-f1-2026-polo-342",
     "code": "JD-JRS-342",
     "title": "McLaren Mastercard F1 2026 Team Polo",
-    "category": "jerseys",
-    "price": 1700,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7804,14 +7100,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "Long Sleeve Authentic — ₹1,700"
+    "accentNote": "Long Sleeve Authentic — ₹1,700",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ferrari-2026-f1-team-tee-343",
     "code": "JD-JRS-343",
     "title": "Scuderia Ferrari 2026 F1 Team Tee",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7827,14 +7124,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mclaren-mastercard-f1-2026-1000-gp-edition-tee-344",
     "code": "JD-JRS-344",
     "title": "McLaren Mastercard F1 2026 1000 GP Edition Tee",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7850,14 +7148,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "scuderia-ferrari-2026-team-zip-polo-345",
     "code": "JD-JRS-345",
     "title": "Scuderia Ferrari 2026 Team Zip Polo",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7874,14 +7173,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-polo-white-346",
     "code": "JD-JRS-346",
     "title": "Mercedes-AMG Petronas F1 2026 Team Polo — White",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7898,14 +7198,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "oracle-red-bull-racing-2026-team-polo-347",
     "code": "JD-JRS-347",
     "title": "Oracle Red Bull Racing 2026 Team Polo",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7922,14 +7223,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "scuderia-ferrari-2026-special-edition-gradient-t-348",
     "code": "JD-JRS-348",
     "title": "Scuderia Ferrari 2026 Special Edition Gradient Tee",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7946,14 +7248,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "tgr-haas-f1-team-2026-team-tee-349",
     "code": "JD-JRS-349",
     "title": "TGR Haas F1 Team 2026 Team Tee",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -7970,14 +7273,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "scuderia-ferrari-2026-team-tee-350",
     "code": "JD-JRS-350",
     "title": "Scuderia Ferrari 2026 Team Tee",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
@@ -7993,14 +7297,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mclaren-mastercard-f1-2026-team-polo-351",
     "code": "JD-JRS-351",
     "title": "McLaren Mastercard F1 2026 Team Polo",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -8016,14 +7321,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-polo-black-352",
     "code": "JD-JRS-352",
     "title": "Mercedes-AMG Petronas F1 2026 Team Polo — Black",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": false,
     "isFeatured": false,
@@ -8039,14 +7345,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "cadillac-f1-team-2026-tommy-hilfiger-polo-353",
     "code": "JD-JRS-353",
     "title": "Cadillac Formula 1 Team 2026 Tommy Hilfiger Polo",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -8062,14 +7369,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-polo-black-354",
     "code": "JD-JRS-354",
     "title": "Mercedes-AMG Petronas F1 2026 Team Polo — Black",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -8085,14 +7393,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mercedes-amg-petronas-f1-2026-team-jersey-white-355",
     "code": "JD-JRS-355",
     "title": "Mercedes-AMG Petronas F1 2026 Team Jersey — White",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -8108,14 +7417,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "cadillac-f1-2026-tommy-hilfiger-team-polo-black-356",
     "code": "JD-JRS-356",
     "title": "Cadillac F1 2026 Tommy Hilfiger Team Polo — Black",
-    "category": "jerseys",
-    "price": 1399,
+    "category": "f1",
+    "price": 2200,
     "originalPrice": 2699,
     "isNewDrop": true,
     "isFeatured": false,
@@ -8131,7 +7441,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-cf-2026-away-polo-kit-set-black-357",
@@ -8154,7 +7465,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-trefoil-kit-set-blue-358",
@@ -8177,7 +7489,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-kit-set-359",
@@ -8200,7 +7513,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-eusebio-special-edition-polo-black-360",
@@ -8223,7 +7537,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-trefoil-polo-kit-set-white-361",
@@ -8246,7 +7561,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-24-25-away-player-black-362",
@@ -8269,14 +7585,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2006-world-cup-away-retro-17-363",
     "code": "JD-RET-363",
     "title": "Portugal 2006 World Cup Away Retro — #17",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8290,7 +7607,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-third-player-aqua-364",
@@ -8313,14 +7631,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2006-world-cup-home-retro-11-365",
     "code": "JD-RET-365",
     "title": "Argentina 2006 World Cup Home Retro — #11",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8334,7 +7653,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "al-nassr-26-27-home-player-yellow-366",
@@ -8357,7 +7677,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-cf-2026-trefoil-jersey-white-367",
@@ -8380,7 +7701,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-kobe-bryant-special-edition-purple--368",
@@ -8403,7 +7725,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-player-369",
@@ -8426,7 +7749,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "usa-2026-world-cup-home-player-370",
@@ -8449,7 +7773,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-away-kobe-player-371",
@@ -8472,7 +7797,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "croatia-2026-world-cup-away-player-372",
@@ -8495,7 +7821,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-eusebio-special-edition-player-373",
@@ -8518,7 +7845,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "netherlands-2026-world-cup-home-player-374",
@@ -8541,7 +7869,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-world-cup-home-player-375",
@@ -8564,7 +7893,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-world-cup-home-player-376",
@@ -8587,7 +7917,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "belgium-2026-world-cup-home-player-377",
@@ -8610,7 +7941,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2026-world-cup-home-player-378",
@@ -8633,7 +7965,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mexico-de-oro-special-edition-player-379",
@@ -8656,7 +7989,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2026-world-cup-away-player-380",
@@ -8679,7 +8013,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-world-cup-away-jordan-player-381",
@@ -8702,7 +8037,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-world-cup-away-player-382",
@@ -8725,7 +8061,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "france-2026-world-cup-home-player-383",
@@ -8748,7 +8085,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "turkey-24-25-home-player-384",
@@ -8771,7 +8109,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-24-25-home-player-385",
@@ -8794,7 +8133,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-away-player-386",
@@ -8817,7 +8157,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mexico-2025-de-oro-authentic-387",
@@ -8840,14 +8181,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-04-06-home-retro-388",
     "code": "JD-RET-388",
     "title": "Man United 04/06 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8861,14 +8203,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-16-17-home-ls-389",
     "code": "JD-RET-389",
     "title": "Real Madrid 16/17 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8882,14 +8225,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-17-18-home-ucl-ls-390",
     "code": "JD-RET-390",
     "title": "Real Madrid 17/18 Home UCL Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8903,14 +8247,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-14-15-home-ls-391",
     "code": "JD-RET-391",
     "title": "Real Madrid 14/15 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8924,14 +8269,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-16-17-away-cardiff-ls-392",
     "code": "JD-RET-392",
     "title": "Real Madrid 16/17 Away Cardiff Final LS",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -8945,14 +8291,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-13-14-home-ls-393",
     "code": "JD-RET-393",
     "title": "Real Madrid 13/14 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8966,14 +8313,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-14-15-away-pink-ls-394",
     "code": "JD-RET-394",
     "title": "Real Madrid 14/15 Away Pink Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -8987,14 +8335,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-12-13-home-ls-395",
     "code": "JD-RET-395",
     "title": "Real Madrid 12/13 Home Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9008,14 +8357,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-17-18-away-ls-396",
     "code": "JD-RET-396",
     "title": "Real Madrid 17/18 Away Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9029,14 +8379,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-16-17-gk-black-ls-397",
     "code": "JD-RET-397",
     "title": "Real Madrid 16/17 GK Black Long Sleeve",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9050,14 +8401,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-09-10-home-retro-398",
     "code": "JD-RET-398",
     "title": "Man United 09/10 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9071,14 +8423,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2004-euro-home-retro-ronaldo-17-399",
     "code": "JD-RET-399",
     "title": "Portugal 2004 Euro Home Retro — Ronaldo #17",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9092,14 +8445,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-08-09-third-ls-retro-400",
     "code": "JD-RET-400",
     "title": "Manchester United 08/09 Third LS Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9113,14 +8467,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-14-15-away-pink-retro-401",
     "code": "JD-RET-401",
     "title": "Real Madrid 14/15 Away Pink Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9134,14 +8489,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-1998-away-retro-stussy-edition-402",
     "code": "JD-RET-402",
     "title": "Japan 1998 Away Retro — Stussy Edition",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9155,14 +8511,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-06-07-home-ls-retro-403",
     "code": "JD-RET-403",
     "title": "Real Madrid 06/07 Home LS Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9176,14 +8533,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-euro-2016-final-ls-retro-7-404",
     "code": "JD-RET-404",
     "title": "Portugal Euro 2016 Final LS Retro — #7",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9197,14 +8555,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "sporting-cp-02-03-home-retro-405",
     "code": "JD-RET-405",
     "title": "Sporting CP 02/03 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9218,14 +8577,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-14-15-third-yohji-dragon-ls-retro-406",
     "code": "JD-RET-406",
     "title": "Real Madrid 14/15 Third Yohji Dragon LS Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -9239,14 +8599,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-euro-2012-away-ls-retro-7-407",
     "code": "JD-RET-407",
     "title": "Portugal Euro 2012 Away LS Retro — #7",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9260,14 +8621,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-06-07-home-retro-408",
     "code": "JD-RET-408",
     "title": "Manchester United 06/07 Home Retro",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -9281,7 +8643,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-dragon-concept-special-kit-set-409",
@@ -9304,7 +8667,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-25-26-away-kit-set-410",
@@ -9327,7 +8691,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-anime-vegeta-concept-kit-set-411",
@@ -9350,7 +8715,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-home-kit-set-412",
@@ -9373,7 +8739,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-home-kit-set-413",
@@ -9396,7 +8763,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-away-kobe-mamba-414",
@@ -9419,7 +8787,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2026-home-azzurri-laurel-415",
@@ -9442,7 +8811,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-aurora-ivy-trefoil-416",
@@ -9465,7 +8835,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-home-geometric-red-417",
@@ -9488,7 +8859,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-third-highbury-polo-418",
@@ -9511,7 +8883,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-home-heritage-lion-polo-419",
@@ -9534,7 +8907,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-away-kobe-shadow-420",
@@ -9557,7 +8931,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-away-midnight-volt-421",
@@ -9580,7 +8955,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-26-27-home-gold-heritage-polo-422",
@@ -9603,7 +8979,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-away-bruised-navy-trefoil-423",
@@ -9626,7 +9003,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-away-heritage-shield-trefoil-424",
@@ -9649,7 +9027,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-home-milano-zig-zag-425",
@@ -9672,7 +9051,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-home-emirates-xx-426",
@@ -9695,7 +9075,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-home-atlantic-wave-427",
@@ -9718,7 +9099,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-22-23-away-black-gold-cannon-428",
@@ -9741,7 +9123,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-25-26-black-yellow-kit-429",
@@ -9764,7 +9147,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-25-26-charcoal-polo-kit-430",
@@ -9787,7 +9171,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-26-27-home-kit-431",
@@ -9810,7 +9195,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-trefoil-away-kit-432",
@@ -9833,7 +9219,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-25-26-home-kit-433",
@@ -9856,7 +9243,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-hechter-home-kit-434",
@@ -9879,7 +9267,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-25-26-away-gradient-kit-435",
@@ -9902,7 +9291,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-home-kit-436",
@@ -9925,7 +9315,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-worker-bee-edition-kit-437",
@@ -9948,7 +9339,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-emerald-trefoil-kit-438",
@@ -9971,7 +9363,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-pinstripe-away-kit-439",
@@ -9994,7 +9387,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-yellow-blue-away-kit-440",
@@ -10017,7 +9411,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "borussia-dortmund-25-26-blackout-kit-441",
@@ -10040,7 +9435,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-25-26-third-kit-442",
@@ -10063,7 +9459,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-blm-special-edition-kit-443",
@@ -10086,7 +9483,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-great-wave-concept-kit-set-444",
@@ -10109,7 +9507,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-away-kit-set-445",
@@ -10132,7 +9531,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-home-kit-set-446",
@@ -10155,7 +9555,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-home-kit-set-447",
@@ -10178,7 +9579,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-away-kit-set-448",
@@ -10201,7 +9603,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ajax-25-26-third-kit-set-449",
@@ -10224,7 +9627,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-black-gold-special-kit-set-450",
@@ -10247,7 +9651,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-player-451",
@@ -10270,7 +9675,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-home-kit-set-452",
@@ -10293,7 +9699,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-crimson-brushstroke-kit-set-453",
@@ -10316,7 +9723,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-messi-sunburst-special-edition-454",
@@ -10340,14 +9748,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-originals-retro-track-jacket-455",
     "code": "JD-JKT-455",
     "title": "Spain Originals Retro Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10362,14 +9771,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-originals-track-jacket-white-black-456",
     "code": "JD-JKT-456",
     "title": "Real Madrid Originals Track Jacket — White & Black",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10385,14 +9795,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-originals-1902-track-jacket-white-457",
     "code": "JD-JKT-457",
     "title": "Real Madrid Originals 1902 Track Jacket — White",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10409,14 +9820,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "spain-originals-1909-track-jacket-burgundy-cream-458",
     "code": "JD-JKT-458",
     "title": "Spain Originals 1909 Track Jacket — Burgundy & Cream",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10433,14 +9845,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "mexico-originals-heritage-track-jacket-off-white-459",
     "code": "JD-JKT-459",
     "title": "Mexico Originals Heritage Track Jacket — Off-White",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10461,14 +9874,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-2008-moscow-final-hoodie-black-460",
     "code": "JD-JKT-460",
     "title": "Manchester United 2008 Moscow Final Hoodie — Black",
-    "category": "jackets",
-    "price": 3499,
+    "category": "hoodies",
+    "price": 2550,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -10482,14 +9896,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "HOODIES"
   },
   {
     "id": "portugal-2025-puma-heritage-track-jacket-crimson-461",
     "code": "JD-JKT-461",
     "title": "Portugal 2025 Puma Heritage Track Jacket — Crimson",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10504,14 +9919,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "portugal-2025-puma-anthem-track-jacket-462",
     "code": "JD-JKT-462",
     "title": "Portugal 2025 Puma Anthem Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10527,14 +9943,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-2008-ucl-moscow-final-hoodie-463",
     "code": "JD-JKT-463",
     "title": "Manchester United 2008 UCL Moscow Final Hoodie",
-    "category": "jackets",
-    "price": 3499,
+    "category": "hoodies",
+    "price": 2550,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10548,14 +9965,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "HOODIES"
   },
   {
     "id": "spain-originals-track-jacket-pedri-20-464",
     "code": "JD-JKT-464",
     "title": "Spain Originals Track Jacket — Pedri #20",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10573,38 +9991,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
-  },
-  {
-    "id": "spain-originals-track-jacket-cream-maroon-465",
-    "code": "JD-JKT-465",
-    "title": "Spain Originals Track Jacket — Cream / Maroon",
-    "category": "jackets",
-    "price": 2299,
-    "originalPrice": 3499,
-    "isNewDrop": false,
-    "isFeatured": false,
-    "images": [
-      "/products/jd-465-spain-originals-track-jacket-cream-maroon.jpeg",
-      "/products/jd-465-spain-originals-track-jacket-cream-maroon-2.jpeg",
-      "/products/jd-465-spain-originals-track-jacket-cream-maroon-3.jpeg"
     ],
-    "description": "Clean cream Adidas Originals full-zip track jacket accented with a maroon polo collar, sleeve stripes, Trefoil badge, and two-star Spain heritage crest.",
-    "fabric": "310 GSM Interlock Cotton-Poly",
-    "fit": "Relaxed Retro Track Fit",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ]
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-ucl-7-track-jacket-black-466",
     "code": "JD-JKT-466",
     "title": "Real Madrid UCL #7 Track Jacket — Black",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10622,14 +10017,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "spain-originals-track-jacket-lamine-yamal-19-467",
     "code": "JD-JKT-467",
     "title": "Spain Originals Track Jacket — Lamine Yamal #19",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10644,14 +10040,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "spain-originals-terrace-track-jacket-cream-468",
     "code": "JD-JKT-468",
     "title": "Spain Originals Terrace Track Jacket — Cream",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10667,14 +10064,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "portugal-25-26-puma-7-anthem-jacket-black-gold-469",
     "code": "JD-JKT-469",
     "title": "Portugal 25/26 Puma #7 Anthem Jacket — Black / Gold",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10692,14 +10090,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "real-madrid-ucl-7-zip-track-jacket-black-470",
     "code": "JD-JKT-470",
     "title": "Real Madrid UCL #7 Zip Track Jacket — Black",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -10714,14 +10113,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "spain-originals-woven-track-top-white-471",
     "code": "JD-JKT-471",
     "title": "Spain Originals Woven Track Top — White",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10736,14 +10136,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "liverpool-25-26-adidas-travel-zip-hoodie-cream-472",
     "code": "JD-JKT-472",
     "title": "Liverpool 25/26 Adidas Travel Zip Hoodie — Cream",
-    "category": "jackets",
-    "price": 3499,
+    "category": "hoodies",
+    "price": 2550,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10759,14 +10160,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "HOODIES"
   },
   {
     "id": "liverpool-25-26-adidas-travel-zip-hoodie-black-473",
     "code": "JD-JKT-473",
     "title": "Liverpool 25/26 Adidas Travel Zip Hoodie — Black",
-    "category": "jackets",
-    "price": 3499,
+    "category": "hoodies",
+    "price": 2550,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -10780,14 +10182,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "HOODIES"
   },
   {
     "id": "portugal-25-26-puma-anthem-track-jacket-burgundy-474",
     "code": "JD-JKT-474",
     "title": "Portugal 25/26 Puma Anthem Track Jacket — Burgundy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10804,14 +10207,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-lunar-new-year-dragon-bomber-j-475",
     "code": "JD-JKT-475",
     "title": "Manchester United Lunar New Year Dragon Bomber Jacket",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -10826,14 +10230,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "portugal-2026-anthem-track-jacket-burgundy-teal-476",
     "code": "JD-JKT-476",
     "title": "Portugal 2026 Anthem Track Jacket — Burgundy & Teal",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10848,14 +10253,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "fc-barcelona-colorblock-windbreaker-jacket-blaug-477",
     "code": "JD-JKT-477",
     "title": "FC Barcelona Colorblock Track Jacket — Blaugrana",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -10870,14 +10276,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "chelsea-25-26-london-cfc-anthem-jacket-green-478",
     "code": "JD-JKT-478",
     "title": "Chelsea 25/26 'London CFC' Anthem Jacket — Forest Green",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -10892,14 +10299,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "germany-1994-retro-woven-track-jacket-white-479",
     "code": "JD-JKT-479",
     "title": "Germany 1994 Retro Woven Track Jacket — White",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -10914,7 +10322,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "germany-2026-away-player-navy-mint-480",
@@ -10937,7 +10346,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-away-player-ocean-wave-481",
@@ -10960,7 +10370,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-jordan-away-player-midnight-blue-482",
@@ -10983,7 +10394,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2026-away-player-black-sky-483",
@@ -11006,7 +10418,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "mexico-2025-mexico-de-oro-player-black-gold-484",
@@ -11029,7 +10442,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-home-player-485",
@@ -11052,7 +10466,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "italy-2026-home-player-azzurri-laurel-486",
@@ -11075,7 +10490,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-eusebio-1966-special-edition-player-bla-487",
@@ -11098,7 +10514,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "usa-2026-away-player-midnight-stars-488",
@@ -11121,7 +10538,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "norway-2026-away-player-blackout-489",
@@ -11144,7 +10562,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "france-2026-home-player-490",
@@ -11168,7 +10587,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "belgium-2026-home-player-491",
@@ -11191,7 +10611,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "turkey-2026-home-player-492",
@@ -11214,7 +10635,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-home-player-493",
@@ -11237,7 +10659,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "netherlands-2026-home-player-494",
@@ -11260,7 +10683,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "croatia-2026-away-player-495",
@@ -11283,7 +10707,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "uruguay-2026-away-player-496",
@@ -11306,7 +10731,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-home-player-497",
@@ -11329,7 +10755,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "usa-2026-home-player-498",
@@ -11352,7 +10779,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-home-fan-499",
@@ -11375,7 +10803,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-home-fan-500",
@@ -11398,7 +10827,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2026-home-player-501",
@@ -11421,7 +10851,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-home-fan-502",
@@ -11444,7 +10875,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-home-player-503",
@@ -11467,7 +10899,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2026-away-player-504",
@@ -11490,7 +10923,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-pantera-negra-player-505",
@@ -11513,7 +10947,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-away-506",
@@ -11536,7 +10971,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "england-2026-away-507",
@@ -11559,7 +10995,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "brazil-2026-jordan-away-508",
@@ -11582,7 +11019,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-kobe-mamba-away-509",
@@ -11605,7 +11043,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "germany-2026-away-player-510",
@@ -11628,7 +11067,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-away-player-511",
@@ -11651,7 +11091,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-home-512",
@@ -11674,7 +11115,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-home-player-513",
@@ -11697,7 +11139,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-home-player-514",
@@ -11720,7 +11163,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-away-player-515",
@@ -11743,7 +11187,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-home-player-516",
@@ -11766,7 +11211,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-away-player-517",
@@ -11789,7 +11235,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "borussia-dortmund-26-27-home-518",
@@ -11812,7 +11259,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-player-519",
@@ -11835,7 +11283,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-away-player-520",
@@ -11858,7 +11307,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-home-player-521",
@@ -11881,7 +11331,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-bayern-munich-26-27-away-player-522",
@@ -11904,7 +11355,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-away-player-523",
@@ -11927,7 +11379,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-home-player-524",
@@ -11950,7 +11403,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-third-player-525",
@@ -11973,7 +11427,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-third-player-526",
@@ -11996,7 +11451,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-bayern-munich-26-27-home-player-527",
@@ -12019,7 +11475,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-away-player-528",
@@ -12042,7 +11499,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-25-26-away-kids-kit-529",
@@ -12065,7 +11523,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-home-player-530",
@@ -12088,7 +11547,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-24-25-fourth-jordan-wings-kids-kit-531",
@@ -12111,7 +11571,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-25-26-home-kids-kit-532",
@@ -12134,7 +11595,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-one-piece-luffy-edition-kids-kit-533",
@@ -12157,7 +11619,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-away-mamba-kids-kit-534",
@@ -12180,7 +11643,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2025-third-kids-kit-535",
@@ -12203,7 +11667,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-pink-dragon-special-kids-kit-536",
@@ -12226,7 +11691,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-25-26-home-kids-kit-537",
@@ -12249,7 +11715,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-tokyo-heritage-special-kids-kit-538",
@@ -12272,7 +11739,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-red-white-radial-kids-kit-539",
@@ -12295,7 +11763,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "cristiano-ronaldo-career-mashup-kids-kit-540",
@@ -12318,7 +11787,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-25-26-away-kids-kit-541",
@@ -12341,7 +11811,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "al-nassr-25-26-away-70-years-kids-kit-542",
@@ -12364,7 +11835,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-25-26-home-kids-kit-543",
@@ -12387,7 +11859,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-fire-ice-warrior-special-kids-kit-544",
@@ -12410,7 +11883,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-25-26-third-total-90-kids-kit-545",
@@ -12433,14 +11907,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-125th-anniversary-retro-kids-kit-546",
     "code": "JD-RET-546",
     "title": "FC Barcelona 125th Anniversary Retro Kids Kit",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -12454,7 +11929,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "tottenham-hotspur-25-26-away-kids-kit-547",
@@ -12477,7 +11953,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-dragon-ball-goku-ssj3-kids-kit-548",
@@ -12500,7 +11977,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-away-kids-kit-549",
@@ -12523,7 +12001,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-home-kids-kit-550",
@@ -12546,7 +12025,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-24-25-away-kids-kit-551",
@@ -12569,14 +12049,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "sporting-cp-02-03-home-retro-kids-kit-552",
     "code": "JD-RET-552",
     "title": "Sporting CP 02/03 Home Retro Kids Kit",
     "category": "retros",
-    "price": 3999,
+    "price": 2300,
     "isNewDrop": false,
     "isFeatured": false,
     "images": [
@@ -12590,7 +12071,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-pink-special-edition-kids-kit-553",
@@ -12613,7 +12095,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-naruto-sasuke-special-edition-kids-kit-554",
@@ -12636,7 +12119,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-dragon-ball-sakura-kids-kit-555",
@@ -12659,7 +12143,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-away-kids-kit-556",
@@ -12682,7 +12167,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-white-pink-dragon-kids-kit-557",
@@ -12705,7 +12191,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-third-kids-kit-558",
@@ -12728,7 +12215,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-black-red-special-edition-kids-kit-559",
@@ -12751,7 +12239,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "france-navy-splatter-special-edition-kids-kit-560",
@@ -12774,7 +12263,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-white-navy-dragon-kids-kit-561",
@@ -12797,7 +12287,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-dragon-ball-manga-goku-kids-kit-562",
@@ -12820,7 +12311,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-25-26-away-kids-kit-563",
@@ -12843,7 +12335,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-dragon-special-kids-kit-564",
@@ -12866,7 +12359,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "japan-goku-manga-special-kids-kit-565",
@@ -12889,7 +12383,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-away-566",
@@ -12912,7 +12407,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-25-26-away-567",
@@ -12935,7 +12431,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-25-26-home-play-edition-568",
@@ -12958,7 +12455,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-25-26-home-569",
@@ -12981,7 +12479,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-third-570",
@@ -13004,7 +12503,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-25-26-home-571",
@@ -13027,7 +12527,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-25-26-home-572",
@@ -13050,7 +12551,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-25-26-home-573",
@@ -13073,7 +12575,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-25-26-home-574",
@@ -13096,7 +12599,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-25-26-home-575",
@@ -13119,14 +12623,15 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-24-25-nike-windrunner-jacket-576",
     "code": "JD-JKT-576",
     "title": "Liverpool 24/25 Nike Windrunner Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13141,14 +12646,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "liverpool-25-26-adidas-cream-anthem-jacket-577",
     "code": "JD-JKT-577",
     "title": "Liverpool 25/26 Adidas Anthem Jacket — Cream",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13163,14 +12669,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "argentina-originals-retro-track-jacket-578",
     "code": "JD-JKT-578",
     "title": "Argentina Originals Retro Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13185,14 +12692,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-cny-red-bomber-jacket-579",
     "code": "JD-JKT-579",
     "title": "Manchester United CNY Red Snap Bomber",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13207,14 +12715,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-stone-roses-track-top-580",
     "code": "JD-JKT-580",
     "title": "Man Utd x Stone Roses Originals Track Top",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13229,14 +12738,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "barcelona-cactus-jack-brown-anthem-jacket-581",
     "code": "JD-JKT-581",
     "title": "FC Barcelona x Cactus Jack Anthem Jacket — Espresso",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13251,14 +12761,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "barcelona-grey-script-windbreaker-jacket-582",
     "code": "JD-JKT-582",
     "title": "FC Barcelona All-Over Script Windbreaker — Grey",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13273,14 +12784,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "brazil-1998-retro-nike-track-jacket-yellow-583",
     "code": "JD-JKT-583",
     "title": "Brazil 1998 Retro Track Jacket — Yellow",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13296,14 +12808,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "barcelona-1899-navy-red-snap-jacket-584",
     "code": "JD-JKT-584",
     "title": "FC Barcelona 1899 Heritage Snap Jacket — Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13318,14 +12831,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "germany-retro-originals-black-track-jacket-585",
     "code": "JD-JKT-585",
     "title": "Germany Adidas Originals Track Jacket — Black",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13340,14 +12854,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "mexico-2024-adidas-anthem-track-jacket-black-586",
     "code": "JD-JKT-586",
     "title": "Mexico 24/25 Anthem Track Jacket — Black/Mint",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13362,14 +12877,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "chelsea-24-25-london-cfc-green-anthem-jacket-587",
     "code": "JD-JKT-587",
     "title": "Chelsea 24/25 Anthem Jacket — Forest Green \"London CFC\"",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13385,14 +12901,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "argentina-originals-woven-track-jacket-navy-588",
     "code": "JD-JKT-588",
     "title": "Argentina Originals Woven Track Jacket — Navy/Sky",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13407,14 +12924,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "manchester-united-94-95-umbro-sharp-track-jacket-589",
     "code": "JD-JKT-589",
     "title": "Man Utd 94/95 Retro Umbro Track Jacket — Sharp",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13430,14 +12948,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "ac-milan-2006-home-adidas-track-jacket-bwin-590",
     "code": "JD-JKT-590",
     "title": "AC Milan 2006/07 Retro Track Jacket — bwin",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13452,14 +12971,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "liverpool-nike-cream-anthem-jacket-591",
     "code": "JD-JKT-591",
     "title": "Liverpool 24/25 Nike Cream Anthem Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13474,14 +12994,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "argentina-adidas-originals-woven-track-jacket-na-592",
     "code": "JD-JKT-592",
     "title": "Argentina Adidas Originals Woven Track Jacket — Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13498,14 +13019,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "barcelona-cactus-jack-brown-bomber-jacket-593",
     "code": "JD-JKT-593",
     "title": "FC Barcelona x Cactus Jack Track Bomber — Brown",
     "category": "jackets",
-    "price": 2699,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13520,14 +13042,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "man-united-stone-roses-splatter-track-jacket-594",
     "code": "JD-JKT-594",
     "title": "Man United x Stone Roses Splatter Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13542,14 +13065,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "arsenal-90s-nike-retro-track-jacket-red-navy-595",
     "code": "JD-JKT-595",
     "title": "Arsenal 90s Retro Nike Track Jacket — Red/Navy",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13564,14 +13088,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "barcelona-nou-camp-1899-cream-anthem-jacket-596",
     "code": "JD-JKT-596",
     "title": "FC Barcelona Nou Camp 1899 Cream Track Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": false,
     "isFeatured": false,
@@ -13586,14 +13111,15 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "liverpool-25-26-adidas-cream-track-jacket-597",
     "code": "JD-JKT-597",
     "title": "Liverpool 25/26 Adidas Cream Anthem Jacket",
     "category": "jackets",
-    "price": 2299,
+    "price": 2550,
     "originalPrice": 3499,
     "isNewDrop": true,
     "isFeatured": false,
@@ -13608,7 +13134,8 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
-    ]
+    ],
+    "tier": "JACKETS"
   },
   {
     "id": "man-united-26-27-home-kit-set-598",
@@ -13631,7 +13158,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-charcoal-volt-kit-set-599",
@@ -13654,7 +13182,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "india-2026-adidas-player-version-jersey-600",
@@ -13677,7 +13206,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-trefoil-white-kit-set-601",
@@ -13700,7 +13230,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2026-black-player-version-jersey-602",
@@ -13723,7 +13254,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-26-27-teal-split-player-version-603",
@@ -13746,7 +13278,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-home-player-604",
@@ -13769,7 +13302,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-25-26-pl-champions-special-edition-605",
@@ -13792,7 +13326,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-26-27-away-player-606",
@@ -13815,7 +13350,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-away-player-607",
@@ -13838,7 +13374,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "norway-2026-away-blackout-player-608",
@@ -13861,7 +13398,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-away-player-609",
@@ -13884,7 +13422,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "norway-2026-third-whiteout-player-610",
@@ -13907,7 +13446,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2026-third-cenit-player-611",
@@ -13930,7 +13470,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-whiteout-monogram-player-612",
@@ -13953,7 +13494,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "al-nassr-26-27-away-player-613",
@@ -13976,7 +13518,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-away-player-614",
@@ -13999,7 +13542,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-home-player-615",
@@ -14022,7 +13566,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "argentina-2026-home-player-616",
@@ -14045,7 +13590,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-third-player-617",
@@ -14068,7 +13614,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-third-player-618",
@@ -14091,7 +13638,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-away-player-619",
@@ -14114,7 +13662,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-third-player-620",
@@ -14137,7 +13686,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-player-621",
@@ -14160,7 +13710,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-third-player-622",
@@ -14183,7 +13734,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-26-27-away-player-623",
@@ -14206,7 +13758,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-utd-26-27-third-player-624",
@@ -14229,7 +13782,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "juventus-26-27-home-player-625",
@@ -14252,7 +13806,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-26-27-home-player-626",
@@ -14275,7 +13830,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "barcelona-kobe-26-27-away-player-627",
@@ -14298,7 +13854,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "psg-26-27-home-player-628",
@@ -14321,7 +13878,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-26-27-home-player-629",
@@ -14344,7 +13902,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-home-player-630",
@@ -14367,7 +13926,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "aston-villa-26-27-home-player-631",
@@ -14390,7 +13950,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-away-player-632",
@@ -14413,7 +13974,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-milan-26-27-home-player-633",
@@ -14436,7 +13998,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-26-27-third-ai-creator-player-634",
@@ -14459,7 +14022,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "borussia-dortmund-26-27-home-kit-set-635",
@@ -14482,7 +14046,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-away-trefoil-player-636",
@@ -14505,7 +14070,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "inter-miami-2026-away-polo-kit-set-637",
@@ -14528,7 +14094,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-26-27-home-kit-set-638",
@@ -14551,7 +14118,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-pantera-negra-special-kit-set-639",
@@ -14574,7 +14142,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-third-maroon-kit-set-640",
@@ -14597,7 +14166,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "chelsea-26-27-away-black-yellow-kit-set-641",
@@ -14620,7 +14190,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-26-27-third-rose-kit-set-642",
@@ -14643,7 +14214,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-home-kit-set-643",
@@ -14666,7 +14238,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-away-trefoil-kit-set-644",
@@ -14689,7 +14262,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-city-26-27-third-ai-creator-kit-set-645",
@@ -14712,7 +14286,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-away-green-trefoil-kit-set-646",
@@ -14735,7 +14310,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "liverpool-26-27-away-white-trefoil-kit-set-647",
@@ -14758,7 +14334,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "man-united-26-27-away-blue-trefoil-kit-set-648",
@@ -14781,7 +14358,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "arsenal-26-27-third-kit-649",
@@ -14804,7 +14382,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "bayern-munich-26-27-away-kit-650",
@@ -14827,7 +14406,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-united-26-27-home-kit-651",
@@ -14850,7 +14430,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "fc-barcelona-26-27-home-kit-652",
@@ -14873,7 +14454,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "ac-milan-26-27-home-kit-653",
@@ -14896,7 +14478,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "portugal-2026-home-kit-654",
@@ -14919,7 +14502,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "real-madrid-26-27-home-kit-655",
@@ -14942,7 +14526,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "spain-2026-away-kit-656",
@@ -14965,7 +14550,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "manchester-city-26-27-away-kit-657",
@@ -14988,7 +14574,8 @@ export const PRODUCTS: Product[] = [
       "L",
       "XL"
     ],
-    "accentNote": "XMAS SALE — Flat ₹1,399"
+    "accentNote": "XMAS SALE — Flat ₹1,399",
+    "tier": "AUTHENTIC"
   },
   {
     "id": "normal-ac-milan-home-pulisic-11",
@@ -15103,10 +14690,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-germany-2018-home-kroos-8",
     "code": "JD-NRM-006",
-    "title": "Germany 2018 Home Jersey (Kroos #8) — Normal Edition",
+    "title": "Germany 2018 Home Jersey (Kroos #8) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": true,
     "images": [
@@ -15236,10 +14823,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-real-madrid-2017-away-blue-ronaldo-7",
     "code": "JD-NRM-012",
-    "title": "Real Madrid 2016/17 Away Blue Jersey (Ronaldo #7) — Normal Edition",
+    "title": "Real Madrid 2016/17 Away Blue Jersey (Ronaldo #7) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15324,10 +14911,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-chelsea-2016-away-white-hazard-10",
     "code": "JD-NRM-016",
-    "title": "Chelsea 2016/17 Away White Jersey (Hazard #10) — Normal Edition",
+    "title": "Chelsea 2016/17 Away White Jersey (Hazard #10) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15368,10 +14955,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-barcelona-2018-home-messi-10",
     "code": "JD-NRM-018",
-    "title": "FC Barcelona 2017/18 Home Jersey (Messi #10) — Normal Edition",
+    "title": "FC Barcelona 2017/18 Home Jersey (Messi #10) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15412,10 +14999,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-santos-2012-home-neymar-11",
     "code": "JD-NRM-020",
-    "title": "Santos FC 2012 Home Jersey (Neymar Jr #11) — Normal Edition",
+    "title": "Santos FC 2012 Home Jersey (Neymar Jr #11) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15434,10 +15021,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-ac-milan-2014-away-kaka-22",
     "code": "JD-NRM-021",
-    "title": "AC Milan 2013/14 Away Jersey (Kaka #22) — Normal Edition",
+    "title": "AC Milan 2013/14 Away Jersey (Kaka #22) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15478,10 +15065,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-chelsea-2012-ucl-home-drogba-11",
     "code": "JD-NRM-023",
-    "title": "Chelsea 2011/12 UCL Home Jersey (Drogba #11) — Normal Edition",
+    "title": "Chelsea 2011/12 UCL Home Jersey (Drogba #11) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15500,10 +15087,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-juventus-2019-home-ronaldo-7",
     "code": "JD-NRM-024",
-    "title": "Juventus 2019/20 Home Jersey (Ronaldo #7) — Normal Edition",
+    "title": "Juventus 2019/20 Home Jersey (Ronaldo #7) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15522,10 +15109,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-portugal-2004-away-t90-ronaldo-17",
     "code": "JD-NRM-025",
-    "title": "Portugal 2004 Away Total 90 Jersey (C. Ronaldo #17) — Normal Edition",
+    "title": "Portugal 2004 Away Total 90 Jersey (C. Ronaldo #17) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15544,10 +15131,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-real-madrid-2009-home-ronaldo-9",
     "code": "JD-NRM-026",
-    "title": "Real Madrid 2009/10 Home Jersey (Ronaldo #9) — Normal Edition",
+    "title": "Real Madrid 2009/10 Home Jersey (Ronaldo #9) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15632,10 +15219,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-chelsea-2013-away-sash-hazard-17",
     "code": "JD-NRM-030",
-    "title": "Chelsea 2012/13 Away White Sash Jersey (Hazard #17) — Normal Edition",
+    "title": "Chelsea 2012/13 Away White Sash Jersey (Hazard #17) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15654,10 +15241,10 @@ export const PRODUCTS: Product[] = [
   {
     "id": "normal-santos-2012-away-striped-neymar-11",
     "code": "JD-NRM-031",
-    "title": "Santos FC 2012 Away Striped Jersey (Neymar Jr #11) — Normal Edition",
+    "title": "Santos FC 2012 Away Striped Jersey (Neymar Jr #11) — Normal Retro",
     "tier": "NORMAL",
-    "category": "jerseys",
-    "price": 800,
+    "category": "retros",
+    "price": 1000,
     "isNewDrop": true,
     "isFeatured": false,
     "images": [
@@ -15920,6 +15507,1934 @@ export const PRODUCTS: Product[] = [
       "M",
       "L",
       "XL"
+    ]
+  },
+  {
+    "id": "normal-japan-2026-special-striped-trefoil",
+    "code": "JD-NRM-034",
+    "title": "Japan 2026 Special Striped Trefoil Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.12 (1).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.10.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-real-madrid-2526-third-green",
+    "code": "JD-NRM-035",
+    "title": "Real Madrid 25/26 Third Forest Green Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.13.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.11 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-chelsea-2526-home-collar",
+    "code": "JD-NRM-036",
+    "title": "Chelsea 25/26 Home Collar Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.11 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.14.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-juventus-2526-home-jeep",
+    "code": "JD-NRM-037",
+    "title": "Juventus 25/26 Home Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.11.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.12.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2425-away-mint",
+    "code": "JD-NRM-038",
+    "title": "FC Barcelona 24/25 Mint Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.12 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.18 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-juventus-pink-heritage-jeep",
+    "code": "JD-NRM-039",
+    "title": "Juventus Pink Heritage Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.22.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.13 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-bayern-munich-2526-home",
+    "code": "JD-NRM-040",
+    "title": "FC Bayern Munich 25/26 Home Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.13 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.19 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-liverpool-2526-away-white",
+    "code": "JD-NRM-041",
+    "title": "Liverpool 25/26 Away White Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.19.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.15 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-liverpool-2526-third-black",
+    "code": "JD-NRM-042",
+    "title": "Liverpool 25/26 Third Black/Purple Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.15.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.19 (2).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-inter-milan-2526-home",
+    "code": "JD-NRM-043",
+    "title": "Inter Milan 25/26 Home Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.17.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.23 (2).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-ac-milan-2526-away-white",
+    "code": "JD-NRM-044",
+    "title": "AC Milan 25/26 Away White Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.18 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.23 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2526-home",
+    "code": "JD-NRM-045",
+    "title": "FC Barcelona 25/26 Home Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.18.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.20.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-inter-miami-2526-away-white",
+    "code": "JD-NRM-046",
+    "title": "Inter Miami 25/26 Away White Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.21.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.23.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2526-kobe-black",
+    "code": "JD-NRM-047",
+    "title": "FC Barcelona 25/26 Kobe Black Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.24 (1).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.24.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-bayern-munich-2425-oktoberfest-kane-9",
+    "code": "JD-NRM-048",
+    "title": "FC Bayern Munich 24/25 Geometric Jersey (Kane #9) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.24 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.22.25.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-santos-2025-home-neymar-10",
+    "code": "JD-NRM-049",
+    "title": "Santos FC 2025 Home Jersey (Neymar Jr #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.04 (1).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.04.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-real-madrid-2526-green-ls-bellingham-5",
+    "code": "JD-NRM-050",
+    "title": "Real Madrid 25/26 Forest Green Long Sleeve (Bellingham #5) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.05.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.06.jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-argentina-2026-home-ls-messi-10",
+    "code": "JD-NRM-051",
+    "title": "Argentina 2026 Home Long Sleeve (Messi #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.06 (1).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.06 (2).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-psg-jordan-2018-black-ls-neymar-10",
+    "code": "JD-NRM-052",
+    "title": "PSG x Jordan 2018/19 Black Long Sleeve (Neymar Jr #10) — Normal Retro",
+    "tier": "NORMAL",
+    "category": "retros",
+    "price": 1000,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.07 (1).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.07.jpeg"
+    ],
+    "description": "Classic archive retro kit in Normal Edition with crisp cresting and breathable match polyester.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-real-madrid-2526-burgundy-mbappe-10",
+    "code": "JD-NRM-053",
+    "title": "Real Madrid 25/26 Burgundy Jersey (Mbappé #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.09.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.08 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2526-teal-split-fermin-7",
+    "code": "JD-NRM-054",
+    "title": "FC Barcelona 25/26 Teal Split Jersey (Fermín #7) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.08 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.08 (3).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-barcelona-2526-teal-split-raphinha-11",
+    "code": "JD-NRM-055",
+    "title": "FC Barcelona 25/26 Teal Split Jersey (Raphinha #11) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.08 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.09 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-al-nassr-2526-white-ls-ronaldo-7",
+    "code": "JD-NRM-056",
+    "title": "Al-Nassr 25/26 White/Gold Long Sleeve (Ronaldo #7) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.10.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.09 (2).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-arsenal-2526-maroon-polo",
+    "code": "JD-NRM-057",
+    "title": "Arsenal 25/26 Maroon Polo Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.10 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.10 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-argentina-2026-away-black-messi-10",
+    "code": "JD-NRM-058",
+    "title": "Argentina 2026 Away Black Jersey (Messi #10) — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.11 (2).jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.11 (3).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "normal-liverpool-2526-away-axa-white",
+    "code": "JD-NRM-059",
+    "title": "Liverpool 25/26 Away White Polo Jersey — Normal Edition",
+    "tier": "NORMAL",
+    "category": "jerseys",
+    "price": 800,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.11.jpeg",
+      "/products/normal/WhatsApp Image 2026-12-13 at 11.29.11 (1).jpeg"
+    ],
+    "description": "Current-season matchday jersey in Normal Edition with breathable polyester knit and clean cresting.",
+    "fabric": "150 GSM Lightweight Match Polyester",
+    "fit": "Standard Regular Fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-tf-pink-white",
+    "code": "JD-BOT-002",
+    "title": "Nike Mercurial Vapor 16 Pro TF — Pink/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.33 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.34.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-tf-volt-white",
+    "code": "JD-BOT-003",
+    "title": "Adidas F50 League TF — Volt/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.35 (1).jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-phantom-gx-2-tf-blue-white",
+    "code": "JD-BOT-004",
+    "title": "Nike Phantom GX 2 Academy TF — Blue/White/Pink",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.35.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-15-tf-orange",
+    "code": "JD-BOT-005",
+    "title": "Nike Mercurial Vapor 15 TF — Total Orange",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.36.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-phantom-gx-2-tf-pink-white",
+    "code": "JD-BOT-006",
+    "title": "Nike Phantom GX 2 TF — Hyper Pink/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.37.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-tf-crimson",
+    "code": "JD-BOT-007",
+    "title": "Nike Mercurial Vapor 16 TF — Crimson/Silver",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.38 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.38.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.39.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-tf-mint-green",
+    "code": "JD-BOT-008",
+    "title": "Adidas F50 League TF — Mint/Green",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.40 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.40.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.42.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-tf-solar-yellow-pink",
+    "code": "JD-BOT-009",
+    "title": "Adidas F50 League TF — Solar Yellow/Pink",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.42 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.43.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.41.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-tf-glacier-blue",
+    "code": "JD-BOT-010",
+    "title": "Nike Mercurial Vapor TF — Glacier Blue/Pink",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.44 (1).jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-tf-lilac-white",
+    "code": "JD-BOT-011",
+    "title": "Nike Mercurial Vapor TF — Lilac/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.44.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-tf-volt-white",
+    "code": "JD-BOT-012",
+    "title": "Nike Mercurial Vapor TF — Volt/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.45.jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-15-tf-crimson-black",
+    "code": "JD-BOT-013",
+    "title": "Nike Mercurial Vapor 15 TF — Crimson/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.46 (1).jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-tf-hyper-pink",
+    "code": "JD-BOT-014",
+    "title": "Nike Mercurial Vapor 16 TF — Hyper Pink",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.46.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.46 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.46 (3).jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-tf-solar-yellow-black",
+    "code": "JD-BOT-015",
+    "title": "Adidas F50 League TF — Solar Yellow/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.51 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.51 (2).jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-phantom-gx-2-tf-cream-black",
+    "code": "JD-BOT-016",
+    "title": "Nike Phantom GX 2 TF — Cream/Black/Volt",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "trainer",
+    "price": 4000,
+    "isNewDrop": true,
+    "isFeatured": false,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.52 (1).jpeg"
+    ],
+    "description": "Low-cut turf/trainer football boot engineered with multi-directional rubber studs for 7v7 cages and artificial grass.",
+    "fabric": "Engineered Mesh/Synthetic + TF Rubber Outsole",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-phantom-gx-2-elite-fg-glacier-blue",
+    "code": "JD-BOT-017",
+    "title": "Nike Phantom GX 2 Elite FG — Glacier Blue",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.05.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.06 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.06.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-white-orange",
+    "code": "JD-BOT-018",
+    "title": "Nike Mercurial Vapor 16 Elite FG — White/Orange",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.07 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.10.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.11 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.12.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-purple",
+    "code": "JD-BOT-019",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Purple/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.07 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.09.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.13.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-volt-pink",
+    "code": "JD-BOT-020",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Volt/Pink",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.07.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-white-pink",
+    "code": "JD-BOT-021",
+    "title": "Nike Mercurial Vapor 16 Elite FG — White/Pink",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.08.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.58 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.59 (3).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-volt-black",
+    "code": "JD-BOT-022",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Volt/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.10 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.11.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.53.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-kobe-elite-fg-charcoal",
+    "code": "JD-BOT-023",
+    "title": "Nike Mercurial Vapor 16 x Kobe Elite FG — Charcoal/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.13 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.13 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.15.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-24-ft-elite-fg-white-gold",
+    "code": "JD-BOT-024",
+    "title": "Adidas Predator 24 Fold-Over Tongue Elite FG — White/Gold",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.15 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-black-ice",
+    "code": "JD-BOT-025",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Black/Ice Blue",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.17.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.16.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-fg-ice-blue-purple",
+    "code": "JD-BOT-026",
+    "title": "Adidas F50 Elite FG — Ice Blue/Purple",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.19.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.20.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.27 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-elite-fg-lucid-pink",
+    "code": "JD-BOT-027",
+    "title": "Adidas Predator 25 Elite FG — Lucid Pink/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.21 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.21.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.23.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-laceless-fg-black-flame",
+    "code": "JD-BOT-028",
+    "title": "Adidas F50 Elite Laceless FG — Black/Flame",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.29 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.29.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.23 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-ft-elite-fg-white-pink",
+    "code": "JD-BOT-029",
+    "title": "Adidas Predator 25 Fold-Over Tongue Elite FG — White/Pink/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.23 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.27 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.28.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-24-ft-elite-fg-black-white-red",
+    "code": "JD-BOT-030",
+    "title": "Adidas Predator 24 Fold-Over Tongue Elite FG — Black/White/Red",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.25 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-fg-pink-purple-orange",
+    "code": "JD-BOT-031",
+    "title": "Adidas F50 Elite FG — Pink/Purple/Orange",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.26.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.25.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.29 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-24-elite-fg-white-sky",
+    "code": "JD-BOT-032",
+    "title": "Adidas Predator 24 Elite FG — White/Sky Blue",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.27.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-phantom-gx-2-elite-fg-white-multicolor",
+    "code": "JD-BOT-033",
+    "title": "Nike Phantom GX 2 Elite FG — White/Multicolor Knit",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.47 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.48.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.49 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.49.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-white-pink-grad",
+    "code": "JD-BOT-034",
+    "title": "Nike Mercurial Vapor 16 Elite FG — White/Pink Gradient",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.47.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-crimson-gold",
+    "code": "JD-BOT-035",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Crimson/Gold",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.50 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.50.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.51.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-sky-orange",
+    "code": "JD-BOT-036",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Sky Blue/Orange",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.56.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.54 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.08.57 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-laceless-elite-fg-white-pink",
+    "code": "JD-BOT-037",
+    "title": "Adidas Predator 25 Laceless Elite FG — White/Pink/Blue",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.48.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-elite-fg-ice-blue-silver",
+    "code": "JD-BOT-038",
+    "title": "Adidas Predator 25 Elite FG — Ice Blue/Silver",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.50 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-elite-fg-black-white-red",
+    "code": "JD-BOT-039",
+    "title": "Adidas Predator 25 Elite FG — Black/White/Red",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.50.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-elite-fg-royal-blue-flame",
+    "code": "JD-BOT-040",
+    "title": "Adidas Predator 25 Elite FG — Royal Blue/Flame",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.52 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.59 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.58.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-elite-fg-coral-pink",
+    "code": "JD-BOT-041",
+    "title": "Adidas Predator 25 Elite FG — Coral Pink/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.53 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.53 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.55 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-fg-blush-pink",
+    "code": "JD-BOT-042",
+    "title": "Adidas F50 Elite FG — Blush Pink/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.56 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.45 (3).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.45.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-fg-white-solar-orange",
+    "code": "JD-BOT-043",
+    "title": "Adidas F50 Elite FG — White/Solar Orange",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.57.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-24-ft-elite-fg-white-black-red",
+    "code": "JD-BOT-044",
+    "title": "Adidas Predator 24 Fold-Over Tongue Elite FG — White/Black/Red",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.59.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.19.58 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mizuno-morelia-neo-4-beta-white-gold",
+    "code": "JD-BOT-045",
+    "title": "Mizuno Morelia Neo IV Beta Elite FG — White/Gold/Neon",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.00.jpeg",
+      "/products/Boots/boots.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mizuno-morelia-neo-4-elite-fg-black-neon",
+    "code": "JD-BOT-046",
+    "title": "Mizuno Morelia Neo IV Elite FG — Black/Neon",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.37.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.36.jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.37 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mizuno-morelia-neo-4-elite-fg-navy-green",
+    "code": "JD-BOT-047",
+    "title": "Mizuno Morelia Neo IV Elite FG — Navy/Green",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.38 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.37 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.38 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mizuno-morelia-neo-4-elite-fg-ice-coral",
+    "code": "JD-BOT-048",
+    "title": "Mizuno Morelia Neo IV Elite FG — Ice Blue/Coral",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.40 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.39 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.39 (2).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-tiempo-legend-10-elite-fg-white-gold",
+    "code": "JD-BOT-049",
+    "title": "Nike Tiempo Legend 10 Elite FG — White/Metallic Gold",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.40 (3).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.41 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.41 (2).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mizuno-morelia-neo-4-elite-fg-white-crimson",
+    "code": "JD-BOT-050",
+    "title": "Mizuno Morelia Neo IV Elite FG — White/Crimson",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.40.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-phantom-gx-2-elite-fg-crimson-black",
+    "code": "JD-BOT-051",
+    "title": "Nike Phantom GX 2 Elite FG — Crimson/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.42 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.42 (3).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.43.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-hyper-pink",
+    "code": "JD-BOT-052",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Hyper Pink/Black",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.44 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.43 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.44 (2).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-predator-25-elite-fg-mint-white",
+    "code": "JD-BOT-053",
+    "title": "Adidas Predator 25 Elite FG — Mint/White",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.45 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.45 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.46 (1).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-mercurial-vapor-16-elite-fg-emerald-gold",
+    "code": "JD-BOT-054",
+    "title": "Nike Mercurial Vapor 16 Elite FG — Emerald Green/Gold",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.46 (2).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.47 (1).jpeg",
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.47.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-laceless-fg-neon-purple",
+    "code": "JD-BOT-055",
+    "title": "Adidas F50 Elite Laceless FG — Neon Green/Purple",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.52 (2).jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
+    ]
+  },
+  {
+    "id": "boot-adidas-f50-elite-fg-sky-neon",
+    "code": "JD-BOT-056",
+    "title": "Adidas F50 Elite FG — Sky Blue/Neon",
+    "tier": "BOOTS",
+    "category": "boots",
+    "bootGrade": "elite",
+    "price": 4500,
+    "isNewDrop": true,
+    "isFeatured": true,
+    "images": [
+      "/products/Boots/WhatsApp Image 2026-12-13 at 19.20.53.jpeg"
+    ],
+    "description": "Pro-spec Firm-Ground (FG) football boot with responsive soleplate traction and micro-textured upper.",
+    "fabric": "Textured Synthetic Knit + FG TPU Soleplate",
+    "fit": "True to UK Boot Size",
+    "sizes": [
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10"
     ]
   }
 ];

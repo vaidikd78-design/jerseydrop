@@ -1,4 +1,4 @@
-import { MessageCircle, Instagram, MapPin } from 'lucide-react';
+import { MessageCircle, Instagram } from 'lucide-react';
 import { STORE_CONFIG } from '../data/catalog';
 
 interface FooterProps {
@@ -58,18 +58,15 @@ export function Footer({ onOpenSizeGuide }: FooterProps) {
           </div>
         </div>
 
-        {/* Column 3: Delivery Info */}
+        {/* Column 3: Sizing */}
         <div className="space-y-4">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00E5FF]">
-            DELIVERY &amp; SIZING
+            SIZING &amp; FIT
           </h3>
-          <div className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
-            <MapPin className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-            <span>
-              Faridabad &amp; Delhi NCR express dispatch. Pan-India tracked
-              shipping via WhatsApp order desk.
-            </span>
-          </div>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Check chest, length, and UK boot measurements before placing your
+            WhatsApp order.
+          </p>
           <button
             type="button"
             onClick={onOpenSizeGuide}

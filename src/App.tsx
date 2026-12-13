@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import {
   PRODUCTS,
+  type BootsFilterTab,
   type FilterTab,
+  type NormalFilterTab,
   type Product,
   type SortOption,
 } from './data/catalog';
@@ -50,6 +52,8 @@ function sortList(list: Product[], sortBy: SortOption): Product[] {
 export function App() {
   const [activeTier, setActiveTier] = useState<StoreTier>('authentic');
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
+  const [normalTab, setNormalTab] = useState<NormalFilterTab>('all');
+  const [bootsTab, setBootsTab] = useState<BootsFilterTab>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -82,12 +86,21 @@ export function App() {
   const authenticProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = PRODUCTS.filter((product) => {
-      if (product.tier === 'NORMAL' || product.tier === 'DUPES') return false;
+      if (product.tier && product.tier !== 'AUTHENTIC') return false;
+      if (
+        product.category === 'jackets' ||
+        product.category === 'hoodies' ||
+        product.category === 'boots'
+      ) {
+        return false;
+      }
 
-      if (activeTab === 'hoodies') {
-        if (!isHoodieProduct(product)) return false;
-      } else if (activeTab === 'jackets') {
-        if (product.category !== 'jackets' || isHoodieProduct(product)) {
+      if (activeTab === 'long-sleeves') {
+        if (product.category !== 'jerseys' || product.price !== 1700) {
+          return false;
+        }
+      } else if (activeTab === 'jerseys') {
+        if (product.category !== 'jerseys' || product.price !== 1399) {
           return false;
         }
       } else if (activeTab !== 'all' && product.category !== activeTab) {
@@ -99,6 +112,16 @@ export function App() {
     return sortList(filtered, sortBy);
   }, [activeTab, sortBy, searchQuery]);
 
+  const normalProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = PRODUCTS.filter((product) => {
+      if (product.tier !== 'NORMAL') return false;
+      if (normalTab !== 'all' && product.category !== normalTab) return false;
+      return matchesSearch(product, query);
+    });
+    return sortList(filtered, sortBy);
+  }, [normalTab, sortBy, searchQuery]);
+
   const dupesProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = PRODUCTS.filter(
@@ -107,13 +130,38 @@ export function App() {
     return sortList(filtered, sortBy);
   }, [sortBy, searchQuery]);
 
-  const normalProducts = useMemo(() => {
+  const jacketsProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = PRODUCTS.filter(
-      (product) => product.tier === 'NORMAL' && matchesSearch(product, query)
+      (product) =>
+        (product.tier === 'JACKETS' || product.category === 'jackets') &&
+        !isHoodieProduct(product) &&
+        matchesSearch(product, query)
     );
     return sortList(filtered, sortBy);
   }, [sortBy, searchQuery]);
+
+  const hoodiesProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = PRODUCTS.filter(
+      (product) =>
+        (product.tier === 'HOODIES' || product.category === 'hoodies') &&
+        matchesSearch(product, query)
+    );
+    return sortList(filtered, sortBy);
+  }, [sortBy, searchQuery]);
+
+  const bootsProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = PRODUCTS.filter((product) => {
+      if (product.tier !== 'BOOTS' && product.category !== 'boots') {
+        return false;
+      }
+      if (bootsTab !== 'all' && product.bootGrade !== bootsTab) return false;
+      return matchesSearch(product, query);
+    });
+    return sortList(filtered, sortBy);
+  }, [bootsTab, sortBy, searchQuery]);
 
   const handleAddToBag = (product: Product, size: string) => {
     setBagItems((prev) => {
@@ -177,10 +225,17 @@ export function App() {
           activeTier={activeTier}
           onSelectTier={setActiveTier}
           authenticProducts={authenticProducts}
-          dupesProducts={dupesProducts}
           normalProducts={normalProducts}
+          dupesProducts={dupesProducts}
+          jacketsProducts={jacketsProducts}
+          hoodiesProducts={hoodiesProducts}
+          bootsProducts={bootsProducts}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
+          normalTab={normalTab}
+          onSelectNormalTab={setNormalTab}
+          bootsTab={bootsTab}
+          onSelectBootsTab={setBootsTab}
           sortBy={sortBy}
           onSortChange={setSortBy}
           searchQuery={searchQuery}

@@ -46,13 +46,30 @@ export function calculateBagSummary(items: CartItem[]): BagSummary {
 
 function getOrderTierTag(product: Product): string {
   if (product.tier === 'DUPES') return '[DUPES - ₹600] ';
-  if (product.tier === 'NORMAL') return '[NORMAL - ₹800] ';
+  if (product.tier === 'NORMAL') {
+    return product.category === 'retros'
+      ? '[NORMAL RETRO - ₹1,000] '
+      : '[NORMAL - ₹800] ';
+  }
+  if (product.tier === 'JACKETS' || product.category === 'jackets') {
+    return '[JACKETS - ₹2,550] ';
+  }
+  if (product.tier === 'HOODIES' || product.category === 'hoodies') {
+    return '[HOODIES - ₹2,550] ';
+  }
+  if (product.tier === 'BOOTS' || product.category === 'boots') {
+    return product.bootGrade === 'trainer'
+      ? '[BOOTS TRAINER - ₹4,000] '
+      : '[BOOTS ELITE - ₹4,500] ';
+  }
+  if (product.category === 'f1') return '[AUTHENTIC F1 - ₹2,200] ';
+  if (product.category === 'retros') return '[AUTHENTIC RETRO - ₹2,300] ';
   if (product.category === 'jerseys') {
     return product.price === 1700
       ? '[AUTHENTIC LONG SLEEVE - ₹1,700] '
       : '[AUTHENTIC - ₹1,399] ';
   }
-  return '';
+  return '[AUTHENTIC] ';
 }
 
 export function formatOrderMessage(items: CartItem[], summary: BagSummary): string {

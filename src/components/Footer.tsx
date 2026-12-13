@@ -12,7 +12,11 @@ export function Footer({ onOpenSizeGuide }: FooterProps) {
         {/* Column 1: Brand Statement */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5 text-xl font-bold tracking-[-0.03em] uppercase">
-            <span className="w-2 h-2 bg-[#00E5FF]" />
+            <img
+              src="/logo.png"
+              alt="JERSEYDROP"
+              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover border border-cyan-400/30"
+            />
             <span>{STORE_CONFIG.brandName}</span>
           </div>
           <p className="text-sm text-slate-300 max-w-sm leading-relaxed">

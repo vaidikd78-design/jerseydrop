@@ -63,7 +63,11 @@ export function Header({
               />
             ) : (
               <>
-                <span className="w-2 h-2 bg-[#00E5FF]" />
+                <img
+                  src="/logo.png"
+                  alt="JERSEYDROP"
+                  className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover border border-cyan-400/30"
+                />
                 <span className="text-lg sm:text-xl font-bold tracking-[-0.03em] uppercase text-[#F8FAFC]">
                   {STORE_CONFIG.brandName}
                 </span>
